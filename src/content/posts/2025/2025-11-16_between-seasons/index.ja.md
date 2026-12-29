@@ -19,12 +19,12 @@ title: 季節のあいだ
 
 日本で過ごす日々の中で、季節感は波のリズムのように次々と私に押し寄せてくる。これらの記憶を丁寧に畳み、書き留め、大切に保管すれば、いつかそれは自分だけの年輪となり、この土地で生きた証を刻んでいくだろう。
 
-![[sakura.jpg]]
+![sakura.jpg](./assets/sakura.jpg)
 
-![[hydrangea.jpg]]
+![hydrangea.jpg](./assets/hydrangea.jpg)
 
-![[mitaka-festival.jpg]]
+![mitaka-festival.jpg](./assets/mitaka-festival.jpg)
 
-![[fujimt.jpg]]
+![fujimt.jpg](./assets/fujimt.jpg)
 
-![[autumn-leaves.jpg]]
+![autumn-leaves.jpg](./assets/autumn-leaves.jpg)

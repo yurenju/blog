@@ -50,13 +50,16 @@ function resolveCategory(data: PostEntry['data']): 'tech' | 'life' {
 /**
  * Derive PostMeta from a Content Collection entry.
  *
- * Posts use one of two conventions:
- *   - Old (2024 and earlier): `<group>/<dirname>/index.md` with full frontmatter (title, date, slug).
- *   - New (2025+, Bear/Obsidian export): `<group>/<dirname>/<title>.md` with minimal frontmatter
- *     (slug, categories) — title is the filename, date is the YYYY-MM-DD prefix of dirname.
+ * The main (zh) file is `<group>/<dirname>/index.md`:
+ *   - 2020 onwards: `title`, `slug`, `date` and `categories` are always in frontmatter,
+ *     enforced by the format checker in `post-format.ts`.
+ *   - `archives/`: not checked, so any of them may be missing.
  *
- * URL slug follows the Next.js prod conventions: prefer frontmatter slug (English-friendly)
- * over directory name; lowercase and strip spaces.
+ * Translations (`index.ja.md` / `index.en.md`) only need `title`: the date comes from the
+ * YYYY-MM-DD prefix of dirname, slug and category are inherited in `getAllPosts()`.
+ *
+ * Fallbacks when a field is missing: title is the filename, date is the dirname prefix,
+ * slug is the dirname. The URL slug is always lowercased with spaces stripped.
  */
 /**
  * Parse `<group>/<dirname>/<filename>` segments from the post's source file path.

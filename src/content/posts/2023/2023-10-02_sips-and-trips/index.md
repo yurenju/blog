@@ -2,16 +2,12 @@
 slug: 2023-10-02_sips-and-trips
 title: 啜飲與旅程
 date: 2023-10-02
-image: cover_sips-and-trips.jpg
 description: 為了這口啜飲而生的旅程，同時都成了緣由、目的以及小小的冒險歷程。
 categories:
   - life
-tags:
-  - coffee
-  - trip
 ---
 
-![sips and trips](./cover_sip-and-trips.jpg)
+![sips and trips](./assets/cover_sip-and-trips.jpg)
 
 在維也納的時候，我們漫步到多瑙河畔，發現城市裡的多瑙河並不是那麼吸引人時啞然失笑。隨即決定臨時附近找一間咖啡館待著。就這樣我們到了也是景點的奧地利郵政儲蓄銀行裡面的咖啡館 AGGYS third wave coffee。
 

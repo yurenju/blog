@@ -1,20 +1,12 @@
 ---
 title: "Ethereum 開發工具比較: Truffle, Waffle & Buidler"
-author: "Yuren Ju"
+slug: 2020-03-19_ethereum-開發工具比較-truffle-waffle-buidler
 date: 2020-03-19T00:52:45.636Z
-lastmod: 2023-06-06T13:43:18+08:00
 categories: [tech]
-
-description: ""
-
-subtitle: "這是延續上篇文章《Solidity 的新開發工具集：Buidler, Waffle, ethers》，實際把 Truffle, Waffle 與 Buidler 都設定了一下比較之間的差異。"
-
-images:
-  - "/posts/2020-03-19_ethereum-開發工具比較-truffle-waffle-buidler/images/1.png"
-  - "/posts/2020-03-19_ethereum-開發工具比較-truffle-waffle-buidler/images/2.png"
+description: "這是延續上篇文章《Solidity 的新開發工具集：Buidler, Waffle, ethers》，實際把 Truffle, Waffle 與 Buidler 都設定了一下比較之間的差異。"
 ---
 
-![image](images/1.png)
+![image](./assets/1.png)
 
 擷取自 [Buidler](https://buidler.dev/) 首頁
 
@@ -164,7 +156,7 @@ Error: Transaction reverted: function selector was not recognized and there's no
 
 同時每個 Pull Request 也都會有 codecov 的涵蓋率報告說明這次的修改對於測試涵蓋率的變動增減如何。
 
-![image](images/2.png)
+![image](./assets/2.png)
 
 這個範例因為是測試用所以涵蓋率是 100%
 

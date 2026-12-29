@@ -2,16 +2,12 @@
 slug: 2023-10-28_note-evidence-wall
 title: 筆記歸類：建構自己的偵探證據牆
 date: 2023-10-28
-image: cover_note-evidence-wall.jpg
 description: 當我慣用的筆記軟體 Obsidian 當時發表了新功能畫布（Canvas），嘗試過後我發現這或許是一個很適合解決找到相關筆記的解決方案。我感覺我就像是電影裡的偵探一樣，一個個的把筆記用大頭針釘在地圖上，用棉線纏繞住相關的兩個筆記，哼哼的冷笑兩聲後，眼神銳利的把兇手的照片用紅筆框起來（想太多）。
 categories:
   - tech
-tags:
-  - obsidian
-  - note
 ---
 
-![分類牆](cover_note-evidence-wall.jpg)
+![分類牆](./assets/cover_note-evidence-wall.jpg)
 
 你曾經試過用分類（Categories）或是標籤（Tags）來嘗試著分類你的筆記嗎？
 
@@ -28,7 +24,7 @@ tags:
 
 比如說這篇《原創性與好奇心》筆記底下的 See Also 我會有一些相關的筆記跟註解，寫這些註解的實際用處是讓我在寫註解的時候就**再經過一次思考與咀嚼**。
 
-![原創性與好奇心](curiosity-note-screenshot.png)
+![原創性與好奇心](./assets/curiosity-note-screenshot.png)
 
 但是這樣的關聯通過分類或是標籤不是很容易發現，但有時我自己腦子裡有時候可以想到一些可能有關的筆記填寫進去，這邊反倒是靠著我自己的**聯想**能力。而其他的部分可以靠關鍵字搜尋或許有機會找到一些。
 
@@ -39,7 +35,7 @@ Obsidian 的畫布是一種可以把多篇筆記、圖片放到一個平面上�
 
 而我的用法也很簡單：我把每一篇筆記都放到同一個畫布裡面，並且把**相關的筆記放在一起**，我的畫布遠遠看是這樣：
 
-![我的筆記畫布](canvas-screenshot.png)
+![我的筆記畫布](./assets/canvas-screenshot.png)
 
 裡面的每個色塊是一個分類群組，而每個群組都會有一個圖示來讓我在遠遠的鳥瞰時就可以知道他是哪個分類，比如說中間左邊的哭臉是**情緒**群組，情緒左邊的大腦圖示是**哲學、記憶、思考**，我的分類通常都不會太精確。
 
@@ -49,7 +45,7 @@ Obsidian 的畫布是一種可以把多篇筆記、圖片放到一個平面上�
 
 當我找到覺得最相關、最適合存放的位置時，就會把那篇筆記放下去，舉上面那篇《原創性與好奇心》的筆記，他被放置的地方是這裡：
 
-![原創性筆記在畫布的位置](curiosity-note-in-canvas.png)
+![原創性筆記在畫布的位置](./assets/curiosity-note-in-canvas.png)
 
 這個時候旁邊通常都會是跟這篇筆記非常相關的內容，這個時候我也會再閱讀一下旁邊的筆記，並且把相關的筆記放入 See Also 裡面。
 
@@ -59,7 +55,7 @@ Obsidian 的畫布是一種可以把多篇筆記、圖片放到一個平面上�
 
 比如說當我閒逛到下圖這一區的時候，標題以及前面露出來的內文就可以讓我快速重新提取資訊並且思考關聯性。
 
-![screenshot-partial-content.png](./screenshot-partial-content.png)
+![screenshot-partial-content.png](./assets/screenshot-partial-content.png)
 
 
 而在畫布**閒逛**本身也很重要，有很多有趣的想法都需要這樣**不經意的提起**。比如說在公司的茶水間閒聊，或是在大家一起吃下午茶或是雞排的時候併發的一些想法。在畫布的閒逛也替代了某種隨機的閱讀，並且透過標題以及開頭內文的輔助來形成快速提取資訊。

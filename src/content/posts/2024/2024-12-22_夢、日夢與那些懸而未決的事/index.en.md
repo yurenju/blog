@@ -2,7 +2,7 @@
 title: Dreams, Daydreams, and Unresolved Matters
 ---
 
-![[ceiling-tree-shadows.jpg]]
+![ceiling-tree-shadows.jpg](./assets/ceiling-tree-shadows.jpg)
 
 There's a theory that dreams are byproducts of memory consolidation. When we fall into deep sleep, the various experiences of joy, anger, sorrow, and pleasure from the day are sorted and filed away in our brain. Some of these newly formed memories are stored into long-term memory, and the dust stirred up during this process forms our dreams.
 

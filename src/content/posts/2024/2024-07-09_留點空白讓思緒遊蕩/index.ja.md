@@ -2,7 +2,7 @@
 title: 余白を残して思考を彷徨わせる
 ---
 
-![cover_mind-wandering.jpg](cover_mind-wandering.jpg)
+![cover_mind-wandering.jpg](./assets/cover_mind-wandering.jpg)
 
 私たちは、ぼんやりすることにあまりにもケチだ。
 

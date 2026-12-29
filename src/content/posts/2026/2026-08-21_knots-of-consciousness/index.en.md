@@ -7,7 +7,7 @@ For the past few years I have been unusually drawn to the idea of boundaries. Wh
 
 Watching boundaries gather and come undone has quietly become part of daily life.
 
-![[sea.jpg]]
+![sea.jpg](./assets/sea.jpg)
 
 Recently I saw an exhibition of Hiroshi Sugimoto's work, and came away with a clearer understanding of boundaries, or perhaps a blurrier one. In the *Seascapes* series, the clearest border of all seems to be the horizon, the line that divides the sea from the sky. But if you set sail toward it, everyone except Truman will discover that the boundary is endless.
 
@@ -15,7 +15,7 @@ And yet the horizon is the one thing that lets ancient people and modern people 
 
 A few weeks after the exhibition, we boarded a train toward Sagami Bay again, heading for the **Enoura Observatory**, designed and built by Sugimoto.
 
-![[enoura-observatory.jpg]]
+![enoura-observatory.jpg](./assets/enoura-observatory.jpg)
 
 The visitor's booklet opens like this (loosely translated from the Japanese):
 

@@ -2,15 +2,12 @@
 slug: 2023-10-09_pantheon
 title: 萬神殿的諸神不會讓雨滴入室內
 date: 2023-10-09
-image: cover_pantheon.jpg
 description: 其實是因為以前都是用為數眾多的蠟燭來照明，所以當時確實熱上升氣流可以讓小雨不致於淋入室內。但科技發達至今改用燈泡照明之後，神蹟就消失了。
 categories:
   - life
-tags:
-  - photo
 ---
 
-![cover_pantheon.jpg](./cover_pantheon.jpg)
+![cover_pantheon.jpg](./assets/cover_pantheon.jpg)
 
 「即使在下雨的時候，萬神殿的諸神也會讓雨水不會從洞口淋入室內」。
 

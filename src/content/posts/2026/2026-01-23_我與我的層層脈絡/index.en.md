@@ -6,7 +6,7 @@ In *Arrivals Hall*, the author mentions that the key to transforming from a fore
 
 There aren't many tall buildings near my residence, so visibility is excellent on clear days. One autumn day last year, I noticed for the first time that I could see Mount Fuji from the corridor outside my home. The reason I hadn't noticed before was due to the climate—only during autumn and winter does the air become clear enough to see that far. Since that day, stepping out each morning feels like spinning a capsule toy machine, occasionally revealing Mount Fuji in the distance.
 
-![[fujisan.jpg]]
+![fujisan.jpg](./assets/fujisan.jpg)
 
 Even more surprising than the capsule toy excitement was discovering that the position of each day's sunset was gradually moving closer to Mount Fuji. This reminded me of earth science class—the Earth's axial tilt causes the sunset position to shift daily. With Mount Fuji as a reference point, this change becomes even more apparent.
 
@@ -18,7 +18,7 @@ In autumn, I could leisurely sit at an outdoor table sipping hot tea and reading
 
 This, too, is what it means to be a foreigner—unable to shake the habit of constantly comparing things to home, at least for now.
 
-![[taipei-101-sunrise.jpg]]
+![taipei-101-sunrise.jpg](./assets/taipei-101-sunrise.jpg)
 
 But recently, while flipping through old photos, I found one of sunrise over Taipei 101.
 
@@ -32,4 +32,4 @@ Even having missed it, this experience, this amusing anecdote, and this connecti
 
 Let these beautiful slices of context layer upon one another, building up to form the one-of-a-kind person I am today.
 
-![[fuji-diamond.jpg]]
+![fuji-diamond.jpg](./assets/fuji-diamond.jpg)

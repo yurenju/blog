@@ -2,7 +2,7 @@
 title: "Writing as a Belated Understanding"
 ---
 
-![[writing-belated-understanding.jpg]]
+![writing-belated-understanding.jpg](./assets/writing-belated-understanding.jpg)
 
 A few months ago, I discussed with a friend the subtle differences between writing by hand and typing on a keyboard. Since then, I've gradually returned to using notebooks and pens for taking notes. I don't even have the feeling of "reclaiming" handwriting because I never really started. Since getting my first laptop in high school, I've barely done any extensive handwriting.
 

@@ -2,15 +2,12 @@
 slug: 2023-09-12_migration
 title: 遷徙
 date: 2023-09-12
-image: cover_migration.jpg
 description: 搬到新居大半年了，對於這邊的環境都還在適應中，不過這邊的車流與速度真的是很快，是該加入他們，還是維持自己的步調總是個兩難。
 categories:
   - life
-tags:
-  - living
 ---
 
-![車流](./cover_migration.jpg)
+![車流](./assets/cover_migration.jpg)
 
 搬到新居大半年了，對於這邊的環境都還在適應中，不過這邊的車流與速度真的是很快，是該加入他們，還是維持自己的步調總是個兩難。
 

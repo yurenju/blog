@@ -2,13 +2,12 @@
 slug: 2023-07-15_blog-migration
 title: 網誌遷移至 yurenju.blog
 date: 2023-07-15
-image: cover_blog-migration.jpg
 description: blog 從 medium 遷移至 yurenju.blog
 categories:
 - life
 ---
 
-![Blog 遷移封面](cover_blog-migration.jpg)
+![Blog 遷移封面](./assets/cover_blog-migration.jpg)
 
 經過了幾周來來回回的修整，總算弄的差不多了，接下來 Blog 就會遷移到 https://yurenju.blog/ 了。
 

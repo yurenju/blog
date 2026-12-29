@@ -12,7 +12,7 @@ MCPは、AIがツールの使用方法を理解するためのオープン標準
 
 ちょうど仕事で関連するタスクがあり、関連事項を調査する必要があったため、ProtocolinkとMoralisを使用してUniswapのMCPを作成し、Claude Desktop内で直接取引できるようにしました。
 
-![[uniswap-mcp.png]]
+![uniswap-mcp.png](./assets/uniswap-mcp.png)
 
 デモは[こちらのYouTubeリンク](https://www.youtube.com/watch?v=7fRmwQYaBLg)でご覧いただけます。
 
@@ -20,7 +20,7 @@ MCPは、AIがツールの使用方法を理解するためのオープン標準
 
 数か月前、VercelのAI SDK 3.0を見た時、将来のソフトウェアユーザーインターフェースが大きく変わる可能性があることを実感しました。その発表には、天気を尋ねた後、直接天気表示インターフェースを生成できるツールが含まれていました。
 
-![[vercel-ai-sdk.png]]
+![vercel-ai-sdk.png](./assets/vercel-ai-sdk.png)
 
 最初は完全に動的なUI生成だと思いましたが、ドキュメントを詳しく読むと、実際には[UIを事前定義する](https://sdk.vercel.ai/docs/ai-sdk-ui/generative-user-interfaces#create-ui-components)必要があることが分かりました。
 

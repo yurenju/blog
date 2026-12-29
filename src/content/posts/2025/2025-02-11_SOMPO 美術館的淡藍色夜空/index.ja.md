@@ -3,7 +3,7 @@ title: SOMPO美術館の淡いブルーの夜空
 ---
 
 
-![[sompo-outside.jpg]]
+![sompo-outside.jpg](./assets/sompo-outside.jpg)
 
 今日、SOMPO美術館でアジア唯一のゴッホ「ひまわり」シリーズ『花瓶の中の十四本のひまわり』を鑑賞してきた。けれど、思いがけず別のアーティスト、石神雄介の夜空に関する作品に出会い、幼い頃のいくつかの記憶がよみがえってきた。
 
@@ -25,7 +25,7 @@ title: SOMPO美術館の淡いブルーの夜空
 
 だから、この絵画『星を見た日』(The day we saw the stars)を目にした時も、同じように夜空、流星、そして夢のように透明な質感を持つ人物に引き込まれた。
 
-![[the-day-we-saw-the-stars.jpg]]
+![the-day-we-saw-the-stars.jpg](./assets/the-day-we-saw-the-stars.jpg)
 
 この絵を見つめていると、心の中に「Nightfall」が響いてくる。歌詞に描かれているように、命はただ一瞬の輝きに過ぎない。流れ星が夜空を横切るように、夕暮れ時の光と影に優しく支えられながら飛び、この短くも美しい淡いブルーの夜空を駆け抜けていく。
 

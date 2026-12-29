@@ -2,7 +2,7 @@
 title: ChatGPT as a Reflection and Extension of Curiosity
 ---
 
-![Cover image](./cover_chatgpt-curiosity-reflection.jpg)
+![Cover image](./assets/cover_chatgpt-curiosity-reflection.jpg)
 
 The root of originality is curiosity. Just as a good **question** is itself an essential component of the **answer**, curiosity is also a form of original power. — Paul Graham[^1]
 

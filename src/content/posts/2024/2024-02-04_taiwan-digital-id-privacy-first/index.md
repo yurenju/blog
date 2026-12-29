@@ -2,14 +2,9 @@
 slug: 2024-02-04_taiwan-digital-id-privacy-first
 title: 概念驗證：隱私優先的台灣居民數位身分
 date: 2024-02-04
-image: cover_twfido-w3c-dids-vc-verification.png
 description: tw-did 是一個實驗性質的專案，整合了行動自然人憑證、W3C DIDs/VC 標準與 Semaphore 零知識證明框架，並且從專案的產出來窺探未來的模樣，以及審視現在的不足之處。
 categories:
   - tech
-tags:
-  - DID
-  - VC
-  - 行動自然人憑證
 ---
 
 在 W3C DIDs 系列文章裡面，從首篇《[從 Facebook 無端封鎖帳號來看數位身分的問題與 DID 解決方案](https://yurenju.blog/posts/2023-08-21_fb-ban-and-did-solution/)》提出了現今常用的數位身分掌控在大型企業如 Google 或是 Facebook 手裡，他們可以刪除你的數位身分而不需要你的允許或同意；第二篇《[W3C DIDs：拆解權力結構的數位身分標準](https://yurenju.blog/posts/2024-01-01_w3c-dids-redefining-identity-authority/)》從 W3C DIDs 標準出發，更深入了探討透過 DIDs 與 VC 標準要怎麼樣解決數位身分的自主權與隱私權的問題；到第三篇《[Semaphore：強化隱私的身分解決方案](https://yurenju.blog/posts/2024-02-02_semaphore/)》更深入的理解前沿科技如 Semaphore 如何提供**匿名但可驗證**的開發套件。
@@ -24,7 +19,7 @@ tags:
 ## 行動自然人憑證
 在台灣報稅時，最方便的方式是直接採用線上報稅。而其中一種驗證身分方式就是**自然人憑證**。自然人憑證是一張晶片卡，裡面有一把私鑰儲存在安全晶片當中，並且可以透過晶片讀卡機來簽名與驗證，作為一個台灣居民的數位憑證。
 
-![自然人憑證插卡](./moica.png)
+![自然人憑證插卡](./assets/moica.png)
 
 尚未有擁有卡片的民眾會需要透過戶政事務所現場臨櫃申請，公所發行實體卡片後，就可以用這張晶片卡到其他公務機關使用，比如說線上報稅服務。
 
@@ -34,7 +29,7 @@ tags:
 
 驗證時將會透過生物識別如指紋或是人臉辨識保護，解鎖之後用安全硬體裡面的私鑰進行簽名與身分驗證。
 
-![行動自然人憑證的綁定與驗證](./twfido.png)
+![行動自然人憑證的綁定與驗證](./assets/twfido.png)
 
 行動自然人憑證解決了實體晶片卡的不便問題，透過手機就可以驗證自己的台灣居民身分。如果以便利性為目標來說，確實解決了一大問題。另外使用生物驗證裝置、無須記憶密碼，並且採用手機的安全區域存放私鑰，安全性也足夠。搭配上沒有離開手機的指紋或是臉部辨識資料，整體上算是個面面俱到的解決方案。
 
@@ -42,7 +37,7 @@ tags:
 
 在這之前要先說明一下當使用者要到一個機關使用行動自然人憑證進行台灣居民身分的驗證時，將會使用內政部的 API 進行驗證程序。
 
-![行動自然人憑證依靠內政部的 API](./twfido-issues.png)
+![行動自然人憑證依靠內政部的 API](./assets/twfido-issues.png)
 
 ### 自主性
 行動自然人憑證雖然透過非對稱式密碼學進行身分驗證，但該服務的發行方同時也參與了驗證程序，這代表如果政府想要封鎖特定台灣居民時，可以在驗證程序呼叫 API 時，透過黑名單來拒絕提供驗證服務。
@@ -70,13 +65,13 @@ tw-did 提供了一個網頁服務，此服務首先透過行動自然人憑證�
 
 當透過行動自然人服務確認持有者是台灣居民以及擁有該 DID 識別後，tw-did 作為發行方就可以發行 VC 格式的憑證給使用者了。發行時 tw-did 將會使用發行者 DID 簽署該憑證，並且提供給持有者下載收藏憑證。整體的發行流程如下：
 
-![行動自然人憑證整合 W3C DIDs/VC 的發行流程](./twfido-w3c-dids-vc-issuance.png)
+![行動自然人憑證整合 W3C DIDs/VC 的發行流程](./assets/twfido-w3c-dids-vc-issuance.png)
 
 發行流程的步驟二依然有呼叫內政部 API 並且提供使用者身分證字號，但是這是唯一一次會揭露持有者身分的 API 呼叫，而在驗證流程並不會揭露是哪個持有者正在進行驗證。
 
 假設現在有一個銀行支援了 W3C DIDs/VC 標準的驗證流程，使用者就可以出示這張憑證來證明他自己確實是台灣公民，流程圖如下。
 
-![行動自然人憑證結合 W3C DIDs/VC 的驗證流程](cover_twfido-w3c-dids-vc-verification.png)
+![行動自然人憑證結合 W3C DIDs/VC 的驗證流程](./assets/cover_twfido-w3c-dids-vc-verification.png)
 
 當驗證機關如銀行請求使用者提供特定的 VC 格式憑證時會一併提出一個密碼學挑戰。使用者收到這個請求時，會使用自己 DID 所對應的私鑰針對密碼學挑戰進行回覆，並且把原始的 VC 憑證、挑戰以及挑戰回覆（也就是簽名）一併包裝成**可驗證展示文件**（Verifiable Presentation, VP）回覆給銀行。
 
@@ -91,7 +86,7 @@ tw-did 提供了一個網頁服務，此服務首先透過行動自然人憑證�
 
 雖然發行者可以把憑證標記成撤銷，但即使如此這個憑證的發行者簽章還是有效的，因為簽章的結果是**不可否認**的。這代表即使憑證被撤銷了，驗證者還是可以自行決定要不要採用這個情況的憑證。
 
-![vc 的各種狀態是分開驗證](./vc-autonomy.png)
+![vc 的各種狀態是分開驗證](./assets/vc-autonomy.png)
 
 就如同上圖的狀態，VC 的各種狀態是分開驗證的。驗證期限並不會影響到驗證發行者簽名，憑證被撤銷了也不會影響到驗證發行者簽名。
 
@@ -113,7 +108,7 @@ Semaphore 整合相較於一般 W3C DIDs 標準驗證程序來說，可以做到
 
 但我們在上一篇文章有提過 Semaphore 是一個開發套件，並不是一個像是 W3C DIDs 的標準，所以在 tw-did 實驗專案我們所進行的工作是將 Semaphre 嘗試整合到 W3C DIDs/VC 標準。比較好的作法是建立一個新的 DID Method 比如說 `did:semaphore` 並且制定各種互動方式，但考量到時間以及實作的難易程度，我們決定先用 `did:web` 來包裝 semaphore 驗證方式作為實驗的評估方案。
 
-![行動自然人憑證整合 semaphore 框架](./twfido-semaphore-issuance.png)
+![行動自然人憑證整合 semaphore 框架](./assets/twfido-semaphore-issuance.png)
 
 在 Semaphore 整合的發行流程當中，使用者在透過行動自然人憑證服務確認自己的台灣居民身分後，接下來使用者會在客戶端產生 Semaphore Identity，這個身分識別由公開與秘密的部分所組成：
 - **公開**：Commitment，功能類似非對稱式密碼學的公鑰部分
@@ -121,7 +116,7 @@ Semaphore 整合相較於一般 W3C DIDs 標準驗證程序來說，可以做到
 
 而公開的 commitment 將會提供給 tw-did，它會被加入一個 Semaphore Group 裡面，作為具備台灣居民資格的證明。登記在 tw-did 的所有 commitments 清單任何人都可以取得，為公開資料。
 
-![semaphore 驗證流程](./twfido-semaphore-verification.png)
+![semaphore 驗證流程](./assets/twfido-semaphore-verification.png)
 
 在 Semaphore 驗證過程當中，驗證方如銀行會發起一個密碼學挑戰，而只有具備台灣居民資格的 Semaphore Identity 才有辦法產生正確的挑戰回覆。
 
@@ -133,7 +128,7 @@ Semaphore 整合相較於一般 W3C DIDs 標準驗證程序來說，可以做到
 
 我們可以把一般的非對稱式密碼學與 Semaphore 零知識證明的證明驗證流程比較一下。
 
-![Semaphore 與常規的非對稱式密碼學的比較](./pkc-semaphore-comparison.png)
+![Semaphore 與常規的非對稱式密碼學的比較](./assets/pkc-semaphore-comparison.png)
 
 一般的非對稱式密碼學將會使用私鑰進行簽章，並且驗證者則會需要取得相對應的公鑰進行驗證。由於公鑰就代表了 DID 的鑰匙對，所以 DID 身分資訊還是會有一定程度的曝光。而在 Semaphore 的驗證流程並不需要提供代表特定身分所相對應的特定 commitment，而只需要所有符合資格的 commitments 清單即可，如此一來就可以在不揭露身分的前提下面進行驗證。
 

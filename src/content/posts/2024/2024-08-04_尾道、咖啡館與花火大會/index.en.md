@@ -2,7 +2,7 @@
 title: Onomichi, a Café, and the Fireworks Festival
 ---
 
-![Cover photo](./cover_onomichi-cafe-fireworks.jpg)
+![Cover photo](./assets/cover_onomichi-cafe-fireworks.jpg)
 
 "I saw you walk past the café thirty minutes ago," the owner said with a smile, wiping down the counter.
 
@@ -14,7 +14,7 @@ The owner's English was quite good, and the customer next to me seemed to be a r
 
 Fireworks festivals are the brilliant sparks inevitably encountered when visiting Japan in summer. The shoulder-to-shoulder crowds aren't exactly my preference, but the enthusiasm of the food stalls and everyone dressed in yukata create a summer atmosphere worth experiencing—one of the reasons I returned to Onomichi. However, since I planned to take the ropeway up to Senkoji Temple on the mountain tomorrow to watch the fireworks, quite a distance from this seaside café, I wasn't sure I'd have a chance to come back for that draft beer. In any case, after a brief chat, I left.
 
-![Cable car](./cable-car.jpg)
+![Cable car](./assets/cable-car.jpg)
 
 "I'll come again tomorrow," I told the owner before leaving. Finding a café that suits you during travel is difficult. When such a café occasionally appears, it feels as precious as discovering an oasis in the desert.
 
@@ -32,7 +32,7 @@ After the doctor left, the owner told me he was studying English and actively lo
 
 Before leaving the café, the owner said he had reserved a few spots along the embankment near the café where you could see the fireworks. If I couldn't find a suitable place at Senkoji Temple on the mountain, I was welcome to watch from his reserved spot. I was touched. To him, I was just a customer he had met twice, yet he was willing to save a spot for me. I cherished this opportunity to build connections with locals.
 
-![Festival scene in the shopping street](./festival.jpg)
+![Festival scene in the shopping street](./assets/festival.jpg)
 
 That evening, amid crowds comparable to those watching Taipei 101's New Year's fireworks, I spotted the café owner from afar preparing dumpling dishes, along with the draft beer owner I'd met the day before. I waved to them.
 
@@ -48,4 +48,4 @@ Like traveling alone through space and occasionally encountering another starshi
 
 Hello, thank you, see you next time.
 
-![Blooming fireworks](./fireworks.jpg)
+![Blooming fireworks](./assets/fireworks.jpg)

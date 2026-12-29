@@ -2,7 +2,7 @@
 title: Before the Perplexity Comet Browser Release
 ---
 
-![[perplexity-comet-browser.jpg]]
+![perplexity-comet-browser.jpg](./assets/perplexity-comet-browser.jpg)
 
 Perplexity is about to launch a new browser called Comet. While we don't know what it will actually look like, it's interesting to imagine. Suppose this browser enables human-AI collaboration for web browsing. For instance, when you need to find information, it could search across various search engines, read through results, and organize the data for you. If you need to update Google Docs or Notion, it could directly open the web page and modify the document. If that's the case, the impact could be quite significant.
 

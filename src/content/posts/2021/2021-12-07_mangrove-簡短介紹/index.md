@@ -1,24 +1,16 @@
 ---
 title: "Mangrove 簡短介紹"
-author: "Yuren Ju"
+slug: 2021-12-07_mangrove-簡短介紹
 date: 2021-12-07T07:56:10.218Z
-lastmod: 2023-06-06T13:44:48+08:00
 categories: [tech]
-
-description: ""
-
-subtitle: "Mangrove 是一個不需鎖定資產的 Orderbook 形式的 DeFi 交易協定，不需要先將資產存入一個智能合約中才可以開始提供流動性，更可以用靈活的策略來提供流動性，比如說直接用放在 Compound 的資產提供流動性。"
-
-images:
-  - "/posts/2021-12-07_mangrove-簡短介紹/images/1.png"
-  - "/posts/2021-12-07_mangrove-簡短介紹/images/2.png"
+description: "Mangrove 是一個不需鎖定資產的 Orderbook 形式的 DeFi 交易協定，不需要先將資產存入一個智能合約中才可以開始提供流動性，更可以用靈活的策略來提供流動性，比如說直接用放在 Compound 的資產提供流動性。"
 ---
 
 Mangrove 是一個不需鎖定資產的 Orderbook 形式的 DeFi 交易協定，不需要先將資產存入一個智能合約中才可以開始提供流動性，更可以用靈活的策略來提供流動性，比如說直接用放在 Compound 的資產提供流動性。
 
 達成這個目的的方式，就是讓每筆訂單（或是說 Offer）都是一段可執行的程式碼 (稱為腳本 Script，不過要注意這段 Script 也是智能合約) 加一個觸發條件，當觸發條件滿足後就這段 Script 就會被執行，並且在執行完之後會再次檢查是否有滿足觸發條件，也就是有沒有確實地交換兩種代幣，如果沒有交換成功，這筆交易就會 revert。
 
-![image](images/1.png)
+![image](./assets/1.png)
 
 舉例來說如果上圖為 Mangrove 訂單簿，每個訂單都會是一個 Offer。每個 Offer 裡面都包含了：
 
@@ -37,7 +29,7 @@ Mangrove 是一個不需鎖定資產的 Orderbook 形式的 DeFi 交易協定，
 
 1.  不需要剛開始就鎖定資金，入金到某個智能合約
 2.  資金利用效率比較高，沒在用的時候還是可以放在其他 DeFi 產品生利息
-    ![image](images/2.png)
+    ![image](./assets/2.png)
     另外在 Mangrove 裡面還可以用一段 Code 管理許多 Offers，當一個 Offer 被吃掉後，他也可以同時更新其他由同一份 Code 管理的 Offer 的價格資訊，不需要像是一般 Maket Maker 那樣重複的取消、建立新的訂單，只需要更新 Offer 的參數即可。
 
 ### 參考資料

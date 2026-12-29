@@ -2,15 +2,12 @@
 slug: 2023-10-15_journey-of-fear-and-gain
 title: 就是這股恐懼將我一路帶到這裡
 date: 2023-10-15
-image: cover_fear.jpg
 description: 我沒有我自己的答案，但至少在這一路的探索上，有趣這件事情讓我過上了時而精彩時而痛苦的旅程。不管我有沒有找到我自己關於偉大的成就的答案，至少這一路上我很開心跟享受這個路程。
 categories:
   - life
-tags:
-  - fear
 ---
 
-![艾冉：「就是這股恐懼將我一路帶到這裡。」  ](./cover_fear.jpg)
+![艾冉：「就是這股恐懼將我一路帶到這裡。」  ](./assets/cover_fear.jpg)
 
 《葬送的芙莉蓮》的艾冉：「就是這股恐懼將我一路帶到這裡。」
 

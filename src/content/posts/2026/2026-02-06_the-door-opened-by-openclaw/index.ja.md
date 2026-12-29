@@ -1,7 +1,7 @@
 ---
 title: OpenClawが開いた扉
 ---
-![[openclaw-logo.png]]
+![openclaw-logo.png](./assets/openclaw-logo.png)
 
 「OpenClawは他のAI Botと何が違うの？」
 
@@ -19,7 +19,7 @@ title: OpenClawが開いた扉
 
 最終的に彼と話し合った結果、こんな成果が生まれました。
 
-![[bernard-cafe-scout.png]]
+![bernard-cafe-scout.png](./assets/bernard-cafe-scout.png)
 
 
 話を戻すと、「OpenClawと他のAI Botとの違い」を聞かれたら、私はこう答えます。OpenClawは「ソフトウェアエンジニアのパートナーがいて、しかもそのパートナーにパソコンを渡した」ようなものだと。パソコン上の既存のツールを使って問題を解決するだけでなく、最も重要なのは**ツールを作ったり修正したりできる**ことです。手持ちのツールでGoogle マップの画像が見られないなら、プログラムを修正して画像閲覧機能を追加してしまうのです。
@@ -32,7 +32,7 @@ title: OpenClawが開いた扉
 
 さらに評価の仕組みも付けて、次回のニュース選定の参考にしてもらっています 😁
 
-![[bernard-daily-news.png]]
+![bernard-daily-news.png](./assets/bernard-daily-news.png)
 
 もちろん、ここで部屋の中の象に触れないわけにはいきません。OpenClawは本当にそんなに危険なのでしょうか？
 

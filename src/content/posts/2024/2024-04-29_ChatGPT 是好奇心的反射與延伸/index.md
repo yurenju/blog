@@ -2,15 +2,12 @@
 slug: 2024-04-29_chatgpt-curiosity-reflection
 title: ChatGPT 是好奇心的反射與延伸
 date: 2024-04-29
-image: cover_chatgpt-curiosity-reflection.jpg
 description: 表面上來看使用 ChatGPT 是想要尋求解答，但背後的力量泉源是好奇心與提問。
 categories:
   - tech
-tags:
-  - ChatGPT
 ---
 
-![封面照片](./cover_chatgpt-curiosity-reflection.jpg)
+![封面照片](./assets/cover_chatgpt-curiosity-reflection.jpg)
 
 原創性的根源是好奇心，就像是問題與答案的關係一樣，既然一個好的**提問**本身就是**答案**的重要組成，這也代表好奇心也是一種原創的力量。 — Paul Graham[^1]
 

@@ -19,12 +19,12 @@ These past few days at Nansho-so in Morioka, the crimson maple leaves against th
 
 In my days in Japan, the sense of seasons washes over me like the rhythm of rolling waves. If I carefully fold, write down, and preserve these memories, they will eventually become my own tree rings, recording the traces of life lived on this land.
 
-![[sakura.jpg]]
+![sakura.jpg](./assets/sakura.jpg)
 
-![[hydrangea.jpg]]
+![hydrangea.jpg](./assets/hydrangea.jpg)
 
-![[mitaka-festival.jpg]]
+![mitaka-festival.jpg](./assets/mitaka-festival.jpg)
 
-![[fujimt.jpg]]
+![fujimt.jpg](./assets/fujimt.jpg)
 
-![[autumn-leaves.jpg]]
+![autumn-leaves.jpg](./assets/autumn-leaves.jpg)

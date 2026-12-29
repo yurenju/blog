@@ -1,7 +1,7 @@
 ---
 title: Surviving a Prompt Injection
 ---
-![[prompt-injection-hero-en.png]]
+![prompt-injection-hero-en.png](./assets/prompt-injection-hero-en.png)
 
 
 > **Update, 2026-08-07 8pm**: I later got a few comments on Facebook suggesting this may have been an Opus 4.8 hallucination. If that's what it was, so much the better, at least nothing was actually compromised. Even so, this incident convinced me that I really had let my guard down too far. If you're running in auto mode, it's safer to develop inside an isolated environment, and if something does go wrong, it's much easier to contain.
@@ -34,7 +34,7 @@ There were far too many lessons here to list.
 
 But the principle is this: if you're going to run anything in auto mode, the Agent has to be locked in a restricted environment, and whatever credentials you give it must be scoped and revocable at any time. On top of that, you have to make sure the Coding Agent can't reach any resource on the Host.
 
-![[wsl-sandbox-diagram-en.png]]
+![wsl-sandbox-diagram-en.png](./assets/wsl-sandbox-diagram-en.png)
 
 I built my setup on Windows, but the approach is similar on other operating systems. What it comes down to is creating several WSL Linux guest instances, one per purpose, none of which can mount the Windows Host disks, and stripping the regular user's sudo privileges entirely so that a guest instance can't escape its own environment.
 

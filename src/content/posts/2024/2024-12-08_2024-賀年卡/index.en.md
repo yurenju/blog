@@ -3,7 +3,7 @@ title: 2024 New Year Card
 ---
 
 
-![[New Year card.jpg]]
+![New Year card.jpg](./assets/New%20Year%20card.jpg)
 
 Yesterday, I received a New Year card from a friend. Holding it at year's end brings a sense that everything from this year has gently settled, worthy of revisiting—though I'd like to turn back a bit further, starting from the year before last.
 

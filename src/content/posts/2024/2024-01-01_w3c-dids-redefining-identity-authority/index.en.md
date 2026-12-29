@@ -2,7 +2,7 @@
 title: "W3C DIDs: A Digital Identity Standard Dismantling Power Structures"
 ---
 
-![Cover photo](./cover_w3c-dids.jpg)
+![Cover photo](./assets/cover_w3c-dids.jpg)
 
 In the previous related article *[Examining Digital Identity Issues and DID Solutions Through Facebook's Unjust Account Suspension](https://yurenju.blog/posts/2023-08-21_fb-ban-and-did-solution/)*, I revisited the current state of digital identity through my own tragedy of being suspended by Facebook without cause, and briefly mentioned [W3C DIDs](https://w3c.github.io/did-core/), a standard attempting to disrupt this status quo. Now I want to explore more deeply how the W3C DIDs mechanism can transform the current landscape.
 
@@ -31,7 +31,7 @@ W3C Decentralized Identifiers (DIDs) is a standard for **decentralized identity*
 
 For example, when Alice purchases a game called *First Fantasy*, developed by game developer "SE", on a gaming purchase platform (let's call it Stream), Stream will issue Alice a proof of game purchase.
 
-![VC and DID game purchase example](./did-game-example.png)
+![VC and DID game purchase example](./assets/did-game-example.png)
 
 In this scenario, Stream as the platform will have a DID identity, and Alice will also have a personal DID identity. Before Alice purchases the game, Stream will first find verification information from Alice's DID identity and verify this Alice DID identity. The DID standard specifies what this verification information should be.
 
@@ -39,7 +39,7 @@ After Alice passes DID verification and purchases the game, Stream will issue Al
 
 A DID identity looks like this:
 
-![did-identifier](did-identifier.png)
+![did-identifier](./assets/did-identifier.png)
 
 A DID identity consists of three fields separated by colons. The first field is always the string `did`, the second field is the DID Method. Since there are many different types and platforms for cryptography-based digital identities—including blockchain platforms, non-blockchain platforms, public key information placed on users' own websites, and even locally generated public keys—the access methods for these different DID types are called DID Methods, and the second field indicates which DID Method this DID identity uses. The third field is an identifier string specific to the particular DID Method.
 
@@ -129,13 +129,13 @@ This example describes that the issuer is `did:web:streamgame.com`, the person w
 
 What's important here is that the `proof` field contains the issuer's signature information for this VC. Anyone who obtains this file can verify whether it was indeed signed and issued by Steam. After Alice obtains this credential, she can present it to others or companies to prove she owns this game.
 
-![VC game purchase credential with signature](./did-game-example-with-signature.png)
+![VC game purchase credential with signature](./assets/did-game-example-with-signature.png)
 
 For example, the game company "SE" that developed *First Fantasy*, the game she purchased, has released the next generation game *Middle Fantasy*, and the new version isn't sold on Stream but instead available for digital purchase on "SE"'s official website. However, buyers can enjoy a 40% discount on *Middle Fantasy* by providing proof of purchasing *First Fantasy*.
 
 Additionally, since the `id` attribute in `credentialSubject` records Alice's DID identity, when "SE"'s official website confirms that the user is the purchaser recorded in the VC, they can also request the user's DID signature to ensure they are indeed the purchaser of this purchase proof, not someone who stole it.
 
-![Requesting purchaser signature before buying game with discount](./did-game-example-for-discount.png)
+![Requesting purchaser signature before buying game with discount](./assets/did-game-example-for-discount.png)
 
 Next, let's use this same example to examine the differences between current identity verification mechanisms and DID-based identity verification mechanisms.
 

@@ -9,17 +9,17 @@ The good news is that in the age of AI, building software to translate Japanese 
 
 I recently built a browser extension called Naruhodo. It works like Google Translate for manga: while you're reading manga in your browser, press the translate button and it translates the Japanese text on the page into Chinese. During translation, Naruhodo maintains a set of translation notes that record the names and proper nouns it has already translated, so that translations stay as consistent as possible from chapter to chapter.
 
-![[naruhodo-hero.webp]]
+![naruhodo-hero.webp](./assets/naruhodo-hero.webp)
 
 That said, it only works in the browser. It doesn't support e-paper devices or mobile apps, so you'll need to read on a computer.
 
 Naruhodo doesn't upload whole page images to an LLM API. On first run, it downloads a machine learning model that runs locally. That model finds the speech bubbles and extracts the Japanese text on your own machine, and only the text is sent out for translation. Image data is never uploaded to the LLM. As a rule, the data sent out is limited to what translation actually requires.
 
-![[naruhodo-flow.webp]]
+![naruhodo-flow.webp](./assets/naruhodo-flow.webp)
 
 Because I'm also studying Japanese, I added a number of learning features. For example, there's a "learning mode" that shows kanji, kana readings, and romaji by default, while the Chinese translation only appears when you hover over it with the mouse. There's also a pronunciation feature. This lets me read through the text on my own first, and only look at the Chinese translation when I really can't figure it out.
 
-![[naruhodo-learn.webp]]
+![naruhodo-learn.webp](./assets/naruhodo-learn.webp)
 
 It started out as a browser extension just for my own use. Later I realized other people had the same need, so I developed it into the Naruhodo service. Calling an LLM API still costs money, so I added a simple payment feature. It runs roughly US$4 to 5 a month and lets you translate 3,000 pages a month, which is about 10 to 15 volumes.
 

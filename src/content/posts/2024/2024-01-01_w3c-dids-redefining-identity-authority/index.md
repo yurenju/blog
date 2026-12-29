@@ -2,17 +2,12 @@
 slug: 2024-01-01_w3c-dids-redefining-identity-authority
 title: W3C DIDs：拆解權力結構的數位身分標準
 date: 2024-01-01
-image: cover_w3c-dids.jpg
 description: 探討 W3C 去中心化身分識別（DIDs）的概念與應用，從分析當前數位身分服務的自主性和隱私性問題入手，進而闡述 DIDs 如何改善這些問題。通過案例分析，展示 DIDs 在實際使用中如何增強使用者的控制和保護隱私。
 categories:
   - tech
-tags:
-  - identity
-  - DID
-  - Decentralized Identifiers
 ---
 
-![封面照片](./cover_w3c-dids.jpg)
+![封面照片](./assets/cover_w3c-dids.jpg)
 
 上一篇相關文章《[從 Facebook 無端封鎖帳號來看數位身分的問題與 DID 解決方案](https://yurenju.blog/posts/2023-08-21_fb-ban-and-did-solution/)》從我被 Facebook 無端停權的慘劇中重新審視了數位身分的現狀，並且簡短的提到 [W3C DIDs](https://w3c.github.io/did-core/) 這個企圖打破這個現狀的標準，接下來想要更深入的來探討 W3C DIDs 的機制如何改變現狀。
 
@@ -33,7 +28,7 @@ W3C 去中心化身分識別（Decentralized Identifiers, DIDs）是一個**去�
 
 舉例來說，Alice 在一個遊戲購買平台（就叫這個平台 Stream 吧）購買一個由遊戲開發商 "SE" 開發的遊戲《最先幻想》時，Stream 會發給 Alice 一個遊戲購買證明。
 
-![VC 與 DID 使用遊戲購買的範例](./did-game-example.png)
+![VC 與 DID 使用遊戲購買的範例](./assets/did-game-example.png)
 
 這個情境底下 Stream 作為平台方會擁有一個 DID 身分識別，而 Alice 也會有一個作為個人的 DID 身分識別。Stream 在 Alice 購買遊戲之前，會先從 Alice 的 DID 識別裡面找出如何驗證的資訊，並且驗證這個 Alice DID 識別，DID 標準就是制定這些要如何驗證的資訊。
 
@@ -41,7 +36,7 @@ W3C 去中心化身分識別（Decentralized Identifiers, DIDs）是一個**去�
 
 一個 DID 識別長得像這樣：
 
-![did-identifier](did-identifier.png)
+![did-identifier](./assets/did-identifier.png)
 
 DID 識別由三個欄位組成並且以冒號分隔欄位。第一個欄位固定是字串 `did`，第二個欄位則是 DID Method，由於基於密碼學的數位身分有非常多不同的種類與平台，有區塊鏈平台、非區塊鏈平台、使用者放在自己網站上的公鑰資訊、甚至本地產生的公鑰也支援，這些不同的 DID 種類的存取方式稱為 DID Method，而第二個欄位就是標記這個 DID 識別使用了哪種 DID Method。第三個欄位則是針對特定 DID Method 的識別字串。
 
@@ -126,13 +121,13 @@ VC 跟 DID Document 一樣都是一個 JSON 檔案，如同前面的敘述所說
 
 這邊重要的是 `proof` 欄位裡面是發行方針對這個 VC 的簽署資訊，任何人拿到這個檔案之後都可以驗證這個檔案是否確實是由 Steam 所簽署與發布。Alice 取得這個憑證之後，就可以跟其他人或是廠商出示來證明他擁有這個遊戲。
 
-![附上簽名的 VC 遊戲購買憑證](./did-game-example-with-signature.png)
+![附上簽名的 VC 遊戲購買憑證](./assets/did-game-example-with-signature.png)
 
 舉例來說他購買的遊戲《最先幻想》的遊戲廠商 "SE" 推出了下個世代的遊戲《中間幻想》，而新版本並不在 Stream 上面販售，改在 "SE" 的官方網站可以購買數位版本，但是買家可以透過《最先幻想》的購買證明來享有《中間幻想》的六折優惠。
 
 另外由於在 `credentialSubject` 的 `id` 屬性有紀錄了 Alice 的 DID 識別，"SE" 官方網站在確認使用者是 VC 當中所紀錄的購買人時，也可以請求使用者 DID 的簽名，確保他就是這筆購買證明的購買者，而不是竊取的購買證明。
 
-![透過折扣購買遊戲前請求購買人簽名](./did-game-example-for-discount.png)
+![透過折扣購買遊戲前請求購買人簽名](./assets/did-game-example-for-discount.png)
 
 
 接下來我們用同一個範例來檢視現行身分驗證機制與採用 DID 身分驗證機制的不同之處。

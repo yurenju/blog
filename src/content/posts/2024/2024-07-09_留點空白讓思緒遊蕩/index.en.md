@@ -2,7 +2,7 @@
 title: Leave Some Space for the Mind to Wander
 ---
 
-![cover_mind-wandering.jpg](cover_mind-wandering.jpg)
+![cover_mind-wandering.jpg](./assets/cover_mind-wandering.jpg)
 
 We are far too stingy with letting ourselves zone out.
 

@@ -21,7 +21,7 @@ In Semaphore's usage scenarios, you don't need to input information like **accou
 ## Example Scenario
 ### Paper Tickets
 
-![ticket-paper.png](ticket-paper.png)
+![ticket-paper.png](./assets/ticket-paper.png)
 
 When using paper tickets, Alice obtains a paper ticket after purchasing it from the ticketing website. At the event venue, she presents the ticket to staff member Bob, who checks whether the ticket is valid. If correct, Bob allows Alice to attend the event.
 
@@ -29,7 +29,7 @@ Paper tickets have some inherent drawbacks. For instance, they require additiona
 
 ### Digital Tickets
 
-![ticket-digital.png](ticket-digital.png)
+![ticket-digital.png](./assets/ticket-digital.png)
 
 When using digital tickets, Alice must first log in to the ticketing platform with an account and purchase a ticket. After successful purchase, Alice is added to the audience list. Upon arrival at the event venue, she presents a QR code on her phone screen for entry. Bob verifies the ticket correctness through the QR code and then allows Alice to enter, with the system marking Alice's ticket as having entered.
 
@@ -39,7 +39,7 @@ The disadvantage is the digital footprint problem. It's fine when used reasonabl
 
 ### Semaphore Identity Authentication
 
-![cover_ticket-semaphore.png](cover_ticket-semaphore.png)
+![cover_ticket-semaphore.png](./assets/cover_ticket-semaphore.png)
 
 Semaphore is a development kit to help developers create an **anonymous yet verifiable** login mechanism. First, you still need to log in to the ticketing platform and purchase a ticket, but here the ticketing platform has users register their Semaphore Identity. If a name is entered, the ticketing platform will still know the user's name and corresponding ID number. For example, after Alice registers, her ID number `0x1234` will still correspond to her name Alice.
 
@@ -59,7 +59,7 @@ As mentioned earlier, the digital identity verification technologies commonly us
 
 Another more worrying concern is website intrusion incidents. When hackers break into a website and users have a lot of data and footprints on that website, these things become materials for fraud or the next intrusion, spread across the boundless internet. For instance, I myself am relatively careful and cautious when using the internet, but Google One's dark web monitoring function still shows that my data has been leaked in large quantities, and most of these leaks come from websites being compromised and sold on the dark web.
 
-![google-one-results.png](google-one-results.png)
+![google-one-results.png](./assets/google-one-results.png)
 
 When more websites use technologies like Semaphore, the data stored on websites is minimized. In situations where even the website itself cannot identify users' digital footprints, even if data is stolen, it becomes useless.
 

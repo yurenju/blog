@@ -2,17 +2,12 @@
 slug: 2023-10-23_account-abstraction
 title: Account Abstraction：那些解決沒有 ETH 就不能發起交易的提案們
 date: 2023-10-23
-image: cover_account-abstraction.jpeg
 description: 帳號抽象化（Account Abstraction, AA）這個名詞經常隨著上面這個問題一起被提及，而這又涉及到了幾個不同的以太坊改善提案（Ethereum Improvement Proposals, EIPs），不同提案中大量的技術內容則又讓人感到更困擾了。本文將會梳理與介紹幾個不同的提案，並且透過同樣的範例來解釋他們分別解決了什麼問題。
 categories:
   - tech
-tags:
-  - account abstraction
-  - ethereum
-  - blockchain
 ---
 
-![手持鈔票卻沒有兌幣機的時候](./cover_account-abstraction.jpeg)
+![手持鈔票卻沒有兌幣機的時候](./assets/cover_account-abstraction.jpeg)
 
 你曾經有 1000 USDC 在 Ethereum 帳號裡面卻因為沒有 ETH 而沒辦法發起交易嗎？
 

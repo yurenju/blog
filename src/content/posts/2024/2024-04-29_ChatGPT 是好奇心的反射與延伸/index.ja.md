@@ -2,7 +2,7 @@
 title: ChatGPTは好奇心の反射と拡張である
 ---
 
-![カバー写真](./cover_chatgpt-curiosity-reflection.jpg)
+![カバー写真](./assets/cover_chatgpt-curiosity-reflection.jpg)
 
 独創性の根源は好奇心である。問題と答えの関係と同様に、優れた**問い**それ自体が**答え**の重要な構成要素であるならば、好奇心もまた独創的な力の一つである。— Paul Graham[^1]
 

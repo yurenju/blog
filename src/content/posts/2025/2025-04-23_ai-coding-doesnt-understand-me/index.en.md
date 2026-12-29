@@ -6,11 +6,11 @@ Recently, one of the sub-projects in our company's new project experimented with
 
 We also hoped that with AI's assistance, we could significantly shorten the development cycle:
 
-![[reduce-development-cycle.png]]
+![reduce-development-cycle.png](./assets/reduce-development-cycle.png)
 
 If you've tried this on a slightly larger project, you can probably guess what our initial results were like:
 
-![[expected-and-actual.png]]
+![expected-and-actual.png](./assets/expected-and-actual.png)
 
 Whenever we wanted AI to do a bit more, it often couldn't follow our expectations. Most work that can be completed in one go is usually simple, clear, and unambiguous tasks—these are usually done well.
 
@@ -29,18 +29,18 @@ Because it's not a mind reader—it won't know this context from just a few shor
 Teams can build consensus and clarify context through meetings and documentation. So how do we provide such information to AI? There are several things we can try.
 
 ## Use Rules to Define Direction
-![[rule-for-right-track.png]]
+![rule-for-right-track.png](./assets/rule-for-right-track.png)
 
 In Cursor, you can define rules. Although writing quality rules still requires a lot of time to consider and refine, rules can set a general direction for AI and bring its working style closer to the team's.
 
 For example, should we write tests? To what extent? What kind of git commit messages do we prefer? What are the component writing conventions, naming rules, and technology stack to adopt? Without communicating these, it will often do as it pleases, like a software engineer who just joined the team and hasn't yet adapted to the development culture.
 
 ## Break Down Specs and Progress Step by Step
-![[rules-specs-impl.png]]
+![rules-specs-impl.png](./assets/rules-specs-impl.png)
 
 Write a feature specification before implementation (of course, have it write it). Fully read and discuss the spec first, ensure what it wants to do is the same as what you want to do, then ask it to implement.
 
-![[rule-spec-workflow.png]]
+![rule-spec-workflow.png](./assets/rule-spec-workflow.png)
 
 You don't have to write all the feature specs yourself. In our case, usually after creating a task in a project management service (like Asana), I tell it what I know this task should do, and ask it to write the spec. Then we discuss and update the spec it produced, and after completing the spec, open a new Chat Context and ask it to implement according to the spec.
 
@@ -48,7 +48,7 @@ If you feel the spec isn't written well, then revise the rule that generates the
 
 The length of specs will vary depending on team habits, but shorter ones are easier to read and make it easier to develop according to our intentions. This helps us better achieve our goals.
 
-![[feature-specs.png]]
+![feature-specs.png](./assets/feature-specs.png)
 
 As mentioned earlier, without context or consensus, it's very difficult to make the product we want. Besides establishing context and consensus through Rules, another way to avoid this problem is to set the goal first, but don't write all the specs at once—only write the spec for the feature you're about to complete.
 

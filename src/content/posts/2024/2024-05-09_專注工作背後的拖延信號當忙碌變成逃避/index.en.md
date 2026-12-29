@@ -2,7 +2,7 @@
 title: "The Procrastination Signal Behind Focused Work: When Busyness Becomes Avoidance"
 ---
 
-![cover](./cover_busy-as-avoidance.jpg)
+![cover](./assets/cover_busy-as-avoidance.jpg)
 
 "Usually when I'm working most diligently and industriously, it's actually when I'm procrastinating on something more important." When my friend said this over dinner a few weeks ago, I deeply resonated with it. After all, I'm quite the procrastination expert myself. Then recently, when I revisited Paul Graham's article "[How to Do Great Work](https://paulgraham.com/greatwork.html)," I found he addressed this same issue, making me realize this might be a common problem for many people. Here's what he wrote:
 

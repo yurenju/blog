@@ -12,7 +12,7 @@ If language is a pair of scissors, then concepts are the fabric. The different s
 
 By observing how language cuts through concepts, we can see what a particular culture values. Japanese has carved out the word "komorebi" (木漏れ日), the dappled sunlight filtering through leaves. In autumn and winter, the street in front of the station near my home is lined with ginkgo trees. After lunch, I often take walks along this street. Sitting beneath the amber-yellow ginkgos, I can feel the sunlight streaming through gaps in the leaves, hear the rustling whisper of leaves brushing against each other, and savor the lingering warmth of the winter sun in the crisp cold air.
 
-![[ginkgo.jpg]]
+![ginkgo.jpg](./assets/ginkgo.jpg)
 
 Across the street stands a row of cherry trees. At the tail end of spring, walking down this street reveals what the Japanese call "sakura fubuki" (桜吹雪): a storm of cherry blossoms swirling like snow. Walking along, petals occasionally brush gently against my face. When cars pass by, they stir up swirling pink vortexes. Both embody the imagery this word evokes.
 

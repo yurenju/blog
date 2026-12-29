@@ -2,13 +2,12 @@
 slug: 2024-04-24_three-scrubbers
 title: 三塊菜瓜布的伴侶關係觀察
 date: 2024-04-24
-image: cover_scrub-pad.jpg
 description: 「他連三塊菜瓜布的功能都分不清楚！」她說，一起坐在一桌的朋友們都笑翻了。
 categories:
   - life
 ---
 
-![菜瓜布](cover_scrub-pad.jpg)
+![菜瓜布](./assets/cover_scrub-pad.jpg)
 
 「他連三塊菜瓜布的功能都分不清楚！」她說，坐在一桌的朋友們都笑翻了。
 

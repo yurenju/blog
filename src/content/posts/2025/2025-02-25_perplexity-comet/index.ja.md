@@ -2,7 +2,7 @@
 title: Perplexity Cometブラウザのリリース前に
 ---
 
-![[perplexity-comet-browser.jpg]]
+![perplexity-comet-browser.jpg](./assets/perplexity-comet-browser.jpg)
 
 Perplexityが新しいブラウザ「Comet」をリリースしようとしている。実際にどのようなブラウザになるかはまだ分からないが、想像してみるだけでも興味深い。このブラウザが人間とAIが協力してウェブを利用するものだとすれば、例えば何か資料を探したいときに、AIが各種検索エンジンで検索し、情報を読み取って整理してくれる。Google ドキュメントやNotionを編集する必要があれば、直接ウェブページを開いて文書を更新してくれる。もしそうなれば、かなり大きな変化になるだろう。
 

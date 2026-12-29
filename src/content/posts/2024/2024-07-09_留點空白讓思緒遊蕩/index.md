@@ -2,16 +2,12 @@
 slug: 2024-07-09_mind-wandering
 title: 留點空白讓思緒遊蕩
 date: 2024-07-09
-image: cover_mind-wandering.jpg
 description: 我們太吝嗇於發呆了。除了填滿自己以外，不如也找時間放空自己，沖澡、獨自喝咖啡、散步、發呆。這樣的發散思考沒有預期，但或許會有答案。
 categories:
   - life
-tags:
-  - 放空
-  - 發呆
 ---
 
-![cover_mind-wandering.jpg](cover_mind-wandering.jpg)
+![cover_mind-wandering.jpg](./assets/cover_mind-wandering.jpg)
 
 我們太吝嗇於發呆了。
 

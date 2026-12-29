@@ -2,17 +2,12 @@
 slug: 2023-08-07_arc-navigate-with-nuance
 title: 從 Arc 瀏覽器來看情緒的體驗影響
 date: 2023-08-07
-image: cover_arc-screenshot.jpg
 description: 我也算是 Arc 瀏覽器的粉絲了。他們想要跟使用者分享一個功能的脈絡，而不只是它能作什麼而已，還有那些對使用者的情緒的微妙影響，不管是引導你進入全神貫注的心理狀態或是使用一個旋鈕調整顏色來提高使用者的玩味興致
 categories:
 - life
-tags:
-- arc
-- browser
-- emotion
 ---
 
-![arc browser screenshot](cover_arc-screenshot.jpg)
+![arc browser screenshot](./assets/cover_arc-screenshot.jpg)
 
 我也算是 Arc 瀏覽器的粉絲了。
 

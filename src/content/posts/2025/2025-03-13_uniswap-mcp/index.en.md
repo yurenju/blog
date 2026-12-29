@@ -12,7 +12,7 @@ The browser-assisted development mentioned earlier can also be achieved through 
 
 I happened to have a work-related task that required researching related matters, so I experimented with writing a Uniswap MCP using Protocolink and Moralis, allowing direct trading within Claude Desktop.
 
-![[uniswap-mcp.png]]
+![uniswap-mcp.png](./assets/uniswap-mcp.png)
 
 You can watch the demonstration at [this YouTube link](https://www.youtube.com/watch?v=7fRmwQYaBLg).
 
@@ -20,7 +20,7 @@ After completing this, it made me reflect on the development of messaging apps o
 
 A few months ago, when I saw Vercel's AI SDK 3.0, it was a moment when I realized that future software user interfaces might be very different. Their announcement included a tool that could generate a weather display interface directly after querying the weather.
 
-![[vercel-ai-sdk.png]]
+![vercel-ai-sdk.png](./assets/vercel-ai-sdk.png)
 
 I initially thought it was completely dynamic UI generation, but after carefully reading the documentation, I found that you still need to [predefine UI components](https://sdk.vercel.ai/docs/ai-sdk-ui/generative-user-interfaces#create-ui-components).
 

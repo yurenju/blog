@@ -1,18 +1,9 @@
 ---
 title: "NestJS 實作 EIP-4361 Ethereum 帳號登入機制"
-author: "Yuren Ju"
+slug: 2023-02-13_nestjs-實作-eip4361-ethereum-帳號登入機制
 date: 2023-02-13T01:32:31.752Z
-lastmod: 2023-06-06T13:45:14+08:00
 categories: [tech]
-
-description: ""
-
-subtitle: "Sign-in with Ethereum (SIWE) 是一個透過 Ethereum 的密碼學基礎建設作為登入的憑證，這樣既可以把擁有帳號的權力控制在自己手上，同時又可以取得單一登入方式的便利性。本文將會簡介 SIWE 以及如何使用 NestJS 整合之。"
-
-images:
-  - "/posts/2023-02-13_nestjs-實作-eip4361-ethereum-帳號登入機制/images/1.png"
-  - "/posts/2023-02-13_nestjs-實作-eip4361-ethereum-帳號登入機制/images/2.png"
-  - "/posts/2023-02-13_nestjs-實作-eip4361-ethereum-帳號登入機制/images/3.png"
+description: "Sign-in with Ethereum (SIWE) 是一個透過 Ethereum 的密碼學基礎建設作為登入的憑證，這樣既可以把擁有帳號的權力控制在自己手上，同時又可以取得單一登入方式的便利性。本文將會簡介 SIWE 以及如何使用 NestJS 整合之。"
 ---
 
 帳號註冊與登入以前大多都是透過電子信箱與密碼註冊，而近幾年來則逐漸被如 Google, Facebook 這樣的帳號提供商取代，使用者會想使用第三方登入無非就是因為可以只記住單一密碼的便利性而採用。
@@ -44,7 +35,7 @@ Issued At: ${issued-at}
 
 而整個流程當中比較重要的是 `nonce` 欄位，由於簽署後的訊息如果被中間人攔截之後就可以再次登入該服務，為了避免這樣的重送攻擊，請求登入的服務會需要實作一個額外的端點取得 `nonce` 亂數字串並且紀錄在系統當中，當使用者簽署登入訊息時就像上面的範例訊息一樣要把 `nonce` 附在其中，在使用者登入後把這個 `nonce` 標記成已使用或是刪除，如此一來這個簽署後的訊息就不能再次拿來登入使用。
 
-![image](images/1.png)
+![image](./assets/1.png)
 
 上面的流程圖當中 Attacker 即使拿到了使用者原本拿來登入的訊息，因為原本的那個 `nonce` 已經被系統刪除，所以即使取得原始訊息也無法再次拿來登入網站。
 
@@ -66,7 +57,7 @@ NestJS 提供了 `@nestjs/passport` 套件將 passport 策略整合入 NestJS �
 
 比如說要整合 `passport-google-oidc` 來實現 Google 帳號登入會需要建立一個 `GoogleStrategy` 類別繼承自 `PassportStrategy` 並且指定採用 `passport-google-oidc` 策略，整體運作的流程圖如下：
 
-![image](images/2.png)
+![image](./assets/2.png)
 
 當使用者發出請求到 `/login` 端點後 NestJS 就會觸發 `passport-google-oidc` 的 `authenticate()` 函式並且開始進行 Google 帳號認證，當完成後會重導到原本網站的 `/redirect`。
 
@@ -108,7 +99,7 @@ export class AuthController {
 
 要整合 SIWE 也是非常類似的方式，不同之處在於我們會需要在一個 Nonce Store 裡面產生與儲存亂數字串，並且於登入時檢查該亂數是否由系統發出並且使用完畢後刪除，避免攻擊者的重用攻擊：
 
-![image](images/3.png)
+![image](./assets/3.png)
 
 跟 `GoogleStrategy` 一樣我們會先需要實作一個 `EthereumStrategy`，並且在建構子內宣告 `SessionNonceStore` 作為 nonce store 用途，另外新增一個 `challenge()` 準備來承接 `/challenge` POST 端點傳遞過來的 request 物件，並且透過 `store.challenge()` 新增一筆 nonce 亂數字串回傳給 `/challenge` 端點。
 
