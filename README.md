@@ -18,13 +18,13 @@
 ### 安裝依賴
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### 開發
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 開啟瀏覽器訪問 [http://localhost:4321](http://localhost:4321) 即可看到網站。
@@ -32,16 +32,16 @@ npm run dev
 ### 建置
 
 ```bash
-npm run build
+pnpm build
 ```
 
 建置產物輸出至 `dist/`，全站約 1500+ 頁，建置時間約 40 秒；RSS feed 也會在這一步一併產出。
 
 ### 其他指令
 
-- `npm run preview` - 在本機預覽 production build
-- `npm run check` - 執行 `astro check`（型別檢查 + content collection 驗證）
-- `npm run test` - 執行 vitest 單元測試
+- `pnpm preview` - 在本機預覽 production build
+- `pnpm check` - 執行 `astro check`（型別檢查 + content collection 驗證）
+- `pnpm test` - 執行 vitest 單元測試
 
 ## 專案架構
 
