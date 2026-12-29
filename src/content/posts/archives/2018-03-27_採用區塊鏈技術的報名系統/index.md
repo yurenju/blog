@@ -66,4 +66,7 @@ images:
 但這也是個雙面刃，這樣的報名方式的技術門檻還是不低，首先要有 ETH 以外，還需要安裝 MetaMask 並且利用它完成報名。採用這樣的報名方式，短期看來還是比較適合採用在跟 Ethereum 相關的技術型活動。
 
 當然我們也期待有更好的基礎建設可以讓所有人使用區塊鏈技術時都可以變得非常簡單的那一天  —  就如同現在大家都可以輕鬆的透過瀏覽器上網際網路一般 😀
-` 本報名系統網站方面由我 ([Yuren Ju](https://github.com/yurenju)) 與 [KK Chen](https://github.com/bichenkk) 開發，並且由[謝永宸](https://github.com/willliw)撰寫第一版較複雜的押金制智能合約，後期由我修改成付費制的智能合約。本專案為開放源碼專案以 MIT 授權釋出。``[https://github.com/EtherTW/tickets](https://github.com/EtherTW/tickets) `
+
+本報名系統網站方面由我 ([Yuren Ju](https://github.com/yurenju)) 與 [KK Chen](https://github.com/bichenkk) 開發，並且由[謝永宸](https://github.com/willliw)撰寫第一版較複雜的押金制智能合約，後期由我修改成付費制的智能合約。本專案為開放源碼專案以 MIT 授權釋出。
+
+[https://github.com/EtherTW/tickets](https://github.com/EtherTW/tickets)

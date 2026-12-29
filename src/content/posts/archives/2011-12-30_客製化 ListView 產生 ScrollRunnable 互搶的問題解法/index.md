@@ -36,7 +36,8 @@ AbsListView 並沒有預留讓開發者存取 mFlingRunnable 的介面，拿不�
     }
 
 
-```所以當你要操作自己的 ScrollRunnable 的時候，先執行 smoothScrollBy(0, 0) 就行了。因為參數都是 0 所以基本上 Fling 的動作就會取消了。  
+```
+所以當你要操作自己的 ScrollRunnable 的時候，先執行 smoothScrollBy(0, 0) 就行了。因為參數都是 0 所以基本上 Fling 的動作就會取消了。  
   
 如果哪位看官有更好的解法請務必跟我說 :D  
   

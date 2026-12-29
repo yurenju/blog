@@ -54,11 +54,11 @@ jQuery.ajax.verify();
 接下來我們先來看一下相對簡單的例子要怎麼測試：ScreenManager:toggleScreen()：  
   
 ```
-toggleScreen: function scm\_toggleScreen() {
+toggleScreen: function scm_toggleScreen() {
   if (this.screenEnabled) {
     // Currently there is no one used toggleScreen, so just set reason as
     // toggle. If it is used by someone in the future, we can rename it.
-    this.\_screenOffBy = 'toggle';
+    this._screenOffBy = 'toggle';
     this.turnScreenOff();
   } else {
     this.turnScreenOn();
@@ -84,7 +84,7 @@ suite('toggleScreen()', function() {
   test('if screenEnabled is true', function() {
     ScreenManager.screenEnabled = true;
     ScreenManager.toggleScreen();
-    assert.equal(ScreenManager.\_screenOffBy, 'toggle');
+    assert.equal(ScreenManager._screenOffBy, 'toggle');
     assert.isTrue(stubTurnOff.called);
     assert.isFalse(stubTurnOn.called);
   });

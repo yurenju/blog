@@ -47,7 +47,7 @@ Trust Token 其實是由 Privacy Pass 延伸而來。Privacy Pass 就是由 Clou
 
 先看一下 Privacy Pass 是如何使用。因為這是實驗性的瀏覽器延伸套件所以看起來有點陽春，不過大致上還是可以了解整個概念。
 
-{{< youtube Zn1ygWSLyzo >}}
+[Privacy Pass 使用示範影片](https://www.youtube.com/watch?v=Zn1ygWSLyzo)
 
 以 hCaptcha 跟 Cloudflare 的應用為例，使用者第一次進到由 Cloudflare 提供服務的網站時，網站會跳出一些人類才可以解答的問題比如說「挑出以下是汽車的圖片」。
 
@@ -96,7 +96,8 @@ vH = rH + c(sH)
 ```
 
 我們舉第二個等式作為例子化簡：
-```vH = rH + c(sH)         // 把 r 展開成 v - cs
+```
+vH = rH + c(sH)         // 把 r 展開成 v - cs
 vH = (v - cs)H + c(sH)  // (v - cs)H 展開成 vH - csH
 vH = vH - c(sH) + c(sH) // 正負 c(sH) 消掉
 vH = vH
@@ -117,14 +118,14 @@ Privacy Pass 網站上透過了循序漸進的七種情境從最簡單的假設�
 如果我們要設計一個這樣可以兌換 token 來確認身分的系統，其中有一個方法是透過橢圓曲線 (elliptic curve) 完成。Client 挑選一個在橢圓曲線上的點 T 並且傳送給 Server，Server 收到後透過一個只有 Server 知道的純量 (scalar) s 對 T 運算後得到 sT 並且回傳給 Client，這個產生 sT 的過程稱為 Sign Point，不過實際上運作的原理就是橢圓曲線上的連續加法運算。
 
 ```
-SignPoint(T, s) =&gt; sT
+SignPoint(T, s) => sT
 ```
 
 等到 Client 需要兌換時只要把 T 跟 sT 給 Server，Server 可以收到 T 的時候再 Sign Point 一次看看是不是 sT 就知道是否曾經 issue 過這個 token。
 
 #### Issue
 
-以下的範例，左邊都是 Client, 右邊都是 Server。 `-&gt;` 代表 Client 發送給 Server，反之亦然。
+以下的範例，左邊都是 Client, 右邊都是 Server。 `->` 代表 Client 發送給 Server，反之亦然。
 ```
 // Client 發送 T 給 Server, 然後得到 sT
 T ->

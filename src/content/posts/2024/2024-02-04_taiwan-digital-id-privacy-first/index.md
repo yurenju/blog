@@ -148,12 +148,10 @@ Semaphore 整合相較於一般 W3C DIDs 標準驗證程序來說，可以做到
 
 這邊引用 Milestone 6 的影片如下：
 
-{{< rawhtml >}}
-<video width=100% controls>
-    <source src="tw-did-select-credentials.mp4" type="video/mp4">
+<video width="100%" controls>
+    <source src="/videos/tw-did-select-credentials.mp4" type="video/mp4">
     Your browser does not support the video tag.
 </video>
-{{< /rawhtml >}}
 
 
 這邊有兩個分頁，Web 分頁是發行者，SampleVerifier 分頁是驗證者。

@@ -28,9 +28,11 @@ images:
 其實第一件最麻煩的事情是要索取 publish_actions 權限需要 Facebook 審核，而且審核還需要有隱私頁面跟一些相關資料，並且頁面上還說需要五天的審核期，還好昨天睡一覺醒來已經通過了。
 
 通過審核剩下的事情就簡單得多，其實上面那個 gist 基本上已經把所有事情都做完了，不過有一點可以改善的是他自己實作了簡易的 multipart/form-data，不過在分享中文時出了一點問題，這邊我則是改用目前原生的 formData()，語法上也更加簡單。
-`var data = new FormData();
-data.append(&#39;source&#39;, dataURItoBlob(imageData), filename);
-data.append(&#39;message&#39;, message);`
+```js
+var data = new FormData();
+data.append('source', dataURItoBlob(imageData), filename);
+data.append('message', message);
+```
 
 另外遇到一個要額外處理的問題是 retina 的電腦如果直接把圖畫到 canvas 上面圖片會有些模糊，我用了一個 hidpi-canvas 的 polyfill 來解決這個問題，不過要注意到這個 polyfill 是在 getContext(‘2d’) 的時候才重新計算到底要用什麼大小的 canvas，所以改變 canvas 大小後，一定要接著呼叫 getContext(‘2d’) 讓 canvas 自動調整到適合的大小。
 

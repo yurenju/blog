@@ -27,7 +27,8 @@ gnome-shell --replace &
 要如何開始撰寫擴充程式的第一步呢？gnonme-shell 提供了建立一個簡易擴充套件的方式，鍵入以下指令：  
 ```
 gnome-shell --create-extension
-```接下來要輸入 Name, Description 跟 Uuid。輸入完畢之後，gnome-shell 會開啟你預設的編輯器，開啟一個由 gnome-shell 提供的樣板延伸套件。
+```
+接下來要輸入 Name, Description 跟 Uuid。輸入完畢之後，gnome-shell 會開啟你預設的編輯器，開啟一個由 gnome-shell 提供的樣板延伸套件。
 
   
 ```
@@ -37,18 +38,18 @@ const Mainloop = imports.mainloop;
 
 const Main = imports.ui.main;
 
-function \_showHello() {
-    let text = new St.Label({ style\_class: 'helloworld-label', text: "Hello, world!" });
-    let monitor = global.get\_primary\_monitor();
-    global.stage.add\_actor(text);
-    text.set\_position(Math.floor (monitor.width / 2 - text.width / 2), Math.floor(monitor.height / 2 - text.height / 2));
-    Mainloop.timeout\_add(3000, function () { text.destroy(); });
+function _showHello() {
+    let text = new St.Label({ style_class: 'helloworld-label', text: "Hello, world!" });
+    let monitor = global.get_primary_monitor();
+    global.stage.add_actor(text);
+    text.set_position(Math.floor (monitor.width / 2 - text.width / 2), Math.floor(monitor.height / 2 - text.height / 2));
+    Mainloop.timeout_add(3000, function () { text.destroy(); });
 }
 
 // Put your extension initialization code here
 function main() {
     Main.panel.actor.reactive = true;
-    Main.panel.actor.connect('button-release-event', \_showHello);
+    Main.panel.actor.connect('button-release-event', _showHello);
 }
 
 ```  

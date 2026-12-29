@@ -101,7 +101,7 @@ Ethereum 有很多不同的網路可以選擇，真正的以太幣 (ether) 是�
 
 **私有鏈 (private chain)**：跟上面的網路一樣，只是是可以由你自己創造，由於是自己創造的關係可以 mining 的速度調快一些，讓你很快就可以有測試用的以太幣可以用。
 
-**testprc**：這是一個 node.js 模組，他會提供一個模擬網路提供你測試用。上面也放了許多以太幣與跟其他 ethereum 相容的介面，所以可以用 `geth attach &lt;TESTRPC_ADDRESS&gt;` 直接連上來測試。
+**testprc**：這是一個 node.js 模組，他會提供一個模擬網路提供你測試用。上面也放了許多以太幣與跟其他 ethereum 相容的介面，所以可以用 `geth attach <TESTRPC_ADDRESS>` 直接連上來測試。
 
 文末再來解釋一下要怎麼連到這些網路。下面先列出幾個我遇到的疑問跟可能的解答。
 
@@ -124,7 +124,7 @@ Ethereum 有很多不同的網路可以選擇，真正的以太幣 (ether) 是�
 **2017/8/10 更新**：mist 在 0.9 版本以後支援切換到 rinkeby 網路，撰寫文章時我用的是 0.8.10。
 
 不同的測試網路會有不同的 faucet service 可用。例如我現在使用的 Rposten 網路可以用以下指令取得測試用的以太幣如下：
-`curl -X POST  -H &#34;Content-Type: application/json&#34; -d &#39;{&#34;toWhom&#34;:&#34;**YOUR_ADDRESS**&#34;}&#39; [https://ropsten.faucet.b9lab.com/tap](https://ropsten.faucet.b9lab.com/tap)`
+`curl -X POST  -H "Content-Type: application/json" -d '{"toWhom":"YOUR_ADDRESS"}' https://ropsten.faucet.b9lab.com/tap`
 
 如果在不同的測試網路，可以在網路上找那個測試網路的名稱加上 faucet，比如說 `kovan faucet` 。取得測試網路的以太幣後，你就可以照著[官方的指引](https://ethereum.org/token)開始寫 Smart Contract。
 
@@ -161,33 +161,55 @@ parity 同樣的用 `--help` 就可以看到使用 `--chain` 可以指定各種�
 **建立私有網路** 跟下一節 **使用 testrpc** 是我昨天 (2017/8/8) 在 Taipei Ethereum Meetup 聽到的，這邊有[當天的錄影](https://www.youtube.com/watch?v=-iXqJhSdVp0)，感謝講者 [李婷婷 Lee Ting Ting](https://medium.com/u/f939717fd7fb) 的分享。
 
 這邊用 geth 來建立私有網路，建立私有網路時需要一個 genesis.json 檔案來記錄這個私有區塊鏈網路的所有初始條件。在演講中她提供了一個最小化的 genesis.json：
-` {
-  &#34;config&#34;: {},``  // 每個 block 操作的 gas 上限，用在測試時調得愈高愈好，
-  // 避免測試時操作時花費的 gas 觸及上限，請參考[此文](https://github.com/ethereum/homestead-guide/blob/master/source/ether.rst#gas-and-ether)。
-  &#34;gasLimit&#34;: &#34;2000000000000&#34;,``  // 挖礦的困難度，調低一點會讓挖礦速度變快
-  &#34;difficulty&#34;: &#34;1&#34;,``  // 預先有以太幣的帳號，可以在這邊預先設定好某些帳號裡面的以太幣數量
-  &#34;alloc&#34;: {}
-} `
+```jsonc
+{
+  "config": {},
+
+  // 每個 block 操作的 gas 上限，用在測試時調得愈高愈好，
+  // 避免測試時操作時花費的 gas 觸及上限，請參考此文（https://github.com/ethereum/homestead-guide/blob/master/source/ether.rst#gas-and-ether）。
+  "gasLimit": "2000000000000",
+
+  // 挖礦的困難度，調低一點會讓挖礦速度變快
+  "difficulty": "1",
+
+  // 預先有以太幣的帳號，可以在這邊預先設定好某些帳號裡面的以太幣數量
+  "alloc": {}
+}
+```
 
 有了 genesis.json 後就可以用 `geth init` 初始化區塊鏈：
 `$ geth init genesis.json --datadir privatechain`
 
-`privatechain` 是一個不存在的目錄，執行上面的指令後會被建立。建立後就可以進入 `geth console` ，先用 `personal.createAccount(&#39;&#39;)` 建立帳號並且用 `miner.start()` 開始挖礦以及 `miner.stop()` 停止挖礦。
-` // networkid 是用來代表這個 network 的代碼，mainnet 是 1
+`privatechain` 是一個不存在的目錄，執行上面的指令後會被建立。建立後就可以進入 `geth console` ，先用 `personal.createAccount('')` 建立帳號並且用 `miner.start()` 開始挖礦以及 `miner.stop()` 停止挖礦。
+```console
+// networkid 是用來代表這個 network 的代碼，mainnet 是 1
 // 還有一些測試網路在 2~4 之間
 // 測試時就使用一個大一點的數字如 123 或 10000 就行了
-$ **geth --networkid 10000 --datadir privatechain console**``// 新增一個錢包地址
-&gt; **personal.newAccount(&#39;&#39;)**``// 開始挖礦
-&gt; **miner.start()**``// 第一次挖礦會有這個訊息，跑個幾分鐘後就會開始挖礦了。
-INFO [08-09|19:00:53] Generating DAG in progress               epoch=1 percentage=0 elapsed=2.953s``// 這邊的訊息代表開始挖到礦了
+$ geth --networkid 10000 --datadir privatechain console
+
+// 新增一個錢包地址
+> personal.newAccount('')
+
+// 開始挖礦
+> miner.start()
+
+// 第一次挖礦會有這個訊息，跑個幾分鐘後就會開始挖礦了。
+INFO [08-09|19:00:53] Generating DAG in progress               epoch=1 percentage=0 elapsed=2.953s
+
+// 這邊的訊息代表開始挖到礦了
 INFO [08-09|19:01:02] 🔨 mined potential block                  number=9 hash=476c02…e3084e
 INFO [08-09|19:01:02] Commit new mining work                   number=10 txs=0 uncles=0 elapsed=275.342µs
-INFO [08-09|19:01:03] Successfully sealed new block            number=10 hash=3788e4…eda782``// 停止挖礦
-**miner.stop()** `
+INFO [08-09|19:01:03] Successfully sealed new block            number=10 hash=3788e4…eda782
+
+// 停止挖礦
+miner.stop()
+```
 
 這時用下面的指令就可以看到目前的以太幣有多少，也可以用其他各式各樣的指令。
-`&gt; **eth.getBalance(eth.accounts[0])**
-285000000000000000000`
+```console
+> eth.getBalance(eth.accounts[0])
+285000000000000000000
+```
 
 ### 使用 testrpc
 
@@ -202,7 +224,7 @@ INFO [08-09|19:01:03] Successfully sealed new block            number=10 hash=37
 ![image](images/11.png)
 
 開啟另外一個 terminal，輸入以下指令就可以連進去 testrpc 所創建的模擬環境了。
-`$ geth attach [http://localhost:8545](http://localhost:8545)`
+`$ geth attach http://localhost:8545`
 
 ### 結語
 

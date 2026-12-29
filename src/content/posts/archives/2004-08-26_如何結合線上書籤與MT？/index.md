@@ -17,22 +17,25 @@ categories:
 接下來呢，你只要照著[RSS Tutorial](http://deanmckenzie.org/howtofeed.txt)的範例，把tutorial中的第一個範例填在主索引樣版的右欄(如果你的side bar在左邊就是左欄)，然後在把我的線上書籤的RSS填進MTList的標籤之間就可以啦。  
   
 以下是我的範例：  
-<div class="sidetitle">Blog</div>  
-<MTList name="feeds">  
-http://del.icio.us/rss/yurenju/blog  
-</MTList>  
-<MTListLoop name="feeds">  
-<MTRSSFeed>  
-  
-<div class="side">  
-<MTRSSFeedItems lastn="30">  
-<a href="<$MTRSSFeedItemLink$>"><$MTRSSFeedItemTitle$></a><br />  
-</MTRSSFeedItems>  
-  
-</MTRSSFeed>  
-</MTListLoop>  
-<div align="center"><a href="http://del.icio.us/yurenju/blog">----- 更多部落格 -----</a></div>  
-</div>  
+
+```html
+<div class="sidetitle">Blog</div>
+<MTList name="feeds">
+http://del.icio.us/rss/yurenju/blog
+</MTList>
+<MTListLoop name="feeds">
+<MTRSSFeed>
+
+<div class="side">
+<MTRSSFeedItems lastn="30">
+<a href="<$MTRSSFeedItemLink$>"><$MTRSSFeedItemTitle$></a><br />
+</MTRSSFeedItems>
+
+</MTRSSFeed>
+</MTListLoop>
+<div align="center"><a href="http://del.icio.us/yurenju/blog">----- 更多部落格 -----</a></div>
+</div>
+```
   
 延伸閱讀：[文森咖啡館](http://www.winsoncafe.com/)::[美味的Blogrolling](http://www.winsoncafe.com/archives/001190.html)  
   

@@ -44,22 +44,22 @@ Linux 版 (Linux 版我多處理了 vim 的暫存檔問題, 刪除 compreg.dat �
 ```
 #!/bin/bash
 
-FF\_PROFILE="$HOME/.mozilla/firefox/$1"
-FF\_EXT="extensions/EXTENSION\_NAME"
+FF_PROFILE="$HOME/.mozilla/firefox/$1"
+FF_EXT="extensions/EXTENSION_NAME"
 
 echo "copy files...."
-find . -maxdepth 1 -mindepth 1 \\
-        ! -name '.git' ! -name '\*.swp' \\
-        -printf "\\t%f\\n" -exec cp -r {} $FF\_PROFILE/$FF\_EXT \\;
+find . -maxdepth 1 -mindepth 1 \
+        ! -name '.git' ! -name '*.swp' \
+        -printf "\t%f\n" -exec cp -r {} $FF_PROFILE/$FF_EXT \;
 
-if \[ -e "$FF\_PROFILE/compreg.dat" \]; then
+if [ -e "$FF_PROFILE/compreg.dat" ]; then
     echo "remove compreg.dat"
-    rm "$FF\_PROFILE/compreg.dat"
+    rm "$FF_PROFILE/compreg.dat"
 fi
 
 echo "delete vim swap files..."
-find $FF\_PROFILE/$FF\_EXT -name \*.swp \\
-     -printf "\\t%f\\n" -exec rm {} \\;
+find $FF_PROFILE/$FF_EXT -name *.swp \
+     -printf "\t%f\n" -exec rm {} \;
 
 ```  
 Windows 版本要有兩個檔案 exculude.txt 跟 install.bat  
@@ -67,7 +67,7 @@ exclude.txt 裡面指包含一行： .git
   
 install.bat:  
 ```
-xcopy \* %APPDATA%\\Mozilla\\Firefox\\Profiles\\%1\\extensions\\EXTENSION\_NAME /E /Y /EXCLUDE:exclude.txt
+xcopy * %APPDATA%\Mozilla\Firefox\Profiles\%1\extensions\EXTENSION_NAME /E /Y /EXCLUDE:exclude.txt
 
 ```  
 

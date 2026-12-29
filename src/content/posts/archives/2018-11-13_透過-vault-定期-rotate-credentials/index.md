@@ -83,17 +83,19 @@ demo.js 會在幾個時機跟 vault/mysql 溝通：
 第 14 行是建立 `my_role` 這個角色，其中 `creation_statements` 用來指定建立該使用者時的 SQL 語法，在這邊也可以設定這個使用者對資料表的存取權限。另外這邊我們設定 `default_ttl` 是十秒鐘，代表透過這個 role 產生的 credential 建立後十秒鐘後會過期， `max_ttl` 為 20 秒則是因為 vault 支援 credential 延長的功能，最多可以延長到 20 秒。
 
 當執行 init.sh 後 vault 的設定就完成了，這時候可以利用 vault 來嘗試發出動態的 credential：
-`# 讀取 .env 裡面的環境變數
-$ export $(egrep -v &#39;^#&#39; .env | xargs)
-$ vault read database/creds/my-role``Key Value
+```console
+# 讀取 .env 裡面的環境變數
+$ export $(egrep -v '^#' .env | xargs)
+$ vault read database/creds/my-role
 
+Key Value
 ---
-
 lease_id database/creds/my-role/1nZSP653ppdsrCMwDM7qDtob
 lease_duration 10s
 lease_renewable true
 password A1a-4I90sOuUFcYKgeK9
-username v-token-my-role-4iDqk7sRI4m6Gocm`
+username v-token-my-role-4iDqk7sRI4m6Gocm
+```
 
 如果你手速夠快的話，可以馬上利用這組帳號密碼登入 MySQL，這組帳號密碼會在十秒後刪除。
 

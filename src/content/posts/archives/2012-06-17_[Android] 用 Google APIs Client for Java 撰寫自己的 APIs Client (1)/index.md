@@ -53,10 +53,10 @@ import com.google.api.client.json.JsonFactory;
 import com.google.common.base.Preconditions;
 
 public class SampleClient extends JsonHttpClient {
- public static final String DEFAULT\_BASE\_URL = "https://api.twitter.com/";
+ public static final String DEFAULT_BASE_URL = "https://api.twitter.com/";
 
  public SampleClient(HttpTransport transport, JsonFactory factory) {
-  super(transport, factory, DEFAULT\_BASE\_URL);
+  super(transport, factory, DEFAULT_BASE_URL);
  }
 }
 
@@ -79,7 +79,7 @@ public class TweetModel extends GenericJson {
  @com.google.api.client.util.Key("text")
  private String mText;
  
- @com.google.api.client.util.Key("created\_at")
+ @com.google.api.client.util.Key("created_at")
  private String mCreatedAt;
 
  public String getText() {
@@ -116,10 +116,10 @@ import com.google.api.client.json.JsonFactory;
 import com.google.common.base.Preconditions;
 
 public class SampleClient extends JsonHttpClient {
- public static final String DEFAULT\_BASE\_URL = "https://api.twitter.com/";
+ public static final String DEFAULT_BASE_URL = "https://api.twitter.com/";
 
  public SampleClient(HttpTransport transport, JsonFactory factory) {
-  super(transport, factory, DEFAULT\_BASE\_URL);
+  super(transport, factory, DEFAULT_BASE_URL);
  }
  
  public Users users() {
@@ -134,20 +134,20 @@ public class SampleClient extends JsonHttpClient {
   }
   
   public class GetTimeline extends JsonHttpRequest {
-   private static final String REST\_PATH = "1/statuses/user\_timeline/{screenname}.json";
+   private static final String REST_PATH = "1/statuses/user_timeline/{screenname}.json";
    
    @com.google.api.client.util.Key("screenname")
    private String mScreenName;
    
    private GetTimeline(String screenname) {
-    super(SampleClient.this, HttpMethod.GET, REST\_PATH, null);
+    super(SampleClient.this, HttpMethod.GET, REST_PATH, null);
     Preconditions.checkNotNull(screenname);
     mScreenName = screenname;
    }
    
-   public TweetModel\[\] execute() throws IOException {
+   public TweetModel[] execute() throws IOException {
     HttpResponse response = executeUnparsed();
-    TweetModel\[\] result = response.parseAs(TweetModel\[\].class);
+    TweetModel[] result = response.parseAs(TweetModel[].class);
     return result;
    }
   }
@@ -167,7 +167,7 @@ public class SampleClient extends JsonHttpClient {
 完成了 Client 之後，最後就可以利用以下的方法來調用 getTimeline 的 API：  
   
 ```
-TweetModel\[\] tweets = client.users().getTimeline("yurenju").execute();
+TweetModel[] tweets = client.users().getTimeline("yurenju").execute();
 for (TweetModel tweet : tweets) {
  Log.i("SAMPLE", tweet.getText());
 }

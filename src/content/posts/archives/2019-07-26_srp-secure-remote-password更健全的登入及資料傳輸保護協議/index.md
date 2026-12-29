@@ -72,21 +72,28 @@ SRP 協定規範了一個登入程序，當登入開始時 client 跟 server 都
 這個 session key 除了可以接著再產生 Challenge M1 傳給 Server 來驗證 client 外，同時也可以作為後續通訊加密用的密鑰。至於 session key `S` 要怎麼在雙方沒有交換機密訊息的狀況下雙方自行產生的呢？方法就是雙方使用手邊持有的資訊用不同的公式來產生 S。
 
 下圖裡有幾個變數定義如下：
-`### 使用者有的資訊
-
+```text
+### 使用者有的資訊
 - a: 使用者在這個 session 挑選的秘密
-- s: user&#39;s salt
-- p: user&#39;s password``### 伺服器有的資訊
+- s: user's salt
+- p: user's password
+
+### 伺服器有的資訊
 - b: 伺服器在這個 session 挑選的秘密
-- v: Password verifier, g^(H(s, p))``### 雙方都有的資訊
+- v: Password verifier, g^(H(s, p))
+
+### 雙方都有的資訊
 - H: hash function
 - N: 一個很大的質數
 - g: N 的產生因子，g 不斷的乘以自己並且用 N 取餘數可以產生 1~N-1 中的所有數值
 - k: Multiplier parameter (k = H(N, g)，可以想像他是一個常數
 - A: 使用者用公式 A = g^a 產生出來的數值
-- B: 伺服器用公式 B = kv + g^b 產生出來的數值`
-  ![image](images/7.png)
-  這邊 user 沒有 server 的秘密 b，而 server 沒有 user 的秘密 a，但是卻可以透過不同的公式（上圖中的最後一行）來組出相同的 session key S，而這把 session key 還可以為後續的通訊加解密來保證通訊安全，如此一來即使 https 通道被監聽了中間人還是無法解密這些資訊。
+- B: 伺服器用公式 B = kv + g^b 產生出來的數值
+```
+
+![image](images/7.png)
+
+這邊 user 沒有 server 的秘密 b，而 server 沒有 user 的秘密 a，但是卻可以透過不同的公式（上圖中的最後一行）來組出相同的 session key S，而這把 session key 還可以為後續的通訊加解密來保證通訊安全，如此一來即使 https 通道被監聽了中間人還是無法解密這些資訊。
 
 註：本文沒有解釋為什麼這樣可以組出相同的資訊，不過我會把實作細節跟附在文末。
 

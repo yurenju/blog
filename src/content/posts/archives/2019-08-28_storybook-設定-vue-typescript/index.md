@@ -32,7 +32,7 @@ $ vue-cli-service inspect
 
 而 storybook 也一樣[官方文件](https://storybook.js.org/docs/configurations/custom-webpack-config/#debug-the-default-webpack-config)內有寫，新增 `.storybook/webpack.config.js` 後加入：
 ```
-module.exports = **async** ({ config }) =&gt; console.dir(config.plugins, { depth: null }) || config;
+module.exports = async ({ config }) => console.dir(config.plugins, { depth: null }) || config;
 ```
 
 接著用以下指令即可列出 webpack 設定組態：

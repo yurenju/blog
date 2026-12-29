@@ -23,24 +23,28 @@ images:
 
 [GitHub - substack/tape: tap-producing test harness for node and browsers](https://github.com/substack/tape)
 
-Tape 是一個功能相當精簡的 test runner，感覺他的設計哲學跟 UNIX 很像，感覺很精鍊。這個 runner 只要 `require(&#39;tape&#39;)` 就可以開始使用並且內附一個 assertion，執行的時候只需要用 node 去執行該 test 即可，
+Tape 是一個功能相當精簡的 test runner，感覺他的設計哲學跟 UNIX 很像，感覺很精鍊。這個 runner 只要 `require('tape')` 就可以開始使用並且內附一個 assertion，執行的時候只需要用 node 去執行該 test 即可，
 `node test/my-test.js`
 
 如果有多個測試時，也可以用內附的指令來指定整個目錄執行。
 `tape test/*.js`
 
 舉個例子，我在寫的一個專案是一個可以存取 google spreadsheet 的小 library，其中一個 function 是 `auth()`，測試寫起來則是這樣：
-` const test = require(&#39;tape&#39;);
-const WorkshiftClient = require(&#39;../libs/workshift-client&#39;);
+```js
+const test = require('tape');
+const WorkshiftClient = require('../libs/workshift-client');
 const EMAIL = process.env.GOOGLE_CLIENT_EMAIL;
-const KEY = process.env.GOOGLE_PRIVATE_KEY;``test(&#39;auth&#39;, t =&gt; {
+const KEY = process.env.GOOGLE_PRIVATE_KEY;
+
+test('auth', t => {
   const client = new WorkshiftClient(EMAIL, KEY);
-  client.auth().then(() =&gt; {
+  client.auth().then(() => {
     t.equal(client.isAuth, true,
-           &#39;client.isAuth should be true if authenticated&#39;);
+           'client.isAuth should be true if authenticated');
     t.end();
   });
-}); `
+});
+```
 
 `test()` 的第二個參數是一個 callback 而 `t` 則是用於 assertion 以及一些工具如明確標示測試結束的 `t.end()`。所有可用的 assertion function 都列在 [tape 的 github 頁面](https://github.com/substack/tape)，一下子就可以看完所有 function。
 

@@ -16,8 +16,8 @@ categories:
   
 ```
 final PrismFlipper flipper = (PrismFlipper)findViewById(R.id.viewFlipper1);
-final String\[\] texts = new String\[\] { "Refresh", "go to last read position", "last read post" };
-flipper.setFrontText(texts\[0\]);
+final String[] texts = new String[] { "Refresh", "go to last read position", "last read post" };
+flipper.setFrontText(texts[0]);
 flipper.setBackground(new ColorDrawable(0xff3465a4));
 flipper.setTextColor(Color.WHITE);
 Button btn = (Button)findViewById(R.id.button1);
@@ -25,7 +25,7 @@ btn.setOnClickListener(new OnClickListener() {
    
  @Override
  public void onClick(View arg0) {
-  flipper.showNext(texts\[mPosition\], false);
+  flipper.showNext(texts[mPosition], false);
   mPosition = (mPosition + 1) % texts.length;
  }
 });
@@ -35,7 +35,7 @@ btn.setOnClickListener(new OnClickListener() {
    
  @Override
  public void onClick(View arg0) {
-  flipper.showNext(texts\[mPosition\], true);
+  flipper.showNext(texts[mPosition], true);
   mPosition = (mPosition + 1) % texts.length;
  }
 });

@@ -49,7 +49,7 @@ sudo ./serve.sh
 這個時候回到本機端的 Linux 建立 package forward  
   
 ```
-# echo 1 > /proc/sys/net/ipv4/ip\_forward
+# echo 1 > /proc/sys/net/ipv4/ip_forward
 # /sbin/iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 ```  
 

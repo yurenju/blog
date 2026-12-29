@@ -91,43 +91,53 @@ vault 整合 kubernetes service account 的方式是設定一組 token reviewer 
 Vault 部分的設定主要是啟用 kubernetes auth、設定 token reviewer 以及建立對應的 role 與 policy。
 
 在開始之前我們需要先取得接下來會需要用到的一些資訊，以下指令參考自 [Vault Agent with Kubernetes](https://learn.hashicorp.com/vault/identity-access-management/vault-agent-k8s)。
-``# 取得 service account (SA) 存在 k8s 的 secret name
-$ export VAULT_SA_NAME=$(kubectl get sa vault-auth -o jsonpath=&#34;{.secrets[\*][&#39;name&#39;]}&#34;)
+```bash
+# 取得 service account (SA) 存在 k8s 的 secret name
+$ export VAULT_SA_NAME=$(kubectl get sa vault-auth -o jsonpath="{.secrets[*]['name']}")
 
 # 將 Token Reviewer 的 JWT token 取出
 
-$ export SA_JWT_TOKEN=$(kubectl get secret $VAULT_SA_NAME -o jsonpath=&#34;{.data.token}&#34; | base64 --decode; echo)
+$ export SA_JWT_TOKEN=$(kubectl get secret $VAULT_SA_NAME -o jsonpath="{.data.token}" | base64 --decode; echo)
 
 # Kubernetes 的 CA
 
-$ export SA_CA_CRT=$(kubectl get secret $VAULT_SA_NAME -o jsonpath=&#34;{.data[&#39;ca\.crt&#39;]}&#34; | base64 --decode; echo)
+$ export SA_CA_CRT=$(kubectl get secret $VAULT_SA_NAME -o jsonpath="{.data['ca\.crt']}" | base64 --decode; echo)
 
 # cluster 的 host/ip，正式環境可以從 kubeconfig 裡面取得
 
-$ export K8S_HOST=$(minikube ip)``
+$ export K8S_HOST=$(minikube ip)
+```
 
 接著使用以下指令即可啟用 vault 的 kubernetes auth：
 `$ vault auth enable kubernetes`
 
 啟用後就可以設定 token reviewer 的相關資訊：
-`vault write auth/kubernetes/config \
-  token_reviewer_jwt=&#34;${`SA_JWT_TOKEN`}&#34; \
-  kubernetes_host=&#34;${`K8S_HOST`}&#34; \
-  kubernetes_ca_cert=&#34;${`SA_CA_CRT`}&#34;`
+```bash
+vault write auth/kubernetes/config \
+  token_reviewer_jwt="${SA_JWT_TOKEN}" \
+  kubernetes_host="${K8S_HOST}" \
+  kubernetes_ca_cert="${SA_CA_CRT}"
+```
 
 以上設定可以讓 vault 可以使用 token reviewer 的角色驗證接下來的 service account 是否合格，接下來則是設定每個 service account 對應的 vault role。下面的設定中採用了 `kubernetes-tx` 這個 policy，此時我們還沒建立，下一個步驟會建立該 policy。
-`vault write auth/kubernetes/role/tx \
+```bash
+vault write auth/kubernetes/role/tx \
     bound_service_account_names=tx \
     bound_service_account_namespaces=default \
     policies=kubernetes-tx \
-    ttl=336h`
+    ttl=336h
+```
 
 以上是 tx role，以我們舉例的簡易銀行 API 系統，我們還要新增 explorer 與 account role。新增完畢後下一步是新增對應的 policy 與指定給特定的 role。首先會需要新增一個 hcl 檔案，比如說 tx 會需要如下的 policy：
-` path &#34;database/creds/tx {
-  capabilities = [&#34;read&#34;]
-}``path &#34;database/creds/account-readonly {
-  capabilities = [&#34;read&#34;]
-} `
+```hcl
+path "database/creds/tx {
+  capabilities = ["read"]
+}
+
+path "database/creds/account-readonly {
+  capabilities = ["read"]
+}
+```
 
 並且用 write policy 寫入 vault 設定：
 `vault policy write kubernetes-tx tx.hcl`

@@ -27,17 +27,17 @@ categories:
 正巧手邊大家正在研究 node.js，不免俗的我們就用了它來實作了初版的 API Simulator，Jamie 把它叫做 mockingBird。這個時候 YAML spec 看起來像這樣：  
   
 ```
-\# APIs in V1
+# APIs in V1
 meta:
   version: draft
-v1\_articles:
+v1_articles:
   timestamp: '2011-07-19T08:54Z'
-  is\_end: true
+  is_end: true
   articles:
     - { article: 1 }
     - { article: 2 }
     - { article: 3 }
-  article\_count: 3
+  article_count: 3
 
 ```  
 而用瀏覽器開啟 http://127.0.0.1:8080/v1/articles 則會輸出以下結果：  
@@ -67,62 +67,62 @@ import json
 from random import randint, choice
 from datetime import datetime, timedelta
 
-firstnames = \['Ericka', 'Amie', 'Annabelle', 'Hugh', 'Carmella'\]
-lastnames = \['Hilts', 'Kowalsky', 'Cincotta', 'Gerken', 'Stults'\]
-devicenames = \['iPad', 'Android', 'Web'\]
+firstnames = ['Ericka', 'Amie', 'Annabelle', 'Hugh', 'Carmella']
+lastnames = ['Hilts', 'Kowalsky', 'Cincotta', 'Gerken', 'Stults']
+devicenames = ['iPad', 'Android', 'Web']
 basetime = datetime.today()
 lipsum='Lorem ipsum dolor sit amet, consectetur adipiscing elit. In sollicitudin elementum tristique. Nullam gravida bibendum magna viverra gravida. Cras nec mi a est malesuada dictum.'
 
-def gen\_id():
-    return uuid.uuid1().hex\[:24\]
+def gen_id():
+    return uuid.uuid1().hex[:24]
 
-def gen\_users(num=10):
-    users = \[\]
+def gen_users(num=10):
+    users = []
     for i in range(num):
         user = {}
-        user\['id'\] = gen\_id()
-        user\['email'\] = 'a%s@example.com' % randint(0,1000000)
-        user\['nickname'\] = "%s %s" % \\
-                           (choice(firstnames), \\
+        user['id'] = gen_id()
+        user['email'] = 'a%s@example.com' % randint(0,1000000)
+        user['nickname'] = "%s %s" % \
+                           (choice(firstnames), \
                            choice(lastnames))
         users.append(user)
     return users
 
-def gen\_comment(users, article\_id, timestamp):
+def gen_comment(users, article_id, timestamp):
     c = {}
-    c\['id'\] = gen\_id()
-    c\['creator\_id'\] = choice(users)\['id'\]
-    c\['creation\_device\_name'\] = choice(devicenames)
-    c\['article\_id'\] = article\_id
-    c\['timestamp'\] = timestamp
-    c\['text'\] = lipsum
+    c['id'] = gen_id()
+    c['creator_id'] = choice(users)['id']
+    c['creation_device_name'] = choice(devicenames)
+    c['article_id'] = article_id
+    c['timestamp'] = timestamp
+    c['text'] = lipsum
     return c
 
-def gen\_articles(users, num=20):
-    articles = \[\]
+def gen_articles(users, num=20):
+    articles = []
     for i in range(num):
         user = choice(users)
-        timestamp = basetime+timedelta(0,i\*10)
+        timestamp = basetime+timedelta(0,i*10)
         article = {}
-        article\['id'\] = gen\_id()
-        article\['creator\_id'\] = user\['id'\]
-        article\['creation\_device\_name'\] = choice(devicenames)
-        article\['timestamp'\] = timestamp.isoformat()
-        article\['text'\] = lipsum
-        article\['comment\_count'\] = randint(0,5)
-        article\['comments'\] = \[\]
-        for j in range(article\['comment\_count'\]):
-            c = gen\_comment(users, article\['id'\], \\
-                            (timestamp+timedelta(0,j\*10)).isoformat())
-            article\['comments'\].append(c)
+        article['id'] = gen_id()
+        article['creator_id'] = user['id']
+        article['creation_device_name'] = choice(devicenames)
+        article['timestamp'] = timestamp.isoformat()
+        article['text'] = lipsum
+        article['comment_count'] = randint(0,5)
+        article['comments'] = []
+        for j in range(article['comment_count']):
+            c = gen_comment(users, article['id'], \
+                            (timestamp+timedelta(0,j*10)).isoformat())
+            article['comments'].append(c)
 
         articles.append(article)
     return articles
 
-if \_\_name\_\_ == '\_\_main\_\_':
+if __name__ == '__main__':
     data = {}
-    data\['users'\] = gen\_users()
-    data\['articles'\] = gen\_articles(data\['users'\])
+    data['users'] = gen_users()
+    data['articles'] = gen_articles(data['users'])
     print json.dumps(data, indent=2)
 
 
@@ -135,47 +135,47 @@ version: 0
 api:
   articles:
     prefix: api
-    url: "articles.\*"
-    http\_method: GET
+    url: "articles.*"
+    http_method: GET
     response:
       timestamp: "timestamp"
-      is\_end: "true"
-      article\_count: "dummy\['articles'\].length"
-      articles: "params\['limit'\] ? dummy\['articles'\].slice(0,params\['limit'\]) : dummy\['articles'\]"
+      is_end: "true"
+      article_count: "dummy['articles'].length"
+      articles: "params['limit'] ? dummy['articles'].slice(0,params['limit']) : dummy['articles']"
   article:
     prefix: api
-    url: "article/(\\w+)$"
-    http\_method: GET
+    url: "article/(\w+)$"
+    http_method: GET
     response:
-      article: "findById(dummy\['articles'\], match)"
+      article: "findById(dummy['articles'], match)"
   users:
     prefix: api
     url: "users"
-    http\_method: GET
+    http_method: GET
     response:
-      users: "dummy\['users'\]"
+      users: "dummy['users']"
   
-  post\_article:
+  post_article:
     prefix: api
     url: article
-    http\_method: POST
+    http_method: POST
     response:
-      creator\_id: "params.creator\_id"
-      creation\_device\_name: "params.creation\_device\_name"
+      creator_id: "params.creator_id"
+      creation_device_name: "params.creation_device_name"
       text: "params.text"
       timestamp: "timestamp"
-      comment\_count: "0"
-      comments: "\[\]"
+      comment_count: "0"
+      comments: "[]"
       id: "generateId()"
   
-  post\_comment:
+  post_comment:
     prefix: api
     url: comment
-    http\_method: POST
+    http_method: POST
     response:
-      creator\_id: "params.creator\_id"
-      creation\_device\_name: "params.creation\_device\_name"
-      article\_id: "params.article\_id"
+      creator_id: "params.creator_id"
+      creation_device_name: "params.creation_device_name"
+      article_id: "params.article_id"
       text: "params.text"
       id: "generateId()"
       
@@ -195,13 +195,13 @@ api:
 ```
 articles:
     prefix: api
-    url: "articles.\*"
-    http\_method: GET
+    url: "articles.*"
+    http_method: GET
     response:
       timestamp: "timestamp"
-      is\_end: "true"
-      article\_count: "dummy\['articles'\].length"
-      articles: "params\['limit'\] ? dummy\['articles'\].slice(0,params\['limit'\]) : dummy\['articles'\]"
+      is_end: "true"
+      article_count: "dummy['articles'].length"
+      articles: "params['limit'] ? dummy['articles'].slice(0,params['limit']) : dummy['articles']"
 
 ```
 

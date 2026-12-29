@@ -98,7 +98,7 @@ Raiden 是一個基於 Ethereum (以太坊)的**鏈下交易方案**，主要想
 ![image](images/4.png)
 
 這邊的重點就是因為每個人擁有的 Balance Proof 都會經過對方的私鑰簽名，所以不論是哪一方呼叫了 `close()` 或是 `updateTransfer()`，此通道的 Smart Contract 都可以利用 Solidity 中的 `ecrecover()` 驗證簽名，當 Balance Proof 驗證正確後，Smart Contract 就可以確認這筆餘額雙方都確認無誤。
-`註：[Brian Po-han Chen](https://medium.com/u/b808cc1f2067) 寫過一篇文章[解釋如何使用 ecrecover](https://medium.com/taipei-ethereum-meetup/%E7%94%A8ecrecover%E4%BE%86%E9%A9%97%E7%B0%BD%E5%90%8D-694fa8ae3638)。`
+註：[Brian Po-han Chen](https://medium.com/u/b808cc1f2067) 寫過一篇文章[解釋如何使用 ecrecover](https://medium.com/taipei-ethereum-meetup/%E7%94%A8ecrecover%E4%BE%86%E9%A9%97%E7%B0%BD%E5%90%8D-694fa8ae3638)。
 
 ### 整個 Raiden 網路
 

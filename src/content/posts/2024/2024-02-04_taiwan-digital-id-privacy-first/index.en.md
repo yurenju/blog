@@ -153,12 +153,10 @@ You can see the introduction and videos for each milestone here: https://github.
 
 Here I'll embed the Milestone 6 video:
 
-{{< rawhtml >}}
-<video width=100% controls>
-    <source src="tw-did-select-credentials.mp4" type="video/mp4">
+<video width="100%" controls>
+    <source src="/videos/tw-did-select-credentials.mp4" type="video/mp4">
     Your browser does not support the video tag.
 </video>
-{{< /rawhtml >}}
 
 There are two tabs here: the Web tab is the issuer, and the SampleVerifier tab is the verifier.
 

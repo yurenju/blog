@@ -67,9 +67,9 @@ player.connect("playingUriChanged",
         });
 
 player.connect("playingSongPropertyChanged", 
-        function(emitter, title, property\_name, old\_value, new\_value){
-  if (property\_name == "rb:coverArt-uri")
-   $("#cover-art").attr('src', new\_value);
+        function(emitter, title, property_name, old_value, new_value){
+  if (property_name == "rb:coverArt-uri")
+   $("#cover-art").attr('src', new_value);
 });
 
 });

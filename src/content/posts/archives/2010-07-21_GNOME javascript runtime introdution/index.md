@@ -25,8 +25,8 @@ Gtk = imports.gi.Gtk;
 Gtk.init(Seed.argv);
 
 var window = new Gtk.Window();
-window.signal.hide.connect(Gtk.main\_quit);
-window.show\_all();
+window.signal.hide.connect(Gtk.main_quit);
+window.show_all();
 Gtk.main();
 
 ```  
@@ -41,8 +41,8 @@ import sys
 Gtk.init (sys.argv)
 
 window = Gtk.Window ();
-window.connect ("hide", Gtk.main\_quit);
-window.show\_all ();
+window.connect ("hide", Gtk.main_quit);
+window.show_all ();
 Gtk.main ();
 
 

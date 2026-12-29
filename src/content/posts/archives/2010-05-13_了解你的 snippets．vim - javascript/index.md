@@ -12,7 +12,7 @@ categories:
 按下 tab 就可以補齊成  
   
 ```
-method\_name: function (attribute) {
+method_name: function (attribute) {
 },
 
 ```

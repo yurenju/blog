@@ -17,39 +17,53 @@ subtitle: "剛剛的新聞 Node.js 6.0 釋出了，每次釋出其實 es6 的支
 #### let 與 const 支援
 
 let 是 es6 用來宣告變數的另一個方式，跟 var 不同的地方是 var 是 function scope 而不是 block scope，所以以下語法會讓你無法預期
-` if (true) {
+```js
+if (true) {
   var j = 1;
-}``console.log(j); // 輸出會是 1 而不是 undefined `
+}
+
+console.log(j); // 輸出會是 1 而不是 undefined
+```
 
 而 let 跟 const 到 node.js 6.0 才正式支援，不需要再透過 babel 轉換了。
 
 #### class 與 super 支援
 
 es6 之後支援使用 class 語法，不過其實跟用 function 與 prototype 實作是一樣的，只是打的字會少一點。
-` $ node --harmony``class Dog extends Animal {
+```js
+$ node --harmony
+
+class Dog extends Animal {
   bark() {
-    console.log(&#39;barking&#39;);
+    console.log('barking');
   }
-} `
+}
+```
 
 之前的版本都要透過 harmony 參數來使用 class，現在不用了。
 
 #### rest parameters
 
 這是可以用 … 來取代剩下來的參數，非常方便。
-` function rest(name, ...args) {
+```js
+function rest(name, ...args) {
   console.log(name); // foo
   console.log(args[0]); // bar
   console.log(args[1]); // baz
-}``rest(&#39;foo&#39;, &#39;bar&#39;, &#39;baz&#39;); `
+}
+
+rest('foo', 'bar', 'baz');
+```
 
 以前也是要用 harmony 打開，現在也不用了。
 
 #### destructuring
 
 可以用來方便的一次宣告或 assign 許多變數：
-`var [a, b, c] = [1, 2, 3]
-// a: 1, b: 2, c: 3`
+```js
+var [a, b, c] = [1, 2, 3]
+// a: 1, b: 2, c: 3
+```
 
 這個真的很方便，而且在 object assignment 也可以使用一樣的方法，可以讓源碼簡潔。
 

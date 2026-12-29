@@ -41,24 +41,24 @@ End If
 
 ```
 def join(child, n):  
-if Full(n\['LeftRoutingTable'\]) and \\  
-Full(n\['RightRoutingTable'\]) and \\  
-((n\['LeftChild'\] \== None) or (n\['RightChild'\] \== None)):  
- print '    ' + str(n\['Name'\]) + ' -- ' + str(child\['Name'\]) + ';'  
+if Full(n['LeftRoutingTable']) and \
+Full(n['RightRoutingTable']) and \
+((n['LeftChild'] == None) or (n['RightChild'] == None)):  
+ print '    ' + str(n['Name']) + ' -- ' + str(child['Name']) + ';'  
  accept(child, n)  
 else:  
- if not Full(n\['LeftRoutingTable'\]) or not Full(n\['RightRoutingTable'\]):  
-     join(child, n\['Parent'\])  
+ if not Full(n['LeftRoutingTable']) or not Full(n['RightRoutingTable']):  
+     join(child, n['Parent'])  
  else:  
-     m \= NodesNotEnoughChildren(n\['LeftRoutingTable'\], n\['RightRoutingTable'\])  
+     m = NodesNotEnoughChildren(n['LeftRoutingTable'], n['RightRoutingTable'])  
      if(m != None):  
          join(child, m)  
      else:  
-         \# Forward the JOIN request to one ofits adjacent nodes  
-         if n\['LeftAdjacent'\] != None:  
-             join(child, n\['LeftAdjacent'\])  
+         # Forward the JOIN request to one ofits adjacent nodes  
+         if n['LeftAdjacent'] != None:  
+             join(child, n['LeftAdjacent'])  
          else:  
-             join(child, n\['RightAdjacent'\])  
+             join(child, n['RightAdjacent'])  
 
 ```
 
@@ -80,29 +80,29 @@ return {
 }  
   
 def travel(node, tstr):  
-if node\['LeftChild'\] != None:  
-    tstr += '    ' + str(node\['Name'\]) + ' -- ' + str(node\['LeftChild'\]\['Name'\]) + ';\\n'  
-    tstr \= travel(node\['LeftChild'\], tstr)  
-if node\['RightChild'\] != None:  
-    tstr += '    ' + str(node\['Name'\]) + ' -- ' + str(node\['RightChild'\]\['Name'\]) + ';\\n'  
-    tstr \= travel(node\['RightChild'\], tstr)  
+if node['LeftChild'] != None:  
+    tstr += '    ' + str(node['Name']) + ' -- ' + str(node['LeftChild']['Name']) + ';\n'  
+    tstr = travel(node['LeftChild'], tstr)  
+if node['RightChild'] != None:  
+    tstr += '    ' + str(node['Name']) + ' -- ' + str(node['RightChild']['Name']) + ';\n'  
+    tstr = travel(node['RightChild'], tstr)  
 return tstr  
   
-root \= node('root')  
-child \= node('child')  
+root = node('root')  
+child = node('child')  
 join(child, root)  
   
-for i in range(0, int(sys.argv\[1\])):  
-c \= node(i)  
+for i in range(0, int(sys.argv[1])):  
+c = node(i)  
 join(c, root)  
-print 'Finish\\n'  
+print 'Finish\n'  
   
-tstr \= travel(root, '')  
+tstr = travel(root, '')  
   
-temp \= Template('graph G{\\n$info\\n}\\n')  
-s \= temp.substitute(info\=tstr)  
+temp = Template('graph G{\n$info\n}\n')  
+s = temp.substitute(info=tstr)  
   
-file \= open('temp.dot', 'w')  
+file = open('temp.dot', 'w')  
 file.write(s)  
 file.close()  
   

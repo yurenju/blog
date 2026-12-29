@@ -50,7 +50,7 @@ Pinkoi Utility 是一個安裝在 Google Spreadsheet 的外掛，功能主要有
 
 ![image](images/4.png)
 
-按下**擷取訂單（下載 json）**後，將會下載一個 pinkoi.txt 檔案，這時請把這個檔案上傳到 Google Drive 上任何一個地方。但別忘記檔名一定要是 pinkoi.txt，如果你下載多次變成 pinkoi (1).txt 請記得要把檔名改回來之後再上傳。同樣的如果 Google Drive 上已經有相同名字的檔案，請先移除後再上傳一次。
+按下**擷取訂單（下載 json）** 後，將會下載一個 pinkoi.txt 檔案，這時請把這個檔案上傳到 Google Drive 上任何一個地方。但別忘記檔名一定要是 pinkoi.txt，如果你下載多次變成 pinkoi (1).txt 請記得要把檔名改回來之後再上傳。同樣的如果 Google Drive 上已經有相同名字的檔案，請先移除後再上傳一次。
 
 上傳完之後回到試算表，按下 Load Pinkoi.txt 你就會看到試算表開始自動地幫你建立試算表分頁以及所有訂單資料囉！
 

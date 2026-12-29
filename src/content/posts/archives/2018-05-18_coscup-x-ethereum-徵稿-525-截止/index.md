@@ -21,10 +21,16 @@ images:
 
 ![image](images/1.png)
 
-`🦄 投稿傳送門： [http://bit.ly/coscup-ethereum-2018](http://bit.ly/coscup-ethereum-2018)`來 COSCUP 給場技術演講，即日起接受投稿！台灣最大開放源碼研討會即將於八月登場，而 Taipei Ethereum Meetup 也即將組織一整個跟區塊鏈相關議程喔`趕快點選投稿傳送門，並且記得在「其他備註」的欄位填寫「Submit to Taipei Ethereum Meetup」來確保是由我們的團隊成員來審核你們的稿件喔！``重要日期：
+🦄 投稿傳送門： [http://bit.ly/coscup-ethereum-2018](http://bit.ly/coscup-ethereum-2018)
+
+來 COSCUP 給場技術演講，即日起接受投稿！台灣最大開放源碼研討會即將於八月登場，而 Taipei Ethereum Meetup 也即將組織一整個跟區塊鏈相關議程喔
+
+趕快點選投稿傳送門，並且記得在「其他備註」的欄位填寫「Submit to Taipei Ethereum Meetup」來確保是由我們的團隊成員來審核你們的稿件喔！
+
+重要日期：
 
 - 5/25 截稿
-- 8/11 - 12 COSCUP 舉辦日期`
+- 8/11 - 12 COSCUP 舉辦日期
 
 Taipei Ethereum Meetup 社群在過去的這一年，舉辦了不少活動。身為社群的一份子真是既佩服大家願意投入的心力，也覺得能在其中也貢獻一點幫助感覺很棒。
 
@@ -63,7 +69,14 @@ Taipei Ethereum Meetup 社群在過去的這一年，舉辦了不少活動。身
 又更是因為這是跟別的社群的交流，我們既需要淺顯適合初學者的投稿題目讓還未深入了解區塊鏈的參與者可以更容易了解，也需要分享更深入的主題來研究討論目前遇到的艱難問題我們如何在區塊鏈的領域解決。
 
 如果你還躊躇未決，在這誠摯地邀請你來投稿，希望在夏天有機會能在 COSCUP 跟你一起分享區塊鏈的知識！
-`🦄 投稿傳送門： [http://bit.ly/coscup-ethereum-2018](http://bit.ly/coscup-ethereum-2018)`來 COSCUP 給場技術演講，即日起接受投稿！台灣最大開放源碼研討會即將於八月登場，而 Taipei Ethereum Meetup 也即將組織一整個跟區塊鏈相關議程喔`趕快點選投稿傳送門，並且記得在「其他備註」的欄位填寫「Submit to Taipei Ethereum Meetup」來確保是由我們的團隊成員來審核你們的稿件喔！``重要日期：
+
+🦄 投稿傳送門： [http://bit.ly/coscup-ethereum-2018](http://bit.ly/coscup-ethereum-2018)
+
+來 COSCUP 給場技術演講，即日起接受投稿！台灣最大開放源碼研討會即將於八月登場，而 Taipei Ethereum Meetup 也即將組織一整個跟區塊鏈相關議程喔
+
+趕快點選投稿傳送門，並且記得在「其他備註」的欄位填寫「Submit to Taipei Ethereum Meetup」來確保是由我們的團隊成員來審核你們的稿件喔！
+
+重要日期：
 
 - 5/25 截稿
-- 8/11 - 12 COSCUP 舉辦日期`
+- 8/11 - 12 COSCUP 舉辦日期

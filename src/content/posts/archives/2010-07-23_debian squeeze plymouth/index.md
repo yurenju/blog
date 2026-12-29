@@ -19,7 +19,7 @@ plymouth-x11 我猜測應該是 plymouth 跟 gdm 接合用的一些程序。
   
 裝好之後，請修改 /etc/default/grub，把下面這個參數加入 splash (原本應該是空的)：  
 ```
-GRUB\_CMDLINE\_LINUX="splash"
+GRUB_CMDLINE_LINUX="splash"
 
 ```  
 接著更新 grub 參數：  

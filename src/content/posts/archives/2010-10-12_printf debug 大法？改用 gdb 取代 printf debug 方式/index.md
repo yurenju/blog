@@ -12,29 +12,29 @@ categories:
   
 比如說有以下程式：  
 ```
-switch (m\_punct\_mode) {
-    case MODE\_DISABLE:
+switch (m_punct_mode) {
+    case MODE_DISABLE:
         {
-            g\_assert (ch == IBUS\_grave);
+            g_assert (ch == IBUS_grave);
             ...
             update ();
         }
         break;
-    case MODE\_INIT:
+    case MODE_INIT:
         {
-            m\_text.clear ();
+            m_text.clear ();
             ...
-            m\_cursor = 0;
+            m_cursor = 0;
         }
-    case MODE\_NORMAL:
+    case MODE_NORMAL:
         {
-            m\_text.insert (m\_cursor, ch);
+            m_text.insert (m_cursor, ch);
             ...
             update ();
         }
         break;
     default:
-        g\_assert\_not\_reached ();
+        g_assert_not_reached ();
     }
 
 ```  
@@ -43,7 +43,7 @@ switch (m\_punct\_mode) {
 ```
 b editor.cc:4
 commands
-print "MODE\_DISABLE"
+print "MODE_DISABLE"
 continue
 end
 
