@@ -77,7 +77,7 @@ Since LLMs can directly read and understand specifications, and through the Mode
 
 Gherkin syntax serves as an excellent bridge. It's a standard syntax that both humans and LLMs can understand, so we can use this specification to confirm implementation details before development, and after development is complete, let the LLM read this specification and use MCP to operate browsers and mobile devices for acceptance testing. For a detailed demonstration, please watch the YouTube video below.
 
-!youtube[WvGY_Jcm_kY]
+[Demo video: Claude Code running the acceptance tests](https://www.youtube.com/watch?v=WvGY_Jcm_kY)
 
 
 This not only serves as a communication tool with LLMs, but when it discovers that acceptance conditions aren't met, it can also observe and modify the implementation.

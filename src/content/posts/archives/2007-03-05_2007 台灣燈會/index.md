@@ -17,8 +17,4 @@ categories:
 
 [![](images/0.jpg)](http://picasaweb.google.com/yurenju/2007)
 
-[
-
-2007 台灣燈會
-
-](http://picasaweb.google.com/yurenju/2007)
+[2007 台灣燈會](http://picasaweb.google.com/yurenju/2007)
