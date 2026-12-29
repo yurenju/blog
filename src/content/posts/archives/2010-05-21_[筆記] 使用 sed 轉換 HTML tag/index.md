@@ -11,10 +11,10 @@ categories:
   
 建立檔案 convert.sed:  
 ```
-s/&/\\&amp;/g
-s/"/\\&quot;/g
-s/</\\&lt;/g
-s/>/\\&gt;/g
+s/&/\&amp;/g
+s/"/\&quot;/g
+s/</\&lt;/g
+s/>/\&gt;/g
 
 ```  
 使用以下指令來轉換你的 XML/HTML  

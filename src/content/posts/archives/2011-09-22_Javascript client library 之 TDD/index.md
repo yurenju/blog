@@ -38,7 +38,8 @@ test(
   }
 );
 
-```qunit 可以利用 stop() 停止整個 unit test 的進行，等到呼叫 start() 的時候再繼續執行。在這個測試中，qunit 會在 stop() 之後開始等待，等到呼叫到 callback method 裡面的 start() 之後才會繼續執行，這個時候就可以擷取到 equal() 所測試的結果。另外 expect() 可以指定預期會跑到的 assert 總共有幾個，在這個例子裡面只跑了一次 equal()，所以是 expect(1)。 當所有 test case 完成後，跑 qunit 的結果大略如下：  
+```
+qunit 可以利用 stop() 停止整個 unit test 的進行，等到呼叫 start() 的時候再繼續執行。在這個測試中，qunit 會在 stop() 之後開始等待，等到呼叫到 callback method 裡面的 start() 之後才會繼續執行，這個時候就可以擷取到 equal() 所測試的結果。另外 expect() 可以指定預期會跑到的 assert 總共有幾個，在這個例子裡面只跑了一次 equal()，所以是 expect(1)。 當所有 test case 完成後，跑 qunit 的結果大略如下：  
   
 
 [![](images/0.png)](http://2.bp.blogspot.com/-UnVkxRZy3Qw/TntZF-CR0NI/AAAAAAAAK2Q/vjP71KeYDe0/s1600/%25E8%259E%25A2%25E5%25B9%2595%25E5%25BF%25AB%25E7%2585%25A7+2011-09-22+%25E4%25B8%258B%25E5%258D%258811.39.44.png)

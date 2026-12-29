@@ -18,6 +18,7 @@ http://code.google.com/p/zen-coding/
 ```  
 只要打  
 ```
-div.main>p\*3
+div.main>p*3
 
-```按下 Ctrl + Y，再按下逗點就可以展開成上面的語法了。
+```
+按下 Ctrl + Y，再按下逗點就可以展開成上面的語法了。

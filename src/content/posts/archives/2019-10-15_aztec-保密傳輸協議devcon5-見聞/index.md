@@ -92,8 +92,10 @@ AZTEC 提供了一種名為 ZKAsset 的資產，在系統裡面我們稱它為�
 這個步驟把 Bob 的 200 元中的 100 元轉換成 aztec note，請注意這部分的金額會公開在區塊鏈上。
 
 首先利用 `erc20.approve(contractAddresses.ace, depositValue)`允許 ACE 合約轉換資產。接著利用 note.create() 來產生單據，其中第一個參數是帳號的公鑰，第二參數是此張單據的價值。
-`bob.signers.erc20.approve(contractAddresses.ace, depositValue);
-const depositNote = await note.create(bob.publicKey, depositValue);`
+```js
+bob.signers.erc20.approve(contractAddresses.ace, depositValue);
+const depositNote = await note.create(bob.publicKey, depositValue);
+```
 
 接下來透過 aztec.js 提供的 `JoinSplitProof` 來建立一個 proof，之後會作為 `confidentialTransfer()` 的參數傳入。JoinSplitProof 有幾個功能：
 
@@ -111,31 +113,43 @@ const depositNote = await note.create(bob.publicKey, depositValue);`
 - **publicOwner**: 公開金額 ERC20 的擁有者
 
 在我們的例子第一次使用時是將 100 元轉換成一張單據，用法如下：
-` const proof = new JoinSplitProof([], depositNotes, bob.address, depositValue * -1, bob.address);``const data = proof.encodeABI(contractAddresses.zkAsset);
-const signatures = proof.constructSignatures(contractAddresses.zkAsset, []); `
+```js
+const proof = new JoinSplitProof([], depositNotes, bob.address, depositValue * -1, bob.address);
+
+const data = proof.encodeABI(contractAddresses.zkAsset);
+const signatures = proof.constructSignatures(contractAddresses.zkAsset, []);
+```
 
 產生之後，我們會需要利用 encodeABI 以及 constructSignatures 分別產生給 `confidentialTransfer()` 用的參數，signatures 是要產生 inputNotes 的簽名，因為我們這邊沒有任何 inputNotes，所以就會是一個空的陣列。
 
 接著除了 ERC20 要同意 ACE 合約可以動用資產外，因為 ACE 裡面也會記錄哪些資產是什麼人可以動用，所以只要需要動用到公開的 ERC20 時，都會需要在這邊同意資產動用。
-`ace.publicApprove(
+```js
+ace.publicApprove(
     contractAddresses.zkAsset,
     proof.hash,
     depositValue
-)`
+)
+```
 
 以上都做完了後，將 proof 產生的資料傳入 `confidentialTransfer()` 即可。後面的 ethOptions 則適用於提高 gasLimit 來覆蓋過 ethers.js 提供的預設數值。
-` const ethOptions = {
+```js
+const ethOptions = {
   gasLimit: 1000000
-};``zkAsset.confidentialTransfer(data, signatures, ethOptions) `
+};
+
+zkAsset.confidentialTransfer(data, signatures, ethOptions)
+```
 
 #### 切分單據與傳送給 Alice
 
 這邊會將原本 Bob 擁有的 100 元單據切成一張 20 元給 Bob，另外一張 80 元給 Alice。
 
 這邊跟前面的原理類似，先利用 `note.create()` 造出兩張單據分別為 Bob 與 Alice 擁有。因為前一張的 inputNotes 是由 Bob 擁有，所以這邊我們利用 `constructSignatures()` 產生 bob 的簽名。
-`const transferSignatures = transferProof.constructSignatures(contractAddresses.zkAsset, [
+```js
+const transferSignatures = transferProof.constructSignatures(contractAddresses.zkAsset, [
     bob.aztecAccount
-  ]);`
+  ]);
+```
 
 最後一樣利用 `confidentialTransfer()` 傳送，但不一樣的是這邊的所有金額都是保密的了，雖然有一張價值為 80 元的票據已經傳送給 Alice，但是金額也是保密的。
 
@@ -146,7 +160,8 @@ Alice 將提款出 10 元，保留剩下的 70 元單據往後繼續使用。
 重複之前的過程，但是透過給 JoinSplitProof 不一樣的參數就可以達到這個功能。之前有提到 JoinSplitProof 的第四個參數 publicValue 如果負值是轉換公開金額變成保密金額的單據，反之則是把保密金額的單據轉換部份成公開金額。
 
 所以這邊只要給他正數的數值就可以把錢提出來。
-`const withdrawValue = 10;
+```js
+const withdrawValue = 10;
 const [, noteB] = transferNotes;
 const noteC = await note.create(alice.publicKey, 70);
 const withdrawProof = new JoinSplitProof(
@@ -155,7 +170,8 @@ const withdrawProof = new JoinSplitProof(
   alice.address,
   withdrawValue,
   alice.address
-);`
+);
+```
 
 此時到 etherscan 上面可以看到有 [10 元的 ERC20 transfer](https://rinkeby.etherscan.io/tx/0x40c0dd9a523a1c3a351b9c2df932140dab6f74ee024e478a1c2b76f4c5297090)，到這邊就完成了整個情境了。
 

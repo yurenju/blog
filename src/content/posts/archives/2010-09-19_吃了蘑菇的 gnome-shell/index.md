@@ -55,7 +55,7 @@ Seed.include("./dbus-rhythmbox.js");
 
 function sendNotification(summary, body, timeOut) {
  var notification = new Notify.Notification({summary:summary, body:body});
- notification.set\_timeout(timeOut);
+ notification.set_timeout(timeOut);
  notification.show();
 }
 
@@ -64,10 +64,10 @@ function getWindows () {
         Gtk = imports.gi.Gtk
         Gtk.init(Seed.argv);
 
-        var screen = Wnck.Screen.get\_default();
-        while (Gtk.events\_pending())
-            Gtk.main\_iteration();
-        return screen.get\_windows();
+        var screen = Wnck.Screen.get_default();
+        while (Gtk.events_pending())
+            Gtk.main_iteration();
+        return screen.get_windows();
 }
 
 $(document).ready(function(){
@@ -80,15 +80,15 @@ $(document).ready(function(){
         var wins = getWindows();
         Seed.print (wins.length);
         for (var i = 0; i < wins.length; i++) {
-            Seed.print (wins\[i\].get\_name());
-            $("#windows-list").append("<li>" + wins\[i\].get\_name() + "</li>");
+            Seed.print (wins[i].get_name());
+            $("#windows-list").append("<li>" + wins[i].get_name() + "</li>");
         }
     });
 
  $("#min-button").click( function() {
         var wins = getWindows();
         for (var i = 0; i < wins.length; i++) {
-            wins\[i\].minimize();
+            wins[i].minimize();
         }
     });
  
@@ -114,9 +114,9 @@ $(document).ready(function(){
          });
 
  player.connect("playingSongPropertyChanged", 
-         function(emitter, title, property\_name, old\_value, new\_value){
-   if (property\_name == "rb:coverArt-uri")
-    $("#cover-art").attr('src', new\_value);
+         function(emitter, title, property_name, old_value, new_value){
+   if (property_name == "rb:coverArt-uri")
+    $("#cover-art").attr('src', new_value);
  });
 });
 

@@ -11,7 +11,7 @@ categories:
 可以把過濾用的 function 丟給 filter 去過濾，範例：
 
 ```
-let items = \[1, 10, 20, 50, 80, 100\];
+let items = [1, 10, 20, 50, 80, 100];
 function aFilter (element) {
   if (element >= 50)
     return true;
@@ -24,7 +24,7 @@ let filterItems = items.filter (aFilter);
 上面那篇已經提過了，如果有任何符合條件的就 return true:
 
 ```
-let items = \[1, 10, 20, 50, 80, 100\];
+let items = [1, 10, 20, 50, 80, 100];
 function someGreatThan50 (element) {
   if (element > 50)
     return true;
@@ -34,5 +34,6 @@ function someGreatThan50 (element) {
 if (items.some (someGreatThan50)
   alert ("some element great than 50");
 
-```像上面這兩個例子一樣好用的 function 有 forEach, every. 詳情請查閱 MDC  
+```
+像上面這兩個例子一樣好用的 function 有 forEach, every. 詳情請查閱 MDC  
 [https://developer.mozilla.org/En/Core\_JavaScript\_1.5\_Reference/Objects/Array](https://developer.mozilla.org/En/Core_JavaScript_1.5_Reference/Objects/Array)

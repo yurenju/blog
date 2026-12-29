@@ -13,7 +13,17 @@ categories:
   
 
 >   
-> `************************************************   libdvdread: Encrypted DVD support unavailable.   ************************************************   ** **   ** No css library available. See **   ** /usr/share/doc/libdvdread3/README.Debian **   ** for more information. **   ** **   ************************************************   `  
+> ```text
+> ************************************************
+> libdvdread: Encrypted DVD support unavailable.
+> ************************************************
+> ** **
+> ** No css library available. See **
+> ** /usr/share/doc/libdvdread3/README.Debian **
+> ** for more information. **
+> ** **
+> ************************************************
+> ```  
 
   
 看來似乎有解，趕緊去看了這個檔案，原來又是因為一些授權的原因，讓這個函式庫不能包進 Debian/Ubuntu。只要按照指示執行文件中所提到的 shell script 就可以順利安裝函式庫，之後就可以看 DVD 了。  

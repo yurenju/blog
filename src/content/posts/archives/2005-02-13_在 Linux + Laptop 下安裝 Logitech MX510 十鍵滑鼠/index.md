@@ -33,15 +33,15 @@ EndSection
 而我的 .xbindkeysrc 設定如下：  
 ```
   
-"xvkbd -xsendevent -text "\\\[Alt\_L\]\\\[Left\]""  
+"xvkbd -xsendevent -text "\[Alt_L]\[Left]""  
   m:0x10 + b:6  
-"xvkbd -xsendevent -text "\\\[Alt\_L\]\\\[Right\]""  
+"xvkbd -xsendevent -text "\[Alt_L]\[Right]""  
   m:0x10 + b:7  
-"xvkbd -xsendevent -text "\\\[Page\_Up\]""  
+"xvkbd -xsendevent -text "\[Page_Up]""  
   m:0x10 + b:9  
-"xvkbd -xsendevent -text "\\\[Page\_Down\]""  
+"xvkbd -xsendevent -text "\[Page_Down]""  
   m:0x10 + b:10  
-"xvkbd -xsendevent -text "\\\[Control\_L\]\\\[Page\_Down\]""  
+"xvkbd -xsendevent -text "\[Control_L]\[Page_Down]""  
   m:0x10 + b:8  
 
 ```  

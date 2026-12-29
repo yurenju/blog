@@ -27,25 +27,25 @@ function onScreenshot (event) {
 
 function saveCanvas(canvas, destFile) {
     // convert string filepath to an nsIFile
-    var file = Components.classes\["@mozilla.org/file/local;1"\]
+    var file = Components.classes["@mozilla.org/file/local;1"]
                        .createInstance(Components.interfaces.nsILocalFile);
     file.initWithPath(destFile);
 
     // create a data url from the canvas and then create URIs of the source and targets  
-    var io = Components.classes\["@mozilla.org/network/io-service;1"\]
+    var io = Components.classes["@mozilla.org/network/io-service;1"]
                      .getService(Components.interfaces.nsIIOService);
     var source = io.newURI(canvas.toDataURL("image/png", ""), "UTF8", null);
     var target = io.newFileURI(file)
 
     // prepare to save the canvas data
-    var persist = Components.classes\["@mozilla.org/embedding/browser/nsWebBrowserPersist;1"\]
+    var persist = Components.classes["@mozilla.org/embedding/browser/nsWebBrowserPersist;1"]
                           .createInstance(Components.interfaces.nsIWebBrowserPersist);
 
-    persist.persistFlags = Components.interfaces.nsIWebBrowserPersist.PERSIST\_FLAGS\_REPLACE\_EXISTING\_FILES;
-    persist.persistFlags |= Components.interfaces.nsIWebBrowserPersist.PERSIST\_FLAGS\_AUTODETECT\_APPLY\_CONVERSION;
+    persist.persistFlags = Components.interfaces.nsIWebBrowserPersist.PERSIST_FLAGS_REPLACE_EXISTING_FILES;
+    persist.persistFlags |= Components.interfaces.nsIWebBrowserPersist.PERSIST_FLAGS_AUTODETECT_APPLY_CONVERSION;
 
     // displays a download dialog (remove these 3 lines for silent download)
-    var xfer = Components.classes\["@mozilla.org/transfer;1"\]
+    var xfer = Components.classes["@mozilla.org/transfer;1"]
                        .createInstance(Components.interfaces.nsITransfer);
     xfer.init(source, target, "", null, null, null, persist);
     persist.progressListener = xfer;

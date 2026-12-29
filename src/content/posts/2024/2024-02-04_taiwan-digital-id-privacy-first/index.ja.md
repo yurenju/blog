@@ -153,12 +153,10 @@ Semaphore検証プロセスでは、銀行などの検証者が暗号学的チ�
 
 ここではMilestone 6の動画を引用します：
 
-{{< rawhtml >}}
-<video width=100% controls>
-    <source src="tw-did-select-credentials.mp4" type="video/mp4">
+<video width="100%" controls>
+    <source src="/videos/tw-did-select-credentials.mp4" type="video/mp4">
     Your browser does not support the video tag.
 </video>
-{{< /rawhtml >}}
 
 ここには2つのタブがあります。Webタブは発行者、SampleVerifierタブは検証者です。
 

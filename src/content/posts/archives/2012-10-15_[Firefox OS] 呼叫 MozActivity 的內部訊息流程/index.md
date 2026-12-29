@@ -32,11 +32,11 @@ MozActivity 是怎麼呼叫 Dialog 的呢？經過追蹤，當你呼叫了 MozAc
   
 ```
 nsresult rv;
-mProxy = do\_CreateInstance("@mozilla.org/dom/activities/proxy;1", &rv);
-NS\_ENSURE\_SUCCESS(rv, rv);
+mProxy = do_CreateInstance("@mozilla.org/dom/activities/proxy;1", &rv);
+NS_ENSURE_SUCCESS(rv, rv);
 
 mProxy->StartActivity(this, options, window);
-return NS\_OK;
+return NS_OK;
 
 ```  
 事實上這個時候 B2G 去調用了同一個目錄底下的 ActivityProxy.js，這個時候用 Child Process Message Manager 的  sendAsyncMessage 丟了用來開啟 Activity 的訊息出去。  
@@ -50,7 +50,7 @@ cpmm.addMessageListener("Activity:FireError", this);
 ActivityService.jsm 的 receiveMessage 會接收到這個訊息，並且交由 this.startActivity 來處理之。而 startActivity 決定完成要用哪個 app 開啟這個 Activity 後，再用 system-message-internal 的 sendMessage 丟出一個名為 activity 的訊息。  
   
 ```
-let sysmm = Cc\["@mozilla.org/system-message-internal;1"\]
+let sysmm = Cc["@mozilla.org/system-message-internal;1"]
               .getService(Ci.nsISystemMessagesInternal);
 if (!sysmm) {
   // System message is not present, what should we do?
@@ -58,7 +58,7 @@ if (!sysmm) {
 }
 
 debug("Sending system message...");
-let result = aResults.options\[aChoice\];
+let result = aResults.options[aChoice];
 sysmm.sendMessage("activity", {
     "id": aMsg.id,
     "payload": aMsg.options,

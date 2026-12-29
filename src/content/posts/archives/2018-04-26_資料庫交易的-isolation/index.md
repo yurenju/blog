@@ -26,14 +26,18 @@ images:
 ![image](images/1.png)
 
 接著 Alice 轉帳 300 元給 Bob，通常你會下這樣的 SQL：
-`UPDATE balances SET balance = 700 WHERE account = &#34;Alice&#34;;
-UPDATE balances SET balance = 1300 WHERE account = &#34;Bob&#34;; `
+```sql
+UPDATE balances SET balance = 700 WHERE account = "Alice";
+UPDATE balances SET balance = 1300 WHERE account = "Bob";
+```
 
 如果你在執行第一行的時候系統發生了問題沒執行第二行，這樣 Alice 的錢被扣了，但是 Bob 的錢沒有增加，這樣的錯誤發生後要修復會很頭痛。Transaction 就是拿來解決這樣的問題，讓整個交易要不是成功，不然就是失敗，不會有卡在中間的情形發生。SQL 裡面可以宣告 Transaction 開始跟完成，或是恢復原本的值，這樣就可以避免上面遇到的問題：
-`BEGIN TRANSACTION;
-UPDATE balances SET balance = 700 WHERE account = &#34;Alice&#34;;
-UPDATE balances SET balance = 1300 WHERE account = &#34;Bob&#34;;
-COMMIT;`
+```sql
+BEGIN TRANSACTION;
+UPDATE balances SET balance = 700 WHERE account = "Alice";
+UPDATE balances SET balance = 1300 WHERE account = "Bob";
+COMMIT;
+```
 
 在關聯式資料庫處理 transaction 時通常會具備四個特性：Atomicity, Consistency, Isolation, Durability，也就是 ACID，我們今天只講 Isolation。Isolation 就是拿來確保當系統有很多 transactions 同時進行時，每個 transaction 不會互相影響到。
 
@@ -80,7 +84,7 @@ COMMIT;`
 
 順道一提 MySQL 預設的等級是 Repeatable Read，但是也可以透過下面的指令調整：
 ```
-SET SESSION transaction_isolation=&#39;SERIALIZABLE&#39;;
+SET SESSION transaction_isolation='SERIALIZABLE';
 ```
 
 如果你對這個主題有興趣的話，也可以讀讀 Gea-Suan Lin 的 [從頭學一次 Isolation level 的 REPEATABLE-READ 與 SERIALIZABLE](https://blog.gslin.org/archives/2015/09/18/5989/%E5%BE%9E%E9%A0%AD%E5%AD%B8%E4%B8%80%E6%AC%A1-isolation-level-%E7%9A%84-repeatable-read-%E8%88%87-serializable/)。

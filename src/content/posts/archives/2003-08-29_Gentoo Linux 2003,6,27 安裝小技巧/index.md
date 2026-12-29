@@ -74,21 +74,24 @@ export LC\_ALL="zh\_TW.Big5"
 export XMODIFIERS="@im=xcin"  
   
 如果你使用的是gnome環境，這時進去你就會看到中文化應該都ok了，假如說你對字型並不是很滿意，你可以到/etc/fonts/fonts.conf 設定你的字型，就像這樣：  
-<alias>  
-<family>Bitstream Vera Sans</family>  
-<family>Helvetica</family>  
-<family>Arial</family>  
-<family>Verdana</family>  
-<family>Nimbus Sans L</family>  
-<family>Luxi Sans</family>  
-<family>Kochi Gothic</family>  
-<family>AR PL Mingti2L Big5</family> //假如你想要使用這個中文字型，就把它放在其他中文字型的前面。  
-<family>AR PL KaitiM GB</family>  
-<family>AR PL KaitiM Big5</family>  
-<family>Baekmuk Dotum</family>  
-<family>SimSun</family>  
-<default><family>sans-serif</family></default>  
-</alias>  
+
+```xml
+<alias>
+<family>Bitstream Vera Sans</family>
+<family>Helvetica</family>
+<family>Arial</family>
+<family>Verdana</family>
+<family>Nimbus Sans L</family>
+<family>Luxi Sans</family>
+<family>Kochi Gothic</family>
+<family>AR PL Mingti2L Big5</family> //假如你想要使用這個中文字型，就把它放在其他中文字型的前面。
+<family>AR PL KaitiM GB</family>
+<family>AR PL KaitiM Big5</family>
+<family>Baekmuk Dotum</family>
+<family>SimSun</family>
+<default><family>sans-serif</family></default>
+</alias>
+```
   
   
 大致上就這樣。  

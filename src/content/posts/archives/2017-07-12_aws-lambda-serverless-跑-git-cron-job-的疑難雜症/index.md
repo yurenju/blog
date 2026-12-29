@@ -33,22 +33,28 @@ images:
 
 AWS Lambda instance 是 Amazon Linux AMI，雖然上面提供了一些基本的工具如 curl，但是卻沒有提供 git。好心人士包了一個可以在 lambda 中使用的 node.js git 模組 [lambda-git](https://www.npmjs.com/package/lambda-git)，安裝後用下面的指令就可以設定好 git 執行環境，直接執行指令就可以使用。
 ```
-require(&#39;lambda-git&#39;)();
+require('lambda-git')();
 ```
 
 ### 環境變數
 
 環境變數可以透過 serverless 傳遞進 AWS Lambda，使用 `${file(file.yml):VARIABLE}` 就可以把 `file.yml` 裡面的 `VARIABLE `屬性作為環境變數，下面是範例的 serverless.yml：
-` service: aws-nodejs``provider:
+```yaml
+service: aws-nodejs
+
+provider:
   name: aws
   runtime: nodejs6.10
   environment:
     GH_TOKEN: ${file(env.yml):GH_TOKEN}
-    GH_REF: ${file(env.yml):GH_REF} `
+    GH_REF: ${file(env.yml):GH_REF}
+```
 
 env.yml 看起來則是長這樣：
-`GH_TOKEN: YOUR_GITHUB_API_TOKEN
-GH_REF:   github.com/g0v/blood.git`
+```yaml
+GH_TOKEN: YOUR_GITHUB_API_TOKEN
+GH_REF:   github.com/g0v/blood.git
+```
 
 記得如果在 env.yml 中有放敏感資訊如 API key，記得不要 check in 進 git，只需要在本地端存在，在 serverless deploy 的時候會將其引入。
 

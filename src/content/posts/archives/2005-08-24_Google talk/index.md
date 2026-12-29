@@ -8,7 +8,7 @@ categories:
 ---
 [![Google Talk](images/0.gif)](http://www.google.com/talk/ "Photo Sharing")最近都是 Google 的消息。Google 釋出了新的即時傳訊(Instant Messaging, IM) 軟體，使用者可以利用 gmail 的帳號即可登入系統。而 Google Talk 使用的協定是 Jabber，所以各家 Jabber IM 均可以連結上 Google Talk，只是不能使用其語音聊天的功能。  
   
-其實這款 IM 目前還沒有什麼特殊的功能。至於 Google Talk 官方網站所說的**"Talk through your computer but hear your friends as if they were in the same room"**，是否真有那麼清晰，就要進一步的使用才知道了。  
+其實這款 IM 目前還沒有什麼特殊的功能。至於 Google Talk 官方網站所說的"**Talk through your computer but hear your friends as if they were in the same room**"，是否真有那麼清晰，就要進一步的使用才知道了。  
   
 PS.
 

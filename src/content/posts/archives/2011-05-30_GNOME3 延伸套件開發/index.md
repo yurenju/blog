@@ -31,8 +31,8 @@ function click(actor, ev) {
     let properties = {  time: 2.0,
                         x: texture.x+100,
                         y: texture.y+100,
-                        scale\_x: 1.5,
-                        scale\_y: 1.5,
+                        scale_x: 1.5,
+                        scale_y: 1.5,
                         opacity: 0
                     };
     Tweener.addTween(texture, properties);
@@ -41,7 +41,7 @@ function click(actor, ev) {
 }
 
 function quit(actor) {
-    Clutter.main\_quit();
+    Clutter.main_quit();
 }
 
 Clutter.init(0, null);
@@ -50,7 +50,7 @@ let texture = new Clutter.Texture({ filename: 'test.jpg',
                                     reactive: true });
 texture.connect('button-press-event', click);
 stage.connect('destroy', quit);
-stage.add\_actor(texture);
+stage.add_actor(texture);
 stage.show();
 
 Clutter.main();

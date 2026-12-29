@@ -16,15 +16,15 @@ categories:
 ```
 #!/bin/bash
 
-if \[ "$1" = "start" \]; then
+if [ "$1" = "start" ]; then
   echo "starting api service"
   #start web service > /dev/null 2>&1 &
   pidfile=$!
   echo $pidfile > ~/api.pid
 else
   echo "stopping api service"
-  kill \`cat ~/api.pid\`
-  mongo api\_db --eval "db.dropDatabase()"
+  kill `cat ~/api.pid`
+  mongo api_db --eval "db.dropDatabase()"
 fi
 
 
@@ -32,7 +32,7 @@ fi
 在 Windows 這邊可以到 [putty 官網](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)下載 plink.exe，先把它丟到家目錄去。遠端的指令要這樣執行：  
   
 ```
-%HOMEDRIVE%%HOMEPATH%\\plink.exe -pw PASSWORD USERNAME@192.168.1.148 /PATH/TO/SCRIPT start
+%HOMEDRIVE%%HOMEPATH%\plink.exe -pw PASSWORD USERNAME@192.168.1.148 /PATH/TO/SCRIPT start
 
 ```  
 你可能注意到我沒有用 public key 的方式做，因為不知道為什麼在 linux 產生的 private key 好像沒辦法直接拿來用。後來懶得研究就直接用密碼了。  
@@ -51,18 +51,18 @@ namespace YourNamespace
 {
     class Program
     {
-        \[STAThread\]
-        static void Main(string\[\] args)
+        [STAThread]
+        static void Main(string[] args)
         {
-            string script = "\\\\plink.exe -pw PASSWORD USERNAME@192.168.1.148 /PATH/TO/SCRIPT ";
+            string script = "\\plink.exe -pw PASSWORD USERNAME@192.168.1.148 /PATH/TO/SCRIPT ";
             string home = Environment.ExpandEnvironmentVariables("%HOMEDRIVE%%HOMEPATH%");
             ExecuteCommandAsync(home + script + "start");
             Console.WriteLine("starting service, sleep 15 seconds");
             Thread.Sleep(15000);
 
-            string\[\] my\_args = { Assembly.GetExecutingAssembly().Location };
+            string[] my_args = { Assembly.GetExecutingAssembly().Location };
 
-            int returnCode = NUnit.ConsoleRunner.Runner.Main(my\_args);
+            int returnCode = NUnit.ConsoleRunner.Runner.Main(my_args);
 
             Console.WriteLine("stopping service...");
             ExecuteCommandSync(home + script + "stop");

@@ -13,37 +13,37 @@ categories:
 第一個，我需要有高斯分佈的取樣點，馬上查了 "[python gaussian distribution](http://www.google.com.tw/search?q=python+gaussian+distribution)"，有內建函式！很好很好，馬上就先解決取樣的問題。取樣完後需要 gnuplot 來畫圖。剛開始我打算先輸入到檔案裡面，再用 os module 來呼叫 gnuplot。在這個時候我又查了 "[python gnuplot](http://www.google.com.tw/search?q=python+gnuplot)"，沒想到又有！原來 python 有提供 gnuplot 的橋接，只要安裝 python-gnuplot 就可以使用了。所以這個問題就解決了，大約花了 30 行左右：  
   
 ```
-_#!/usr/bin/env python_  
+#!/usr/bin/env python  
   
-**import** random, os, Gnuplot  
+import random, os, Gnuplot  
   
-mean \= 3  
-strdev \=  10  
-ns \= \[10, 100, 1000, 10000\]  
-g \= Gnuplot.**Gnuplot**()  
-**g**('set multiplot')  
-**g**('set size 0.5,0.5')  
+mean = 3  
+strdev =  10  
+ns = [10, 100, 1000, 10000]  
+g = Gnuplot.Gnuplot()  
+g('set multiplot')  
+g('set size 0.5,0.5')  
   
-**for** i **in** **range**(0, 4):  
- gauss \= **list**()  
- **for** j **in** **range**(0, ns\[i\]):  
-     gauss.**append**(**list**())  
-     gauss\[j\].**append**(random.**gauss**(mean, strdev))  
-     gauss\[j\].**append**(random.**gauss**(mean, strdev))  
+for i in range(0, 4):  
+ gauss = list()  
+ for j in range(0, ns[i]):  
+     gauss.append(list())  
+     gauss[j].append(random.gauss(mean, strdev))  
+     gauss[j].append(random.gauss(mean, strdev))  
   
- **if** i \== 0:  
-     **g**('set origin 0,0.5')  
- **elif** i \== 1:  
-     **g**('set origin 0.5,0.5')  
- **elif** i \== 2:  
-     **g**('set origin 0,0')  
- **else**:  
-     **g**('set origin 0.5,0')  
+ if i == 0:  
+     g('set origin 0,0.5')  
+ elif i == 1:  
+     g('set origin 0.5,0.5')  
+ elif i == 2:  
+     g('set origin 0,0')  
+ else:  
+     g('set origin 0.5,0')  
   
- g.**plot**(gauss)  
+ g.plot(gauss)  
   
-**g**('unset multiplot')  
-**raw\_input**('Please press return to continue...\\n') 
+g('unset multiplot')  
+raw_input('Please press return to continue...\n') 
 ```  
   
 [![Screenshot-Gnuplot](images/0.jpg)](http://www.flickr.com/photos/yurenju/482615464/ "Photo Sharing")  
@@ -51,37 +51,37 @@ g \= Gnuplot.**Gnuplot**()
 Cool, 很好用。第二題要畫高斯分佈的 PDF，算這東西真的還蠻花時間的，後天就要交作業還是抱一下佛腳好了…。搜尋一下發現[這東西](http://bonsai.ims.u-tokyo.ac.jp/%7Emdehoon/software/python/Statistics/)，可以直接算出 PDF，當然又是直接拿來用…。  
   
 ```
-_#!/usr/bin/env python_  
+#!/usr/bin/env python  
   
-**import** statistics, random, Gnuplot  
+import statistics, random, Gnuplot  
   
-gauss \= **list**()  
-gauss2 \= **list**()  
-gpdf \= **list**()  
-gpdf2 \= **list**()  
-g \= Gnuplot.**Gnuplot**()  
+gauss = list()  
+gauss2 = list()  
+gpdf = list()  
+gpdf2 = list()  
+g = Gnuplot.Gnuplot()  
   
-**for** i **in** **range**(0, 1000):  
- gauss.**append**(random.**gauss**(-2, 1))  
- gauss2.**append**(random.**gauss**(2, 2))  
- _#gauss.append(random.gauss(2, 1))_  
- _#gauss2.append(random.gauss(-2, 1))_  
+for i in range(0, 1000):  
+ gauss.append(random.gauss(-2, 1))  
+ gauss2.append(random.gauss(2, 2))  
+ #gauss.append(random.gauss(2, 1))  
+ #gauss2.append(random.gauss(-2, 1))  
   
-y, x \= statistics.**pdf**(gauss, kernel \= 'Gaussian')  
-w, z \= statistics.**pdf**(gauss2, kernel \= 'Gaussian')  
+y, x = statistics.pdf(gauss, kernel = 'Gaussian')  
+w, z = statistics.pdf(gauss2, kernel = 'Gaussian')  
   
-**for** i **in** **range**(0, **len**(x)):  
- gpdf.**append**(**list**())  
- gpdf\[i\].**append**(x\[i\])  
- gpdf\[i\].**append**(y\[i\])  
+for i in range(0, len(x)):  
+ gpdf.append(list())  
+ gpdf[i].append(x[i])  
+ gpdf[i].append(y[i])  
   
-**for** i **in** **range**(0, **len**(w)):  
- gpdf2.**append**(**list**())  
- gpdf2\[i\].**append**(z\[i\])  
- gpdf2\[i\].**append**(w\[i\])  
+for i in range(0, len(w)):  
+ gpdf2.append(list())  
+ gpdf2[i].append(z[i])  
+ gpdf2[i].append(w[i])  
   
-g.**plot**(gpdf, gpdf2)  
-**raw\_input**('Please press return to continue...\\n') 
+g.plot(gpdf, gpdf2)  
+raw_input('Please press return to continue...\n') 
 ```  
   
 [![Screenshot-Gnuplot-1](images/1.jpg)](http://www.flickr.com/photos/yurenju/482615466/ "Photo Sharing") [![Screenshot-Gnuplot-2](images/2.jpg)](http://www.flickr.com/photos/yurenju/482615468/ "Photo Sharing")  

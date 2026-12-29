@@ -12,14 +12,14 @@ categories:
 首先是下載並且解壓縮 Android SDK  
   
 ```
-$ wget http://dl.google.com/android/android-sdk\_r12-linux\_x86.tgz
-$ tar zxvf android-sdk\_r12-linux\_x86.tgz
+$ wget http://dl.google.com/android/android-sdk_r12-linux_x86.tgz
+$ tar zxvf android-sdk_r12-linux_x86.tgz
 ```  
 切換到 android-sdk-linux\_x86/tools，並且用 --no-ui 選項來安裝 Android 3.2/2.3 或其他平台相關的 Platform SDK  
   
   
 ```
-$ cd android-sdk-linux\_x86/tool
+$ cd android-sdk-linux_x86/tool
 $ ./android update sdk --no-ui
 
 ```
@@ -35,7 +35,7 @@ $ ./android update sdk --no-ui
   
 
 ```
-PATH="$PATH:~/android-sdk-linux\_x86/tools:~/android-sdk-linux\_x86/platform-tools
+PATH="$PATH:~/android-sdk-linux_x86/tools:~/android-sdk-linux_x86/platform-tools
 ```
 
   

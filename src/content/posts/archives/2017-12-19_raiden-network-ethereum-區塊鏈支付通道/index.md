@@ -31,7 +31,8 @@ Raiden 是一個基於 Ethereum (以太坊)的**鏈下交易方案**，主要想
 速度跟費用是在 Ethereum 上蠻需要解決的問題，依照目前的資訊目前網路上每秒的平均交易數量為 10 個，而交易費雖然可以每次 Transaction 都可以調整 gas price，不過網路雍塞時卻不得不調高來讓自己的交易可以完成，最近的[虛擬貓咪](https://www.cryptokitties.co/)之亂讓整個 Ethereum 網路擁塞想必有些支援以太幣 (Ether) 的交易所像是熱鍋上的螞蟻一樣吧。
 
 雖然 [Sharding] (https://github.com/ethereum/sharding)與 [Plasma] (https://plasma.io/)等等解決交易速度的擴展解決方案愈來愈常提及，不過距離正式的釋出似乎都還需要一段時間的醞釀。而 Raiden 在目前看起來是完成度較高的擴展方案。
-`註：我沒介紹隱私方面有什麼問題，因為覺得速度跟費用這兩個問題比較嚴重。`
+
+註：我沒介紹隱私方面有什麼問題，因為覺得速度跟費用這兩個問題比較嚴重。
 
 ### 速度與交易費的問題
 
@@ -98,7 +99,7 @@ Raiden 是一個基於 Ethereum (以太坊)的**鏈下交易方案**，主要想
 ![image](images/4.png)
 
 這邊的重點就是因為每個人擁有的 Balance Proof 都會經過對方的私鑰簽名，所以不論是哪一方呼叫了 `close()` 或是 `updateTransfer()`，此通道的 Smart Contract 都可以利用 Solidity 中的 `ecrecover()` 驗證簽名，當 Balance Proof 驗證正確後，Smart Contract 就可以確認這筆餘額雙方都確認無誤。
-`註：[Brian Po-han Chen](https://medium.com/u/b808cc1f2067) 寫過一篇文章[解釋如何使用 ecrecover](https://medium.com/taipei-ethereum-meetup/%E7%94%A8ecrecover%E4%BE%86%E9%A9%97%E7%B0%BD%E5%90%8D-694fa8ae3638)。`
+註：[Brian Po-han Chen](https://medium.com/u/b808cc1f2067) 寫過一篇文章[解釋如何使用 ecrecover](https://medium.com/taipei-ethereum-meetup/%E7%94%A8ecrecover%E4%BE%86%E9%A9%97%E7%B0%BD%E5%90%8D-694fa8ae3638)。
 
 ### 整個 Raiden 網路
 

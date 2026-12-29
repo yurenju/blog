@@ -22,38 +22,45 @@ images:
 ### nightwatch 設定部分
 
 這邊用 vue-cli 產生的 webpack 專案作為例子，當你用 `vue init webpack YOUR_PROJECT` 時，test 目錄內會有兩個目錄 e2e 與 unit 分別做不同測試項目，其中 e2e 的 [nightwatch 設定檔](https://github.com/vuejs-templates/webpack/blob/8563cdb8d8d1e4abaef64f7695697b70957b9490/template/test/e2e/nightwatch.conf.js#L30-L36)如下：
-`    chrome: {
+```js
+    chrome: {
       desiredCapabilities: {
-        browserName: &#39;chrome&#39;,
+        browserName: 'chrome',
         javascriptEnabled: true,
         acceptSslCerts: true
       }
-    },`
+    },
+```
 
 這時可以用 chromeOptions 加上 `--headless` 參數：
-`    chrome: {
+```js
+    chrome: {
       desiredCapabilities: {
-        browserName: &#39;chrome&#39;,
+        browserName: 'chrome',
         javascriptEnabled: true,
         acceptSslCerts: true,
- **chromeOptions : {
-          args: [&#39;headless&#39;, &#39;disable-gpu&#39;, ]
-        }**
+        chromeOptions : {
+          args: ['headless', 'disable-gpu', ]
+        }
       }
-    },`
+    },
+```
 
 這時使用 `npm run e2e` 時 chrome 的視窗就不會跳出來，改用 headless 執行了。
 
 ### Travis-CI 設定部分
 
 既然 nightwatch 本身已經用 Headless Chrome，travis 的設定就只剩下把 Chrome 安裝上去就好了，以下是範例的 `.travis-yml`：
-`dist: trusty
+```yaml
+dist: trusty
 sudo: false
-**addons:
-chrome: stable**``language: node_js
-node_js:
+addons:
+  chrome: stable
 
-- &#34;6&#34;`
+language: node_js
+node_js:
+  - "6"
+```
 
 另外 travis-ci 預設的 Ubuntu 是 12.04 LTS, 加上 trusty 那行可以改用 14.04 LTS，問題會比較少，加上 `sudo: false` 則是可以開啟 container 模式加快開機速度。
 

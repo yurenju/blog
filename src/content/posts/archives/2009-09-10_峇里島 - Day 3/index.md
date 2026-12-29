@@ -7,7 +7,7 @@ categories:
   - life
 
 ---
-註：旅行地圖跟大圖只有在**[\[原文\]](http://yurenju.blogspot.com/2009/09/day-3.html)**可以正常顯示  
+註：旅行地圖跟大圖只有在[**\[原文\]**](http://yurenju.blogspot.com/2009/09/day-3.html)可以正常顯示  
   
 第三天一早我們就開始收拾行李，今天我們要從 Tunjung Mas 換到 Payogan villa 。所以今天就把所有行李上了 Widi 的車，準備移動囉。  
   

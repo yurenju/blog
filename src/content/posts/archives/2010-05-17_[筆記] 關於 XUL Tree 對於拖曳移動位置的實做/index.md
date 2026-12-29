@@ -15,15 +15,15 @@ categories:
 以下的程式就可以拿來印出 drag 的狀況：  
   
 ```
-\_printDrop: function (aRow, aOrientation) {
-    let targetFolder = mytreeview.\_map\[aRow\].\_folder;
+_printDrop: function (aRow, aOrientation) {
+    let targetFolder = mytreeview._map[aRow]._folder;
     let aDropText = null;
     if (aOrientation == -1) 
-        aDropText = "DROP\_BEFORE";
+        aDropText = "DROP_BEFORE";
     else if (aOrientation == 0)
-        aDropText = "DROP\_ON";
+        aDropText = "DROP_ON";
     else
-        aDropText = "DROP\_AFTER"
+        aDropText = "DROP_AFTER"
     Application.console.log (aDropText + ": " + targetFolder.name);
   },
 

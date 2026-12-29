@@ -18,7 +18,7 @@ tags:
 
 我很喜歡他們在 Youtube 頻道上面說故事的方式。其他的瀏覽器宣傳時總是更著重他們實作了什麼功能，效能提高了多少，而 Arc 的 Youtube 頻道則不是這樣。例如最近發布的影片講解了一個功能是怎麼樣從探索階段到實際釋出。他們更重視誰是主角，他做了什麼，他們怎麼串起這些點子，那些經歷了無數推翻的功能之一，最終是怎麼浮現在使用者眼前。
 
-{{<  youtube edftwE_S0Ak >}}
+[Should I add these features to Arc browser? (internal prototypes)](https://www.youtube.com/watch?v=edftwE_S0Ak)
 
 他們想要跟使用者分享一個功能的脈絡，而不只是它能作什麼而已，還有那些對使用者的情緒的微妙影響，不管是引導你進入全神貫注的心理狀態或是使用一個旋鈕調整顏色來提高使用者的玩味興致，這些情緒起伏是很重要的。
 
@@ -34,7 +34,7 @@ tags:
 
 我也很喜歡下面這個介紹 Boost 的影片。
 
-{{< youtube J8kjmZCBkq0 >}}
+[Why did we build Arc Boosts? (an essay by Josh Miller)](https://www.youtube.com/watch?v=J8kjmZCBkq0)
 
 情緒不是會干擾你的東西，而是你深層感知的反射。
 

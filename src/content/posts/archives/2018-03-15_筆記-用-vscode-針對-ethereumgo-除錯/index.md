@@ -39,7 +39,7 @@ images:
 
 ![image](images/3.png)
 
-這邊唯一要修改的是 args 參數，因為我們要除錯 `geth account new` 指令，所以要在這邊加入 `[&#34;account&#34;, &#34;new&#34;]` 。
+這邊唯一要修改的是 args 參數，因為我們要除錯 `geth account new` 指令，所以要在這邊加入 `["account", "new"]` 。
 
 設定好之後，我們可以先設定 `cmd/geth/accountcmd.go` 裡面的 `accountCreate()` function 為除錯點，接著在開啟著 accountcmd.go 的狀態按下綠色的執行鍵。
 
