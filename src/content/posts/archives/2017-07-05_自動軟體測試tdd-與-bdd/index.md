@@ -55,7 +55,9 @@ TDD 則是「**先寫測試再開發程式**」。沒有程式要怎麼寫測試
 
 ```javascript
 // 一個月薪 25000 男性，今天剛上班的勞工，在平常日從八點工作十一個小時
-// 他的加班費應該為 451 元``const labor = new Labor()
+// 他的加班費應該為 451 元
+
+const labor = new Labor()
 labor.setAge(20)
      .setGender(Gender.MALE)
      .onBoard(new Date())
@@ -65,7 +67,7 @@ const start = new Date(2017, 6, 5, 8)
 worktime.add(start, 11)
 const result = worktime.overtimePay()
 expect(result.value.overtimePay).eq(451)
-``````
+```
 
 當我們在還沒開始寫程式之前就開始寫測試有什麼好處呢？其中一個最大的好處是開發者當寫出測試時，就可以瞭解這一個元件最後會怎麼使用，同時也釐清的程式的介面會如何定義。
 
