@@ -16,9 +16,9 @@ function md(frontmatter: string[], body = '內文'): string {
   return ['---', ...frontmatter, '---', '', body, ''].join('\n');
 }
 
-/** Check one post. `files` is merged over a valid index.md; undefined removes a file. */
+/** Check one post. `files` is merged over a valid content.md; undefined removes a file. */
 function check(files: Record<string, string | null | undefined> = {}): string[] {
-  const all = { 'index.md': md(FRONTMATTER), ...files };
+  const all = { 'content.md': md(FRONTMATTER), ...files };
   const map = new Map<string, string | null>();
   for (const [name, content] of Object.entries(all)) {
     if (content !== undefined) map.set(`${DIR}/${name}`, content);
@@ -33,7 +33,7 @@ function without(field: string): string[] {
 
 const checkBody = (body: string, ...assets: string[]) =>
   check({
-    'index.md': md(FRONTMATTER, body),
+    'content.md': md(FRONTMATTER, body),
     ...Object.fromEntries(assets.map((a) => [`assets/${a}`, null])),
   });
 
@@ -41,26 +41,26 @@ describe('checkPosts: files', () => {
   it('accepts a valid post with translations and images', () => {
     expect(
       check({
-        'index.md': md([...FRONTMATTER, 'description: 說明'], '![圖](./assets/a.png)'),
-        'index.ja.md': md(['title: タイトル'], '![画像](./assets/a.png)'),
-        'index.en.md': md(['title: Title']),
+        'content.md': md([...FRONTMATTER, 'description: 說明'], '![圖](./assets/a.png)'),
+        'content.ja.md': md(['title: タイトル'], '![画像](./assets/a.png)'),
+        'content.en.md': md(['title: Title']),
         'assets/a.png': null,
       }),
     ).toEqual([]);
   });
 
-  it('reports a main file with another name', () => {
-    const errors = check({ 'index.md': undefined, '標題.md': md(FRONTMATTER) });
+  it.each(['標題.md', 'index.md'])('reports a main file named %s', (name) => {
+    const errors = check({ 'content.md': undefined, [name]: md(FRONTMATTER) });
     expect(errors).toHaveLength(2);
-    expect(errors[0]).toBe(`${DIR}: 缺少主檔 index.md`);
-    expect(errors[1]).toContain(`${DIR}/標題.md: 主檔要叫 index.md`);
+    expect(errors[0]).toBe(`${DIR}: 缺少主檔 content.md`);
+    expect(errors[1]).toContain(`${DIR}/${name}: 主檔要叫 content.md`);
   });
 
   it.each([
-    ['only translations', { 'index.ja.md': md(['title: タイトル']) }],
+    ['only translations', { 'content.ja.md': md(['title: タイトル']) }],
     ['only images', { 'assets/a.png': null }],
   ])('reports a directory with %s', (_, files) => {
-    expect(check({ 'index.md': undefined, ...files })).toEqual([`${DIR}: 缺少主檔 index.md`]);
+    expect(check({ 'content.md': undefined, ...files })).toEqual([`${DIR}: 缺少主檔 content.md`]);
   });
 
   it('reports a post that is not in its own directory', () => {
@@ -75,14 +75,14 @@ describe('checkPosts: files', () => {
   });
 
   it('skips archived posts', () => {
-    expect(checkPosts(new Map([['archives/2008-01-01_old/index.md', '![[a.png]]']]))).toEqual([]);
+    expect(checkPosts(new Map([['archives/2008-01-01_old/content.md', '![[a.png]]']]))).toEqual([]);
   });
 });
 
 describe('checkPosts: frontmatter', () => {
   it.each(['title', 'slug', 'date', 'categories'])('reports missing %s', (field) => {
-    expect(check({ 'index.md': md(without(field)) })).toEqual([
-      `${DIR}/index.md: 缺少必填欄位 ${field}`,
+    expect(check({ 'content.md': md(without(field)) })).toEqual([
+      `${DIR}/content.md: 缺少必填欄位 ${field}`,
     ]);
   });
 
@@ -92,8 +92,8 @@ describe('checkPosts: frontmatter', () => {
     ['date', 'date:'],
     ['categories', 'categories: []'],
   ])('treats a blank %s as missing', (field, line) => {
-    expect(check({ 'index.md': md([...without(field), line]) })).toEqual([
-      `${DIR}/index.md: 缺少必填欄位 ${field}`,
+    expect(check({ 'content.md': md([...without(field), line]) })).toEqual([
+      `${DIR}/content.md: 缺少必填欄位 ${field}`,
     ]);
   });
 
@@ -104,14 +104,14 @@ describe('checkPosts: frontmatter', () => {
     ['categories', 'categories: life'],
     ['categories', 'categories: [lief]'],
   ])('reports %s of the wrong type', (field, line) => {
-    const errors = check({ 'index.md': md([...without(field), line]) });
+    const errors = check({ 'content.md': md([...without(field), line]) });
     expect(errors).toHaveLength(1);
-    expect(errors[0]).toContain(`${DIR}/index.md: 欄位 ${field} `);
+    expect(errors[0]).toContain(`${DIR}/content.md: 欄位 ${field} `);
   });
 
   it('accepts dates with a time and zone', () => {
     const lines = [...without('date'), 'date: 2020-01-20T01:01:55.551Z'];
-    expect(check({ 'index.md': md(lines) })).toEqual([]);
+    expect(check({ 'content.md': md(lines) })).toEqual([]);
   });
 
   it.each(['tags: [a]', 'author: Yuren', 'lastmod: 2026-01-01', 'image: a.png', 'images: []', 'subtitle: 副標'])(
@@ -119,43 +119,43 @@ describe('checkPosts: frontmatter', () => {
     (line) => {
       const field = line.split(':')[0];
       const errors = check({
-        'index.md': md([...FRONTMATTER, line]),
-        'index.ja.md': md(['title: タイトル', line]),
+        'content.md': md([...FRONTMATTER, line]),
+        'content.ja.md': md(['title: タイトル', line]),
       });
       expect(errors).toHaveLength(2);
-      expect(errors[0]).toContain(`${DIR}/index.md: 不使用欄位 ${field}`);
-      expect(errors[1]).toContain(`${DIR}/index.ja.md: 不使用欄位 ${field}`);
+      expect(errors[0]).toContain(`${DIR}/content.md: 不使用欄位 ${field}`);
+      expect(errors[1]).toContain(`${DIR}/content.ja.md: 不使用欄位 ${field}`);
     },
   );
 
   it.each(['description', 'cover', 'category'])('reports blank %s', (field) => {
-    expect(check({ 'index.md': md([...FRONTMATTER, `${field}: ""`]) })).toEqual([
-      `${DIR}/index.md: 欄位 ${field} 是空白的，請填寫或拿掉`,
+    expect(check({ 'content.md': md([...FRONTMATTER, `${field}: ""`]) })).toEqual([
+      `${DIR}/content.md: 欄位 ${field} 是空白的，請填寫或拿掉`,
     ]);
   });
 
   it('accepts unknown fields', () => {
     expect(
       check({
-        'index.md': md([...FRONTMATTER, 'kushi_id: abc', 'note:']),
-        'index.ja.md': md(['title: タイトル', 'source_version: 3']),
+        'content.md': md([...FRONTMATTER, 'kushi_id: abc', 'note:']),
+        'content.ja.md': md(['title: タイトル', 'source_version: 3']),
       }),
     ).toEqual([]);
   });
 
   it('requires only title in translations', () => {
-    expect(check({ 'index.en.md': md(['source_version: 3']) })).toEqual([
-      `${DIR}/index.en.md: 缺少必填欄位 title`,
+    expect(check({ 'content.en.md': md(['source_version: 3']) })).toEqual([
+      `${DIR}/content.en.md: 缺少必填欄位 title`,
     ]);
   });
 
   it('reports missing or broken frontmatter', () => {
-    expect(check({ 'index.md': '內文\n\n---\n\n分隔線\n\n---\n' })[0]).toContain('缺少 frontmatter');
-    expect(check({ 'index.md': md(['title: a: b']) })[0]).toContain('不是有效的 YAML');
+    expect(check({ 'content.md': '內文\n\n---\n\n分隔線\n\n---\n' })[0]).toContain('缺少 frontmatter');
+    expect(check({ 'content.md': md(['title: a: b']) })[0]).toContain('不是有效的 YAML');
   });
 
   it('accepts Windows line endings', () => {
-    expect(check({ 'index.md': md(FRONTMATTER).replaceAll('\n', '\r\n') })).toEqual([]);
+    expect(check({ 'content.md': md(FRONTMATTER).replaceAll('\n', '\r\n') })).toEqual([]);
   });
 });
 
@@ -174,7 +174,7 @@ describe('checkPosts: images', () => {
     // The same reference must be noticed when the file is gone.
     const errors = checkBody(body);
     expect(errors).toHaveLength(1);
-    expect(errors[0]).toContain(`${DIR}/index.md: 圖片檔案不存在：./assets/`);
+    expect(errors[0]).toContain(`${DIR}/content.md: 圖片檔案不存在：./assets/`);
   });
 
   it('accepts external images', () => {
@@ -231,7 +231,7 @@ describe('checkPosts: images', () => {
 
   it('reports a cover type the site cannot use', () => {
     const errors = check({
-      'index.md': md([...FRONTMATTER, 'cover: ./assets/a.gif']),
+      'content.md': md([...FRONTMATTER, 'cover: ./assets/a.gif']),
       'assets/a.gif': null,
     });
     expect(errors).toHaveLength(1);
@@ -240,7 +240,7 @@ describe('checkPosts: images', () => {
 
   it('checks the cover field', () => {
     const withCover = (cover: string) =>
-      check({ 'index.md': md([...FRONTMATTER, `cover: ${cover}`]), 'assets/a.png': null });
+      check({ 'content.md': md([...FRONTMATTER, `cover: ${cover}`]), 'assets/a.png': null });
     expect(withCover('./assets/a.png')).toEqual([]);
     expect(withCover('./assets/b.png')[0]).toContain('欄位 cover 檔案不存在');
     expect(withCover('a.png')[0]).toContain('欄位 cover 要放在 assets/');

@@ -129,8 +129,8 @@ title: [Translated Title]
 ### File Locations
 Parse the original file path to extract the directory location, then:
 
-- **Japanese translation**: Save to `index.ja.md` in the same directory as the original file
-- **English translation**: Save to `index.en.md` in the same directory as the original file
+- **Japanese translation**: Save to `content.ja.md` in the same directory as the original file
+- **English translation**: Save to `content.en.md` in the same directory as the original file
 
 Use the Write tool to save both files. Ensure path handling works correctly for both Windows (`\`) and Unix (`/`) path separators.
 
@@ -154,9 +154,9 @@ Use the Write tool to save both files. Ensure path handling works correctly for 
 
 You can refer to these example translations to understand the expected style and quality:
 
-- Chinese original: `src/content/posts/2025/2025-04-23_ai-coding-doesnt-understand-me/index.md`
-- Japanese translation: `src/content/posts/2025/2025-04-23_ai-coding-doesnt-understand-me/index.ja.md`
-- English translation: `src/content/posts/2025/2025-04-23_ai-coding-doesnt-understand-me/index.en.md`
+- Chinese original: `src/content/posts/2025/2025-04-23_ai-coding-doesnt-understand-me/content.md`
+- Japanese translation: `src/content/posts/2025/2025-04-23_ai-coding-doesnt-understand-me/content.ja.md`
+- English translation: `src/content/posts/2025/2025-04-23_ai-coding-doesnt-understand-me/content.en.md`
 
 ## Execution
 
@@ -164,6 +164,6 @@ Now, execute the translation for the provided file path. Follow these steps:
 
 1. **Read and parse** the Chinese article
 2. **Determine** the category and translation strategy
-3. **Translate to Japanese**: Complete the Japanese translation and save to `index.ja.md`
-4. **Translate to English**: Complete the English translation and save to `index.en.md`
+3. **Translate to Japanese**: Complete the Japanese translation and save to `content.ja.md`
+4. **Translate to English**: Complete the English translation and save to `content.en.md`
 5. **Inform** the user of completion and file locations

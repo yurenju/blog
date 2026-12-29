@@ -8,7 +8,7 @@ import { VFile } from 'vfile';
 import { obsidianRemark } from '../obsidian-remark';
 
 const fixtureDir = path.resolve(__dirname, 'fixtures/post-a');
-const fixtureMd = path.join(fixtureDir, 'index.md');
+const fixtureMd = path.join(fixtureDir, 'content.md');
 
 async function process(src: string) {
   const file = await unified()

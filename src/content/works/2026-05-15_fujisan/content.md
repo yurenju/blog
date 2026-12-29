@@ -1,4 +1,5 @@
 ---
+title: 富士山 — 日落的位移
 slug: 2026-05-15_fujisan
 date: 2026-05-15
 cover: assets/cover.jpg

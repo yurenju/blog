@@ -8,16 +8,16 @@ import type { Definition, Root } from 'mdast';
 /**
  * Format checker for posts from 2020 onwards (everything outside `archives/`).
  *
- *   <group>/<dirname>/index.md            zh main file
- *   <group>/<dirname>/index.{ja,en}.md    optional translations
+ *   <group>/<dirname>/content.md            zh main file
+ *   <group>/<dirname>/content.{ja,en}.md    optional translations
  *   <group>/<dirname>/assets/*            images
  *
  * Only runs in unit tests, so it may use devDependencies. Fields it does not
  * know are always allowed.
  */
 
-const MAIN_FILE = 'index.md';
-const MARKDOWN_FILES = [MAIN_FILE, 'index.ja.md', 'index.en.md'];
+const MAIN_FILE = 'content.md';
+const MARKDOWN_FILES = [MAIN_FILE, 'content.ja.md', 'content.en.md'];
 const ASSETS_PREFIX = './assets/';
 const IMAGE_EXT = /\.(png|jpe?g|webp|gif|svg|avif)$/i;
 /** Same as the types resolveCover can use. */
@@ -91,7 +91,7 @@ function checkPost({ dir, files }: PostDir): FormatError[] {
         reasons.push(...checkMarkdown(name, content ?? '', names));
       } else {
         reasons.push(
-          `主檔要叫 ${MAIN_FILE}，翻譯檔要叫 index.ja.md 或 index.en.md，不能有其他 .md 檔`,
+          `主檔要叫 ${MAIN_FILE}，翻譯檔要叫 content.ja.md 或 content.en.md，不能有其他 .md 檔`,
         );
       }
     } else if (IMAGE_EXT.test(name) && !name.startsWith('assets/')) {

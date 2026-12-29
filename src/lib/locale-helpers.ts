@@ -3,11 +3,11 @@ import { LOCALES, type Locale } from './i18n';
 
 /**
  * Infer post locale from the source filename (without extension).
- * `index.ja` -> ja, `index.en` -> en, anything else -> zh.
+ * `content.ja` -> ja, `content.en` -> en, anything else -> zh.
  */
 export function inferLocaleFromFilename(filename: string): Locale {
-  if (filename === 'index.ja') return 'ja';
-  if (filename === 'index.en') return 'en';
+  if (filename === 'content.ja') return 'ja';
+  if (filename === 'content.en') return 'en';
   return 'zh';
 }
 

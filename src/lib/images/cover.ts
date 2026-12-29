@@ -85,7 +85,7 @@ export async function resolveCover(
   const entryFilePath = entry.filePath;
   if (!entryFilePath) return null;
 
-  // entry.filePath is project-relative, e.g. "src/content/posts/2025/foo/index.md".
+  // entry.filePath is project-relative, e.g. "src/content/posts/2025/foo/content.md".
   // Vite's import.meta.glob keys begin with "/" (project-absolute).
   const entryAbs = '/' + entryFilePath.replaceAll('\\', '/');
   const entryDir = path.posix.dirname(entryAbs);
