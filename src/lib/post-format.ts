@@ -8,9 +8,9 @@ import type { Definition, Root } from 'mdast';
 /**
  * Format checker for posts from 2020 onwards (everything outside `archives/`).
  *
- *   <group>/<dirname>/content.md            zh main file
- *   <group>/<dirname>/content.{ja,en}.md    optional translations
- *   <group>/<dirname>/assets/*            images
+ *   <group>/<dirname>/content.md              zh main file
+ *   <group>/<dirname>/content.{ja,en}.md      optional translations
+ *   <group>/<dirname>/assets/*                images
  *
  * Only runs in unit tests, so it may use devDependencies. Fields it does not
  * know are always allowed.
