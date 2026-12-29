@@ -40,4 +40,13 @@ describe('findFirstBodyImage', () => {
       path: 'a.jpg',
     });
   });
+
+  it.each([
+    ['encoded path', '![](./assets/New%20Year%20card.jpg)', './assets/New Year card.jpg'],
+    ['angle brackets', '![](<./assets/New Year card.jpg>)', './assets/New Year card.jpg'],
+    ['title', '![](./assets/a.jpg "caption")', './assets/a.jpg'],
+    ['parentheses', '![](./assets/a(1).jpg)', './assets/a(1).jpg'],
+  ])('resolves standard syntax with %s to the file name', (_, body, path) => {
+    expect(findFirstBodyImage(body)).toEqual({ kind: 'rel', path });
+  });
 });
