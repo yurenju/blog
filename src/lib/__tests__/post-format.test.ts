@@ -102,6 +102,7 @@ describe('checkPosts: frontmatter', () => {
     ['slug', 'slug: 2024-01-01'],
     ['date', 'date: 某一天'],
     ['categories', 'categories: life'],
+    ['categories', 'categories: [lief]'],
   ])('reports %s of the wrong type', (field, line) => {
     const errors = check({ 'index.md': md([...without(field), line]) });
     expect(errors).toHaveLength(1);
@@ -220,9 +221,21 @@ describe('checkPosts: images', () => {
       '```md\n![[a.png]]\n![a](a.png)\n<img src="a.png">\n```',
       '    ![[a.png]]',
       '<!-- ![[a.png]] <img src="a.png"> -->',
-      '\\![[a.png]]',
     ].join('\n\n');
     expect(checkBody(body)).toEqual([]);
+  });
+
+  it('reports escaped Obsidian embeds, because the site still renders them', () => {
+    expect(checkBody('\\![[a.png]]', 'a.png')[0]).toContain('不能用 Obsidian 圖片嵌入');
+  });
+
+  it('reports a cover type the site cannot use', () => {
+    const errors = check({
+      'index.md': md([...FRONTMATTER, 'cover: ./assets/a.gif']),
+      'assets/a.gif': null,
+    });
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain('欄位 cover');
   });
 
   it('checks the cover field', () => {

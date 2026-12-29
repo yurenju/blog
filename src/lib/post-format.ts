@@ -20,6 +20,8 @@ const MAIN_FILE = 'index.md';
 const MARKDOWN_FILES = [MAIN_FILE, 'index.ja.md', 'index.en.md'];
 const ASSETS_PREFIX = './assets/';
 const IMAGE_EXT = /\.(png|jpe?g|webp|gif|svg|avif)$/i;
+/** Same as the types resolveCover can use. */
+const COVER_EXT = /\.(png|jpe?g|webp)$/i;
 const EXTERNAL_URL = /^(https?:)?\/\//i;
 
 const REMOVED_FIELDS: Record<string, string> = {
@@ -147,9 +149,9 @@ function checkFrontmatter(isMain: boolean, data: Record<string, unknown>): strin
       ['date', isDate, '不是有效的日期'],
       [
         'categories',
-        // resolveCategory() in posts.ts ignores a plain string and falls back to tech.
-        (v) => Array.isArray(v) && v.every((c) => typeof c === 'string' && c.trim() !== ''),
-        '要是清單，例如 [tech]',
+        // resolveCategory() in posts.ts reads the first item and silently files anything else as tech.
+        (v) => Array.isArray(v) && (v[0] === 'tech' || v[0] === 'life'),
+        '要是清單，第一項是 tech 或 life，例如 [tech]',
       ],
     );
   }
@@ -178,6 +180,7 @@ function isDate(value: unknown): boolean {
 function checkCover(cover: unknown, names: ReadonlySet<string>): string[] {
   if (isBlank(cover)) return [];
   if (typeof cover !== 'string') return ['欄位 cover 要是圖片路徑'];
+  if (!COVER_EXT.test(cover)) return [`欄位 cover 要是 png、jpg 或 webp 圖片：${cover}`];
   const reason = checkImagePath(cover, names);
   return reason ? [`欄位 cover ${reason}`] : [];
 }
@@ -219,12 +222,13 @@ function checkBodyImages(body: string, names: ReadonlySet<string>): string[] {
         }
       }
     } else if (node.type === 'text') {
-      // Read the source, not node.value, so that escaped `\![` stays distinguishable.
-      const raw = body.slice(node.position!.start.offset, node.position!.end.offset);
-      for (const m of raw.matchAll(/(?<!\\)!\[\[[^\]]*\]\]/g)) {
+      // obsidianRemark also matches node.value, so escaped embeds render as images too.
+      for (const m of node.value.matchAll(/!\[\[[^\]]*\]\]/g)) {
         reasons.push(`不能用 Obsidian 圖片嵌入 ${m[0]}，請改成 ![替代文字](${ASSETS_PREFIX}檔名)`);
       }
       // Left as text by the parser, e.g. because of an unescaped space in the path.
+      // Read the source, not node.value, so that an intended `\![` is not reported.
+      const raw = body.slice(node.position!.start.offset, node.position!.end.offset);
       for (const m of raw.matchAll(/(?<!\\)!\[(?!\[)[^\]]*\]\([^)\n]*\)/g)) {
         reasons.push(`圖片語法不正確，會顯示成文字（路徑的空格要寫成 %20）：${m[0]}`);
       }

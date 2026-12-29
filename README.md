@@ -153,7 +153,7 @@ categories:
 - 日文：`index.ja.md`
 - 英文：`index.en.md`
 
-翻譯檔**只需在 frontmatter 寫 `title`**（該語言的標題），`slug` 與分類會自動從繁中主檔繼承，日期取自目錄名稱開頭的 `YYYY-MM-DD`。建置後翻譯版本會出現在對應語言的列表與 RSS。
+翻譯檔**只需在 frontmatter 寫 `title`**（該語言的標題），`slug`、`date` 與分類會自動從繁中主檔繼承。`description` 不會繼承，需要時寫該語言的版本。建置後翻譯版本會出現在對應語言的列表與 RSS。
 
 ### 路由結構
 

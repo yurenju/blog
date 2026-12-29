@@ -60,7 +60,7 @@ This is an Astro 6 static-export blog built for Traditional Chinese (zh-Hant) co
   - Group dirs: `archives/` (pre-2020 zh-only), `2020/`-`2026/` (year-based)
   - Post directory: `<group>/YYYY-MM-DD_<slug>/`
   - Main (zh) file: `index.md`, with `title`, `slug`, `date` and `categories` in frontmatter.
-  - Translations: `index.ja.md` / `index.en.md` (optional). Only `title` is required; `slug` and the category are inherited from the zh sibling, and the date comes from the `YYYY-MM-DD` prefix of the directory name.
+  - Translations: `index.ja.md` / `index.en.md` (optional). Only `title` is required; `slug`, `date` and the category are inherited from the zh sibling.
   - Images live under `assets/` and use standard Markdown syntax: `![alt text](./assets/image.jpg)`.
   - Posts in `archives/` keep their original structure (images in `images/`, extra frontmatter fields) and are not format-checked.
 - **src/lib/** - Core helpers
@@ -127,7 +127,7 @@ categories:
 
 The schema (`src/content.config.ts`) is looser because it also covers archived posts. It accepts both `categories` (array, used in practice) and `category` (string enum `tech|life`, default `tech`). `resolveCategory()` in `src/lib/posts.ts` prefers `categories[0]`, then falls back to `category`.
 
-Translation files (`index.ja.md`, `index.en.md`) only need `title`. `slug` and the category are inherited from the zh sibling; `description` is not.
+Translation files (`index.ja.md`, `index.en.md`) only need `title`. `slug`, `date` and the category are inherited from the zh sibling; `description` is not, because it would show Chinese text on the translated page.
 
 ### Site Configuration
 - Language: zh-tw (Traditional Chinese)
