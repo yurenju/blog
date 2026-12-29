@@ -59,8 +59,8 @@ This is an Astro 6 static-export blog built for Traditional Chinese (zh-Hant) co
 - **src/content/posts/** - 1500+ markdown source files in two-level grouped layout
   - Group dirs: `archives/` (pre-2020 zh-only), `2020/`-`2026/` (year-based)
   - Post directory: `<group>/YYYY-MM-DD_<slug>/`
-  - Main (zh) file: `index.md`, with `title`, `slug`, `date` and `categories` in frontmatter.
-  - Translations: `index.ja.md` / `index.en.md` (optional). Only `title` is required; `slug`, `date` and the category are inherited from the zh sibling.
+  - Main (zh) file: `content.md`, with `title`, `slug`, `date` and `categories` in frontmatter.
+  - Translations: `content.ja.md` / `content.en.md` (optional). Only `title` is required; `slug`, `date` and the category are inherited from the zh sibling.
   - Images live under `assets/` and use standard Markdown syntax: `![alt text](./assets/image.jpg)`.
   - Posts in `archives/` keep their original structure (images in `images/`, extra frontmatter fields) and are not format-checked.
 - **src/lib/** - Core helpers
@@ -109,7 +109,7 @@ The blog uses **plain CSS** (no Tailwind). All global styles live in `src/styles
 ### Content Format
 Posts from 2020 onwards share one format, checked by `pnpm test` (the failure names the file and the reason). New directories should be named `YYYY-MM-DD_english-name`, the same as the `slug`.
 
-Typical zh post (`index.md`):
+Typical zh post (`content.md`):
 ```yaml
 ---
 title: 集點卡與歸屬感
@@ -127,7 +127,7 @@ categories:
 
 The schema (`src/content.config.ts`) is looser because it also covers archived posts. It accepts both `categories` (array, used in practice) and `category` (string enum `tech|life`, default `tech`). `resolveCategory()` in `src/lib/posts.ts` prefers `categories[0]`, then falls back to `category`.
 
-Translation files (`index.ja.md`, `index.en.md`) only need `title`. `slug`, `date` and the category are inherited from the zh sibling; `description` is not, because it would show Chinese text on the translated page.
+Translation files (`content.ja.md`, `content.en.md`) only need `title`. `slug`, `date` and the category are inherited from the zh sibling; `description` is not, because it would show Chinese text on the translated page.
 
 ### Site Configuration
 - Language: zh-tw (Traditional Chinese)

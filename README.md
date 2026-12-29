@@ -93,8 +93,8 @@ pnpm build
 
 目錄內：
 
-- **繁中主檔**：`index.md`
-- **翻譯**（選填）：`index.ja.md`、`index.en.md`
+- **繁中主檔**：`content.md`
+- **翻譯**（選填）：`content.ja.md`、`content.en.md`
 - **圖片**（選填）：`assets/` 子目錄，文中用標準 Markdown 語法引用，如 `![銀杏](./assets/ginkgo.jpg)`；路徑的空格寫成 `%20`
 
 2020 年以後的文章由 `pnpm test` 檢查格式，不符合時會指出檔案和原因。`archives` 的文章維持原本的結構，不檢查。
@@ -103,9 +103,9 @@ pnpm build
 
 ```
 src/content/posts/2026/2026-01-17_語言是概念的剪刀/
-├── index.md              # 繁中主檔
-├── index.ja.md           # 日文翻譯
-├── index.en.md           # 英文翻譯
+├── content.md            # 繁中主檔
+├── content.ja.md         # 日文翻譯
+├── content.en.md         # 英文翻譯
 └── assets/
     └── ginkgo.jpg
 ```
@@ -150,8 +150,8 @@ categories:
 
 新增翻譯時，在文章目錄中加入對應檔案：
 
-- 日文：`index.ja.md`
-- 英文：`index.en.md`
+- 日文：`content.ja.md`
+- 英文：`content.en.md`
 
 翻譯檔**只需在 frontmatter 寫 `title`**（該語言的標題），`slug`、`date` 與分類會自動從繁中主檔繼承。`description` 不會繼承，需要時寫該語言的版本。建置後翻譯版本會出現在對應語言的列表與 RSS。
 

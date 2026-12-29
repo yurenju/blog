@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 
 const posts = defineCollection({
   loader: glob({
-    // Phase 2: include translations (index.ja.md, index.en.md).
+    // Phase 2: include translations (content.ja.md, content.en.md).
     pattern: ['**/*.md'],
     base: './src/content/posts',
   }),

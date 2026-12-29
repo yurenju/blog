@@ -4,14 +4,14 @@ import { inferLocaleFromFilename, computeAvailableLocales, resolvePostDate } fro
 import type { Locale } from '../i18n';
 
 describe('inferLocaleFromFilename', () => {
-  it('returns ja for index.ja', () => {
-    expect(inferLocaleFromFilename('index.ja')).toBe('ja');
+  it('returns ja for content.ja', () => {
+    expect(inferLocaleFromFilename('content.ja')).toBe('ja');
   });
-  it('returns en for index.en', () => {
-    expect(inferLocaleFromFilename('index.en')).toBe('en');
+  it('returns en for content.en', () => {
+    expect(inferLocaleFromFilename('content.en')).toBe('en');
   });
-  it('returns zh for plain index', () => {
-    expect(inferLocaleFromFilename('index')).toBe('zh');
+  it('returns zh for plain content', () => {
+    expect(inferLocaleFromFilename('content')).toBe('zh');
   });
   it('returns zh for any other filename', () => {
     expect(inferLocaleFromFilename('2025-01-01_foo')).toBe('zh');

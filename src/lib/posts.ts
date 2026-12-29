@@ -50,12 +50,12 @@ function resolveCategory(data: PostEntry['data']): 'tech' | 'life' {
 /**
  * Derive PostMeta from a Content Collection entry.
  *
- * The main (zh) file is `<group>/<dirname>/index.md`:
+ * The main (zh) file is `<group>/<dirname>/content.md`:
  *   - 2020 onwards: `title`, `slug`, `date` and `categories` are always in frontmatter,
  *     enforced by the format checker in `post-format.ts`.
  *   - `archives/`: not checked, so any of them may be missing.
  *
- * Translations (`index.ja.md` / `index.en.md`) only need `title`: date, slug and
+ * Translations (`content.ja.md` / `content.en.md`) only need `title`: date, slug and
  * category are inherited from the zh file in `getAllPosts()`.
  *
  * Fallbacks when a field is missing: title is the filename, date is the dirname prefix,
@@ -179,7 +179,7 @@ export async function getAllPosts(): Promise<PostMeta[]> {
     p.availableLocales = localeMap.get(key) ?? [p.locale];
   }
 
-  // Translations (index.ja.md / index.en.md) typically only carry `title` in
+  // Translations (content.ja.md / content.en.md) typically only carry `title` in
   // frontmatter. Inherit `category` and `slug` from the zh sibling so that
   // ja/en list pages categorise correctly and language switching reaches the
   // same canonical URL across locales.

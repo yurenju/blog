@@ -6,23 +6,23 @@ import { parseWorkPathSegments } from '../works-path';
 describe('parseWorkPathSegments', () => {
   it('parses zh main file under works dir', () => {
     const result = parseWorkPathSegments({
-      filePath: 'src/content/works/2026-05-15_fujisan/富士山 — 日落的位移.md',
-      id: '2026-05-15_fujisan/富士山 — 日落的位移',
+      filePath: 'src/content/works/2026-05-15_fujisan/content.md',
+      id: '2026-05-15_fujisan/content',
     });
     expect(result).toEqual({
       dirname: '2026-05-15_fujisan',
-      filename: '富士山 — 日落的位移',
+      filename: 'content',
     });
   });
 
   it('parses ja translation file', () => {
     const result = parseWorkPathSegments({
-      filePath: 'src/content/works/2026-05-15_fujisan/index.ja.md',
-      id: '2026-05-15_fujisan/index.ja',
+      filePath: 'src/content/works/2026-05-15_fujisan/content.ja.md',
+      id: '2026-05-15_fujisan/content.ja',
     });
     expect(result).toEqual({
       dirname: '2026-05-15_fujisan',
-      filename: 'index.ja',
+      filename: 'content.ja',
     });
   });
 
