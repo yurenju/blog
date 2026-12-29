@@ -2,7 +2,7 @@
 title: 集中している時こそ要注意:忙しさが逃避になる時
 ---
 
-![cover](./cover_busy-as-avoidance.jpg)
+![cover](./assets/cover_busy-as-avoidance.jpg)
 
 「一番頑張って働いている時こそ、実はもっと重要なことから逃げている時なんだ。」数週間前、友人と食事をしている時に彼がこう言った言葉に、深く共感した。私も先延ばしの達人だから。そして最近、Paul Grahamの「[How to Do Great Work](https://paulgraham.com/greatwork.html)」という記事を読み返した時、同じ問題について触れられていて、これは多くの人が抱える共通の悩みなのだと気づいた。彼はこう書いている。
 

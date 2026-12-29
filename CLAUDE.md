@@ -21,7 +21,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | 層 | 測什麼 | 指令 | 時間 |
 |---|---|---|---|
 | 型別與內容檢查 | 型別、frontmatter schema | `pnpm check` | 約 10 秒 |
-| 單元測試 | `src/lib/` 的判斷和計算 | `pnpm test` | 約 2 秒 |
+| 單元測試 | `src/lib/` 的判斷和計算、2020 年以後的文章格式 | `pnpm test` | 約 2 秒 |
 | 建置 | 所有頁面、圖片、RSS 都產生得出來 | `pnpm build` | 約 1 分鐘 |
 
 - 測試先行。修 bug 先寫能重現問題的測試。
@@ -59,11 +59,13 @@ This is an Astro 6 static-export blog built for Traditional Chinese (zh-Hant) co
 - **src/content/posts/** - 1500+ markdown source files in two-level grouped layout
   - Group dirs: `archives/` (pre-2020 zh-only), `2020/`-`2026/` (year-based)
   - Post directory: `<group>/YYYY-MM-DD_<slug>/`
-  - Main (zh) file: `<post-title>.md` — filename is the human-readable title (Chinese or English), **not** `index.md`. `title` and `date` are inferred from this filename and the parent directory name.
-  - Translations: `index.ja.md` / `index.en.md` (optional). These files may carry only `title` in frontmatter; `slug`, `date`, `category`, etc. are inherited from the zh sibling.
-  - Co-located assets live under `assets/` and are referenced via Obsidian wiki links (`![[image.jpg]]`).
+  - Main (zh) file: `index.md`, with `title`, `slug`, `date` and `categories` in frontmatter.
+  - Translations: `index.ja.md` / `index.en.md` (optional). Only `title` is required; `slug`, `date` and the category are inherited from the zh sibling.
+  - Images live under `assets/` and use standard Markdown syntax: `![alt text](./assets/image.jpg)`.
+  - Posts in `archives/` keep their original structure (images in `images/`, extra frontmatter fields) and are not format-checked.
 - **src/lib/** - Core helpers
   - `posts.ts`: post collection + meta + locale inheritance
+  - `post-format.ts`: format checker for posts from 2020 onwards, run on the real files by `pnpm test`
   - `i18n.ts`: locale config, translation strings, language switcher links
   - `seo.ts`: canonical URL, JSON-LD article schema, OG image fallback
   - `images/`: cover resolution, custom Astro image service (preserves GIF), Obsidian wiki link remark plugin
@@ -75,8 +77,8 @@ This is an Astro 6 static-export blog built for Traditional Chinese (zh-Hant) co
 - **astro.config.ts** - Site config, sitemap integration, font API, image service, custom Vite plugin (Windows %2F bug workaround)
 
 ### Key Patterns
-1. **Post Slugs**: Date-based format `YYYY-MM-DD_title` with URL encoding/decoding
-2. **Metadata**: Extracted from frontmatter or inferred from slug. `PostMetadata` includes `group` field (directory group name). `PostData` includes `archived` boolean (true when `group === "archives"`)
+1. **Post Slugs**: From frontmatter `slug`, usually `YYYY-MM-DD_english-name`, with URL encoding/decoding
+2. **Metadata**: Extracted from frontmatter. `PostMetadata` includes `group` field (directory group name). `PostData` includes `archived` boolean (true when `group === "archives"`)
 3. **Categories**: Defined in frontmatter, default is "tech"
 4. **Cover Images**: First image in post or explicit cover in frontmatter
 5. **Static Export**: All pages pre-rendered at build time
@@ -105,20 +107,27 @@ The blog uses **plain CSS** (no Tailwind). All global styles live in `src/styles
 - Article body uses the `.prose` class (defined in `global.css`) — not `@tailwindcss/typography`.
 
 ### Content Format
-Frontmatter is intentionally minimal — most posts only declare `slug` and `categories`. `title` comes from the filename, `date` from the `YYYY-MM-DD` prefix of the directory name.
+Posts from 2020 onwards share one format, checked by `pnpm test` (the failure names the file and the reason). New directories should be named `YYYY-MM-DD_english-name`, the same as the `slug`.
 
-Typical zh post:
+Typical zh post (`index.md`):
 ```yaml
 ---
+title: 集點卡與歸屬感
 slug: 2025-02-03_point-card-belonging
+date: 2025-02-03
 categories:
   - life            # or `tech`
 ---
 ```
 
-Schema (`src/content.config.ts`) accepts both `categories` (array, used in practice) and `category` (string enum `tech|life`, default `tech`). `resolveCategory()` in `src/lib/posts.ts` prefers `categories[0]`, then falls back to `category`. `cover` and `description` are optional and rarely set. `title` / `date` may also be supplied in frontmatter to override what is inferred from the filename.
+- `title`, `slug`, `date` and `categories` are required. `date` may include a time.
+- `description` and `cover` (a path such as `./assets/cover.jpg`) are optional; leave them out instead of leaving them blank.
+- `tags`, `author`, `lastmod`, `image`, `images` and `subtitle` are not used and fail the check. Other unknown fields are allowed.
+- Images: `![alt text](./assets/image.jpg)`. The file must exist in the post's own `assets/`; write spaces in the path as `%20`. External `http(s)` images are allowed. Obsidian embeds (`![[image.jpg]]`) still render, but fail the check.
 
-Translation files (`index.ja.md`, `index.en.md`) typically only carry `title`; everything else is inherited from the zh sibling.
+The schema (`src/content.config.ts`) is looser because it also covers archived posts. It accepts both `categories` (array, used in practice) and `category` (string enum `tech|life`, default `tech`). `resolveCategory()` in `src/lib/posts.ts` prefers `categories[0]`, then falls back to `category`.
+
+Translation files (`index.ja.md`, `index.en.md`) only need `title`. `slug`, `date` and the category are inherited from the zh sibling; `description` is not, because it would show Chinese text on the translated page.
 
 ### Site Configuration
 - Language: zh-tw (Traditional Chinese)

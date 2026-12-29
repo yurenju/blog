@@ -19,7 +19,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@types/js-yaml": "^4.0.9",
     "@types/mdast": "^4.0.4",
+    "js-yaml": "^4.1.1",
     "remark-parse": "^11.0.0",
     "remark-stringify": "^11.0.0",
     "rollup": "^4.60.2",

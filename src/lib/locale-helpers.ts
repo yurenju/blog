@@ -34,3 +34,18 @@ export function computeAvailableLocales(
   }
   return result;
 }
+
+/**
+ * A post's date: its own frontmatter, else the main (zh) file's, else the
+ * YYYY-MM-DD prefix of the directory name. Returns null when none gives a date.
+ */
+export function resolvePostDate(
+  own: Date | undefined,
+  main: Date | undefined,
+  dirname: string,
+): Date | null {
+  if (own) return own;
+  if (main) return main;
+  const prefix = /^(\d{4}-\d{2}-\d{2})_/.exec(dirname)?.[1];
+  return prefix ? new Date(prefix) : null;
+}

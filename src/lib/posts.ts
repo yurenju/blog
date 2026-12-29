@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import { resolveCover } from './images/cover';
 import type { Locale } from './i18n';
-import { inferLocaleFromFilename, computeAvailableLocales } from './locale-helpers';
+import { inferLocaleFromFilename, computeAvailableLocales, resolvePostDate } from './locale-helpers';
 import { extractExcerpt } from './excerpt';
 
 export type PostEntry = CollectionEntry<'posts'>;
@@ -50,13 +50,16 @@ function resolveCategory(data: PostEntry['data']): 'tech' | 'life' {
 /**
  * Derive PostMeta from a Content Collection entry.
  *
- * Posts use one of two conventions:
- *   - Old (2024 and earlier): `<group>/<dirname>/index.md` with full frontmatter (title, date, slug).
- *   - New (2025+, Bear/Obsidian export): `<group>/<dirname>/<title>.md` with minimal frontmatter
- *     (slug, categories) — title is the filename, date is the YYYY-MM-DD prefix of dirname.
+ * The main (zh) file is `<group>/<dirname>/index.md`:
+ *   - 2020 onwards: `title`, `slug`, `date` and `categories` are always in frontmatter,
+ *     enforced by the format checker in `post-format.ts`.
+ *   - `archives/`: not checked, so any of them may be missing.
  *
- * URL slug follows the Next.js prod conventions: prefer frontmatter slug (English-friendly)
- * over directory name; lowercase and strip spaces.
+ * Translations (`index.ja.md` / `index.en.md`) only need `title`: date, slug and
+ * category are inherited from the zh file in `getAllPosts()`.
+ *
+ * Fallbacks when a field is missing: title is the filename, date is the dirname prefix,
+ * slug is the dirname. The URL slug is always lowercased with spaces stripped.
  */
 /**
  * Parse `<group>/<dirname>/<filename>` segments from the post's source file path.
@@ -104,7 +107,7 @@ function dirnameFromEntry(entry: PostEntry): string {
   return parsePathSegments(entry)?.dirname ?? '';
 }
 
-async function toMeta(entry: PostEntry): Promise<PostMeta | null> {
+async function toMeta(entry: PostEntry, mainDate?: Date): Promise<PostMeta | null> {
   const parsed = parsePathSegments(entry);
   if (!parsed) {
     console.warn(`[posts] Skipping entry with unparseable path: ${entry.id}`);
@@ -118,16 +121,10 @@ async function toMeta(entry: PostEntry): Promise<PostMeta | null> {
 
   const title = entry.data.title ?? filename;
 
-  let date: Date;
-  if (entry.data.date) {
-    date = entry.data.date;
-  } else {
-    const dateMatch = dirname.match(/^(\d{4}-\d{2}-\d{2})_/);
-    if (!dateMatch) {
-      console.warn(`[posts] Skipping entry with no derivable date: ${entry.id}`);
-      return null;
-    }
-    date = new Date(dateMatch[1]!);
+  const date = resolvePostDate(entry.data.date, mainDate, dirname);
+  if (!date) {
+    console.warn(`[posts] Skipping entry with no derivable date: ${entry.id}`);
+    return null;
   }
 
   const cover = await resolveCover(entry);
@@ -151,7 +148,21 @@ async function toMeta(entry: PostEntry): Promise<PostMeta | null> {
 
 export async function getAllPosts(): Promise<PostMeta[]> {
   const entries = await getCollection('posts');
-  const resolved = await Promise.all(entries.map(toMeta));
+
+  // Translations take their date from the zh sibling, so collect those first.
+  const mainDates = new Map<string, Date>();
+  for (const entry of entries) {
+    const parsed = parsePathSegments(entry);
+    if (!parsed || !entry.data.date) continue;
+    if (inferLocaleFromFilename(parsed.filename) !== 'zh') continue;
+    mainDates.set(`${parsed.group}::${parsed.dirname}`, entry.data.date);
+  }
+  const resolved = await Promise.all(
+    entries.map((entry) => {
+      const parsed = parsePathSegments(entry);
+      return toMeta(entry, parsed ? mainDates.get(`${parsed.group}::${parsed.dirname}`) : undefined);
+    }),
+  );
   const sorted = resolved
     .filter((p): p is PostMeta => p !== null)
     .sort((a, b) => b.date.getTime() - a.date.getTime());

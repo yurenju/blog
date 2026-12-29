@@ -1,17 +1,9 @@
 ---
 title: "金融、信任與 Decentralized"
-author: "Yuren Ju"
+slug: 2020-09-23_金融信任與-decentralized
 date: 2020-09-23T01:02:18.713Z
-lastmod: 2023-06-06T13:44:10+08:00
 categories: [tech]
-
-description: ""
-
-subtitle: "在電光石火的一秒鐘，支撐這一筆交易的是一層層的各種金融服務，最終才會讓我們這麼快速的就可以完成這樣的一筆交易，這一層層的金融服務中間則是透過「信任」這種機制將不同服務緊緊的黏合在一起。如果沒有信任，所有你今天使用的傳統金融服務都無法使用。"
-
-images:
-  - "/posts/2020-09-23_金融信任與-decentralized/images/1.jpeg"
-  - "/posts/2020-09-23_金融信任與-decentralized/images/2.jpeg"
+description: "在電光石火的一秒鐘，支撐這一筆交易的是一層層的各種金融服務，最終才會讓我們這麼快速的就可以完成這樣的一筆交易，這一層層的金融服務中間則是透過「信任」這種機制將不同服務緊緊的黏合在一起。如果沒有信任，所有你今天使用的傳統金融服務都無法使用。"
 ---
 
 在還沒有睡醒的早上，我最近經常到家裡附近的全家買三明治配冰拿鐵，結帳的時候打開全家 app 掃了條碼  —  一筆 59 元的信用卡交易的通知顯示在手機上，不到一秒鐘就完成了。
@@ -32,7 +24,7 @@ images:
 
 ### 存款
 
-![image](images/1.jpeg)
+![image](./assets/1.jpeg)
 
 [ATM by Roadsidepictures](https://www.flickr.com/photos/roadsidepictures/3347040993/), cc-by-nc
 
@@ -58,7 +50,7 @@ images:
 
 ### 貨幣兌換
 
-![image](images/2.jpeg)
+![image](./assets/2.jpeg)
 
 [Exchange by Vladimir Tro](https://www.flickr.com/photos/149732725@N08/34590849396/), cc-by-nc-nd
 

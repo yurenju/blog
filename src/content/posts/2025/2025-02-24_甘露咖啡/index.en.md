@@ -2,7 +2,7 @@
 title: Nectar Coffee
 ---
 
-![[nectar-coffee.jpg]]
+![nectar-coffee.jpg](./assets/nectar-coffee.jpg)
 
 As we drive through the Hsuehshan Tunnel toward Toucheng, we always talk about the small things in life. Sometimes we discuss how the light slants through the window and illuminates the rattan chair, sometimes we talk about the podcast by the flower shop owner in Yilan, and sometimes we discuss trivial matters that seem to trouble only us in the entire world.
 

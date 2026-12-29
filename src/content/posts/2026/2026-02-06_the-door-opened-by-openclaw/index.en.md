@@ -1,7 +1,7 @@
 ---
 title: The Door Opened by OpenClaw
 ---
-![[openclaw-logo.png]]
+![openclaw-logo.png](./assets/openclaw-logo.png)
 
 "How is OpenClaw different from other AI bots?"
 
@@ -19,7 +19,7 @@ My jaw literally dropped when I saw this reply. When I used ChatGPT or Gemini be
 
 After discussing it with the bot, here's what it produced.
 
-![[bernard-cafe-scout.png]]
+![bernard-cafe-scout.png](./assets/bernard-cafe-scout.png)
 
 
 Coming back to the question of "how OpenClaw differs from other AI bots," I'd say OpenClaw is like "having a software engineer as a partner, and giving them a computer." Beyond using the existing tools on the computer to solve problems, the most important thing is that it can **create and modify tools**. If its current tools can't view Google Maps images, it simply modifies the code to add that capability.
@@ -32,7 +32,7 @@ From there, I started tackling some of my other frustrations. For instance, I ha
 
 I even added a rating system so it can use my feedback to improve its news selection next time 😁
 
-![[bernard-daily-news.png]]
+![bernard-daily-news.png](./assets/bernard-daily-news.png)
 
 Of course, this brings us back to the elephant in the room. Is OpenClaw really that unsafe?
 

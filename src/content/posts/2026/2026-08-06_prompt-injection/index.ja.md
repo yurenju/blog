@@ -1,7 +1,7 @@
 ---
 title: Prompt Injection から生還した話
 ---
-![[prompt-injection-hero-en.png]]
+![prompt-injection-hero-en.png](./assets/prompt-injection-hero-en.png)
 
 
 > **2026-08-07 20時 追記**：その後 Facebook で、これは Opus 4.8 のハルシネーションではないかという指摘をいくつかいただきました。もしそうなら喜ばしいことで、少なくとも実際に侵入されたわけではないことになります。とはいえ今回の件を経て、やはり以前の自分は警戒を緩めすぎていたと感じています。自動モードで動かすなら、分離された環境で開発したほうが安全ですし、本当に何か起きたときも被害を止めやすくなります。
@@ -34,7 +34,7 @@ Prompt Injection です。
 
 ただ原則としては、自動モードで動かすのであれば、Agent は制限された環境に閉じ込めておくこと、そして渡す資格情報は必ず権限範囲が限定されていて、いつでも取り消せるものにすることです。もう一つは、Coding Agent がホスト (Host) のリソースに一切アクセスできないようにすることです。
 
-![[wsl-sandbox-diagram-en.png]]
+![wsl-sandbox-diagram-en.png](./assets/wsl-sandbox-diagram-en.png)
 
 私は Windows 上で環境を組んでいますが、他の OS でも考え方は同じです。実際にやっているのは、用途ごとに WSL の Linux guest instance を複数作り、そこから Windows Host のディスクをマウントできないようにしたうえで、一般ユーザーの sudo 権限を完全に取り除くことです。これで guest instance が自分の環境から抜け出せなくなります。
 

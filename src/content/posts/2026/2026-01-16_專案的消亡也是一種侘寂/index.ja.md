@@ -2,7 +2,7 @@
 title: 消えゆくプロジェクトの侘び寂び
 ---
 
-![[ginkgo-tree-chair.jpg]]
+![ginkgo-tree-chair.jpg](./assets/ginkgo-tree-chair.jpg)
 
 前のプロジェクトの組織からアカウントを削除された。一つの時代の終わりだけど、新しい時期の始まりでもある。
 

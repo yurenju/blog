@@ -2,16 +2,12 @@
 slug: 2024-07-23_balance-of-rules-and-innovation
 title: 邊界：規律與創新之間的平衡感
 date: 2024-07-23
-image: cover_balance-of-rules-and-innovation.jpeg
 description: 當你遇到了一個模糊不清的事情時，透過制定邊界來讓事情變得清晰，甚至可以量測。當遇到了一個需要更跳脫思維的場景時，嘗試著打破邊界來拓展自己的思維與連結。
 categories:
   - life
-tags:
-  - boundary
-  - productivity
 ---
 
-![封面照](./cover_balance-of-rules-and-innovation.jpeg)
+![封面照](./assets/cover_balance-of-rules-and-innovation.jpeg)
 
 你有遇過那種剛開始看起來很簡單的工作，但是展開來卻永無止盡嗎？這在工作或是生活上都經常會遇到。「我想丟掉衣服」、「我來新增一個功能」、「我想出去玩」。這些看似簡單的請求或願望，經常會展開成那些想像不到的巨獸。
 

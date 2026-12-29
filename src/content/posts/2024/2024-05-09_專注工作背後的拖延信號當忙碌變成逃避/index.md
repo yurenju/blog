@@ -2,16 +2,12 @@
 slug: 2024-05-09_busy-as-avoidance
 title: 專注工作背後的拖延信號：當忙碌變成逃避
 date: 2024-05-09
-image: cover_busy-as-avoidance.jpg
 description: 「通常我最努力勤奮工作的時候，通常都是我有更重要的事情正在拖延。」前幾周跟一個朋友吃飯的時候他這麼說時真讓人感同身受，畢竟我也是個拖延症的箇中好手。而日前重新回想到 Paul Graham 的文章《How to Do Great Work》也提到了這個問題，才發現這可能是許多人的共同問題。
 categories:
   - life
-tags:
-  - focus
-  - productivity
 ---
 
-![cover](./cover_busy-as-avoidance.jpg)
+![cover](./assets/cover_busy-as-avoidance.jpg)
 
 「通常我最努力勤奮工作的時候，通常都是我有更重要的事情正在拖延。」前幾周跟朋友吃飯的時候他這麼說時真讓人感同身受，畢竟我也是個拖延症的箇中好手。而日前重新回想到 Paul Graham 的文章《[How to Do Great Work](https://paulgraham.com/greatwork.html)》也提到了這個問題，才發現這可能是許多人的共同問題，文章裡是這麼寫的：
 

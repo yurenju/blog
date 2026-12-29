@@ -2,7 +2,7 @@
 title: "Boundaries: The Balance Between Rules and Innovation"
 ---
 
-![Cover Image](./cover_balance-of-rules-and-innovation.jpeg)
+![Cover Image](./assets/cover_balance-of-rules-and-innovation.jpeg)
 
 Have you ever encountered a task that seemed simple at first but turned out to be endless once you dove in? This happens frequently in both work and life. "I want to get rid of some clothes," "Let me add a new feature," "I want to go on a trip." These seemingly simple requests or wishes often expand into unimaginable beasts.
 

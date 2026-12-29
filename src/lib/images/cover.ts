@@ -17,12 +17,23 @@ const imageModules = import.meta.glob<{ default: ImageMetadata }>(
 );
 
 const ALLOWED_EXT = /\.(png|jpe?g|webp)$/i;
-const STANDARD_IMG = /!\[[^\]]*\]\(([^)\s]+)\)/g;
+// ![alt](path), ![alt](<path with spaces>), either with an optional "title".
+const STANDARD_IMG =
+  /!\[[^\]]*\]\((?:<([^<>\n]+)>|((?:[^()\s]|\([^()\s]*\))+))(?:\s+(?:"[^"]*"|'[^']*'))?\)/g;
 const WIKI_IMG = /!\[\[([^\]]+?)\]\]/g;
 
 export type BodyImage =
   | { kind: 'rel'; path: string }
   | { kind: 'wiki'; name: string };
+
+/** Markdown paths may be URL-encoded (`%20`), while glob keys are file names. */
+function decodePath(url: string): string {
+  try {
+    return decodeURI(url); // same as Astro's remarkCollectImages
+  } catch {
+    return url;
+  }
+}
 
 /**
  * Scan markdown body for the first image-like reference whose target ends in
@@ -35,7 +46,7 @@ export function findFirstBodyImage(body: string): BodyImage | null {
   STANDARD_IMG.lastIndex = 0;
   let m: RegExpExecArray | null;
   while ((m = STANDARD_IMG.exec(body)) !== null) {
-    const url = m[1]!;
+    const url = decodePath(m[1] ?? m[2]!);
     if (
       url.startsWith('http://') ||
       url.startsWith('https://') ||

@@ -2,7 +2,7 @@
 title: A Frame on the Wall, Marked Out with Masking Tape
 ---
 
-![[frame.jpg]]
+![frame.jpg](./assets/frame.jpg)
 
 It's been a while since I outlined a frame on the wall with masking tape.
 
@@ -26,4 +26,4 @@ It's like a window. But what you see through it is a dreamscape connected across
 
 This is the painting *Palace of Memories (Shimmering Atmosphere)*, by artist Yusuke Ishigami.
 
-![[painting.jpg]]
+![painting.jpg](./assets/painting.jpg)

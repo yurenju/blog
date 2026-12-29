@@ -1,16 +1,9 @@
 ---
 title: "Over-engineering 是軟體開發者職涯中的一部分"
-author: "Yuren Ju"
+slug: 2022-06-25_overengineering-是軟體開發者職涯中的一部分
 date: 2022-06-25T03:03:14.574Z
-lastmod: 2023-06-06T13:45:06+08:00
 categories: [tech]
-
-description: ""
-
-subtitle: "Over-engineering 是指實作或設計一些東西來解決一個你根本就沒有的問題，用過於複雜的方式來解決問題，但其實有更簡單、顯而易見的方式可以解決同樣的問題，而增加了不必要的複雜度。而我們今天要討論它的成因以及如何應對。"
-
-images:
-  - "/posts/2022-06-25_overengineering-是軟體開發者職涯中的一部分/images/1.png"
+description: "Over-engineering 是指實作或設計一些東西來解決一個你根本就沒有的問題，用過於複雜的方式來解決問題，但其實有更簡單、顯而易見的方式可以解決同樣的問題，而增加了不必要的複雜度。而我們今天要討論它的成因以及如何應對。"
 ---
 
 > _前言：本篇文章是閱讀_ [_Overengineering can kill your product — Mind the Product_](https://www.mindtheproduct.com/overengineering-can-kill-your-product/) _後整理的心得再加上自己的經驗所撰寫而成。_
@@ -33,7 +26,7 @@ Over-engineering 是指實作或設計一些東西來解決一個你**根本就�
 
 不過隨著自己被自己寫的複雜程式碼雷到之後，慢慢的會回歸到比較簡單的寫法。
 
-![image](images/1.png)
+![image](./assets/1.png)
 
 圖片修改自 [Overengineering can kill your product](https://www.mindtheproduct.com/overengineering-can-kill-your-product/) 插圖
 

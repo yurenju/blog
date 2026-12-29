@@ -2,15 +2,12 @@
 slug: 2023-07-14_meaning-of-photography
 title: 攝影是理想的時光切片
 date: 2023-07-14
-image: cover_meaning-of-photography.jpg
 description: 攝影是連續時光流動當中，我最想保留的那款時光切片。
 categories:
 - life
-tags:
-- photo
 ---
 
-![攝影的意義](cover_meaning-of-photography.jpg)
+![攝影的意義](./assets/cover_meaning-of-photography.jpg)
 
 最近把剛買的 GR3x 賣掉了，但是賣掉之後選了幾張想發布的照片又發現都是當初用它拍的。自己的相機從單眼相機慢慢的換成小相機，原本下定決心一台足夠小台但是畫質又好的相機如果可以輕鬆的放到包包裡面，那我應該可以更經常的拿出來拍照吧？
 

@@ -2,7 +2,7 @@
 title: "書くことは遅れてやってきた理解"
 ---
 
-![[writing-belated-understanding.jpg]]
+![writing-belated-understanding.jpg](./assets/writing-belated-understanding.jpg)
 
 数ヶ月前、友人と紙とペンで書くことと、キーボードで打つことの微妙な違いについて話した。それからというもの、徐々にノートとボールペンを使ってメモを取るようになった。私には手書きを「取り戻す」という感覚すらない。なぜなら、そもそも始めたことがないからだ。高校生の頃に初めてノートパソコンを手に入れてから、手で文字を大量に書くことはほとんどなくなった。
 

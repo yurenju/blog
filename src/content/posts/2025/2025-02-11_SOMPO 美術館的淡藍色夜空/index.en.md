@@ -3,7 +3,7 @@ title: The Pale Blue Night Sky at SOMPO Museum
 ---
 
 
-![[sompo-outside.jpg]]
+![sompo-outside.jpg](./assets/sompo-outside.jpg)
 
 Today I visited the SOMPO Museum to see *Vase with Fourteen Sunflowers*, the only painting from Van Gogh's sunflower series in Asia. But unexpectedly, I discovered another work by artist Yusuke Ishigami related to the night sky, which brought back memories from my childhood.
 
@@ -25,7 +25,7 @@ These two experiences truly constitute who I am. In the decades since I've grown
 
 So when I saw this painting, *The Day We Saw the Stars*, I was similarly drawn to the night sky, the shooting star, and the dreamlike transparency of the human figures.
 
-![[the-day-we-saw-the-stars.jpg]]
+![the-day-we-saw-the-stars.jpg](./assets/the-day-we-saw-the-stars.jpg)
 
 Looking at this painting, "Nightfall" echoes in my heart. Just as the lyrics describe, life is merely a fleeting moment of brilliance. Like a shooting star crossing the night sky, gently carried by the light and shadows of twilight, flying through this brief and beautiful pale blue night sky.
 

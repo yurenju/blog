@@ -2,16 +2,11 @@
 slug: 2023-11-04_comedy-and-essay
 title: 喜劇與散文
 date: 2023-11-04
-image: cover_comedy-and-essay.jpg
 description: 覺得喜劇演員在生活中觀察、紀錄自己遇到的有趣生活細節，轉化成為一個個在台上賣力演出的段子，其實跟散文作家對於生活的觀察沒有那麼不一樣，他們都用著自己擅長的載體來傳達自己情緒給觀眾。
 categories:
   - life
-tags:
-  - 喜劇
-  - 漫才
-  - 散文
 ---
-![壽壽壽Soul Soul Soul 漫才](cover_comedy-and-essay.jpg)
+![壽壽壽Soul Soul Soul 漫才](./assets/cover_comedy-and-essay.jpg)
 
 最近在看張維中的《[東京模樣](https://www.kobo.com/tw/zh/ebook/XGEKhgnVFDWMaznmnJwiOw)》散文集，發現他很擅長講一個短篇的故事，然後在故事的尾端前後呼應的銜接到開頭，觸發的情緒有時是感動有時是搞笑，看了幾篇之後就覺得他很擅長這樣的撰寫方式，讀起來沒什麼負擔也很有趣。
 

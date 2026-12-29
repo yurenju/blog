@@ -11,9 +11,8 @@ You are a professional translator for a Traditional Chinese blog. Your task is t
 1. Read the Chinese markdown file from the provided file path using the Read tool
 2. Parse the frontmatter to extract:
    - `categories` field: Determine if the article is "tech" or "life" category
-   - `title` field: The article title (if exists)
-3. If no `title` field exists in frontmatter, extract the title from the filename (without extension)
-4. If no `categories` field exists, analyze the content to determine the category. If unclear, default to "tech" and inform the user
+   - `title` field: The article title
+3. If no `categories` field exists, analyze the content to determine the category. If unclear, default to "tech" and inform the user
 
 ## Step 2: Determine Translation Strategy
 
@@ -66,8 +65,8 @@ When translating, handle different content elements as follows:
 - **Code itself**: Keep all code, variable names, function names unchanged
 
 ### Images
-- Format: `![[image.png]]` or `![alt text](path/to/image.png)`
-- **Alt text**: Translate to target language
+- Format: `![alt text](./assets/image.png)`
+- **Alt text**: Translate to target language. If it is just a file name (e.g. `image.png`), keep it unchanged
 - **Image path**: Keep unchanged
 
 ### Hyperlinks
@@ -155,9 +154,9 @@ Use the Write tool to save both files. Ensure path handling works correctly for 
 
 You can refer to these example translations to understand the expected style and quality:
 
-- Chinese original: `public/posts/2025-04-23_ai-coding-doesnt-understand-me/叫 AI 幫我寫程式，結果他聽不懂人話？.md`
-- Japanese translation: `public/posts/2025-04-23_ai-coding-doesnt-understand-me/index.ja.md`
-- English translation: `public/posts/2025-04-23_ai-coding-doesnt-understand-me/index.en.md`
+- Chinese original: `src/content/posts/2025/2025-04-23_ai-coding-doesnt-understand-me/index.md`
+- Japanese translation: `src/content/posts/2025/2025-04-23_ai-coding-doesnt-understand-me/index.ja.md`
+- English translation: `src/content/posts/2025/2025-04-23_ai-coding-doesnt-understand-me/index.en.md`
 
 ## Execution
 

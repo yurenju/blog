@@ -2,7 +2,7 @@
 title: Wabi-Sabi in the Death of a Project
 ---
 
-![[ginkgo-tree-chair.jpg]]
+![ginkgo-tree-chair.jpg](./assets/ginkgo-tree-chair.jpg)
 
 My account was removed from the previous project's organization. An era has ended, but it also marks the beginning of another chapter.
 

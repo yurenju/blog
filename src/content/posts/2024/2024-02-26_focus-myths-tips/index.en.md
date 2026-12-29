@@ -2,7 +2,7 @@
 title: Legends, Remedies, and Practices for Maintaining Focus
 ---
 
-![Cover Image](cover_focus.jpg)
+![Cover Image](./assets/cover_focus.jpg)
 
 I used to think my focus was decent. After all, I'd completed many projects.
 
@@ -78,7 +78,7 @@ And I suggest making the action of recording what your colleague needs visibly c
 
 Attention dispersion caused by long-term work fatigue is difficult to recover from overnight. Usually by this point, people feel like their work never ends no matter how much they do. Every day when they open their inbox, they're buried by the volume of work. In this situation, people enter a state of chronic attention dispersion, moving forward like zombies every day, and the next day feeling like they accomplished nothing at all.
 
-![Bruce Almighty](bruce-almighty.gif)
+![Bruce Almighty](./assets/bruce-almighty.gif)
 
 At this point, the attention dispersion has reached "Pinocchio, just electrocute this one directly" levels, and you need a longer healing period to recover. At this time, recapturing the feeling that your work is progressing every day becomes very important. I'll divide this into two steps.
 

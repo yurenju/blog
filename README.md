@@ -93,15 +93,17 @@ pnpm build
 
 目錄內：
 
-- **繁中主檔**：檔名為文章標題本身的 `.md` 檔（例：`語言是概念的剪刀.md`），**不是** `index.md`
+- **繁中主檔**：`index.md`
 - **翻譯**（選填）：`index.ja.md`、`index.en.md`
-- **資產**（選填）：`assets/` 子目錄，文中以 Obsidian wiki link 引用，如 `![[ginkgo.jpg]]`
+- **圖片**（選填）：`assets/` 子目錄，文中用標準 Markdown 語法引用，如 `![銀杏](./assets/ginkgo.jpg)`；路徑的空格寫成 `%20`
+
+2020 年以後的文章由 `pnpm test` 檢查格式，不符合時會指出檔案和原因。`archives` 的文章維持原本的結構，不檢查。
 
 範例：
 
 ```
 src/content/posts/2026/2026-01-17_語言是概念的剪刀/
-├── 語言是概念的剪刀.md   # 繁中主檔
+├── index.md              # 繁中主檔
 ├── index.ja.md           # 日文翻譯
 ├── index.en.md           # 英文翻譯
 └── assets/
@@ -110,13 +112,13 @@ src/content/posts/2026/2026-01-17_語言是概念的剪刀/
 
 ### Frontmatter
 
-Frontmatter 刻意極簡——絕大多數文章只寫 `slug` 與 `categories`，`title` 由檔名推斷、`date` 由目錄名前綴 `YYYY-MM-DD` 推斷。
-
 繁中主檔典型寫法：
 
 ```markdown
 ---
+title: 集點卡與歸屬感
 slug: 2025-02-03_point-card-belonging
+date: 2025-02-03
 categories:
   - life          # 或 tech
 ---
@@ -124,14 +126,19 @@ categories:
 文章內容…
 ```
 
-可用欄位（皆選填）：
+必填欄位：
 
-- `slug` - URL slug；未指定時由目錄名稱推斷
+- `title` - 標題
+- `slug` - URL slug；發布後不要更改
+- `date` - 發布日期，可以包含時間
 - `categories` - 陣列；實際使用以第一項為準（`tech` / `life`）
-- `category` - 單一字串（`tech` / `life`）；schema 同時接受，但 `categories` 優先
-- `title`、`date` - 覆寫檔名/目錄名推斷的值
-- `cover` - 封面圖路徑；未指定時取文章中第一張圖
-- `description` - SEO 描述
+
+選填欄位（沒有內容就不要寫）：
+
+- `cover` - 封面圖路徑，如 `./assets/cover.jpg`；未指定時取文章中第一張圖
+- `description` - 列表摘要與 SEO 描述；未指定時摘要取內文開頭
+
+`tags`、`author`、`lastmod`、`image`、`images`、`subtitle` 不使用，寫了檢查會失敗。
 
 ### 多語言翻譯
 
@@ -146,7 +153,7 @@ categories:
 - 日文：`index.ja.md`
 - 英文：`index.en.md`
 
-翻譯檔通常**只需在 frontmatter 寫 `title`**（該語言的標題），其他 metadata（`slug`、`date`、`categories` 等）會自動從繁中主檔繼承——這也代表三語共用同一條 canonical URL。建置後翻譯版本會出現在對應語言的列表與 RSS。
+翻譯檔**只需在 frontmatter 寫 `title`**（該語言的標題），`slug`、`date` 與分類會自動從繁中主檔繼承。`description` 不會繼承，需要時寫該語言的版本。建置後翻譯版本會出現在對應語言的列表與 RSS。
 
 ### 路由結構
 

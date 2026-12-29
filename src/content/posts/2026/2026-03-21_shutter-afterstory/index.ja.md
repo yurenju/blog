@@ -2,7 +2,7 @@
 title: シャッターを切ったあとの物語
 ---
 
-![[cloud-chair.jpg]]
+![cloud-chair.jpg](./assets/cloud-chair.jpg)
 
 最近、コダックのハーフフレームのトイフィルムカメラを試しに買ってみたところ、現像された写真から蘇る記憶が驚くほど鮮やかだった。すっかり忘れていた瞬間が、左右二コマ並んだ構図はまるで見開きの漫画のように物語を紡ぎ、シャッターを切ったあの瞬間へと引き戻される。
 
@@ -13,6 +13,6 @@ title: シャッターを切ったあとの物語
 フィルム写真には、「いま」がない。いつも時間をかけて醸され、初めて像を結んだときには、もう美しい思い出になっている。
 
 
-![[sakura-and-door.jpg]]
+![sakura-and-door.jpg](./assets/sakura-and-door.jpg)
 
-![[bicycle-and-bench.jpg]]
+![bicycle-and-bench.jpg](./assets/bicycle-and-bench.jpg)

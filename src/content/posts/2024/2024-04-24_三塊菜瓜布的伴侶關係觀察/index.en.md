@@ -2,7 +2,7 @@
 title: What Three Sponges Taught Me About Relationships
 ---
 
-![Sponge](cover_scrub-pad.jpg)
+![Sponge](./assets/cover_scrub-pad.jpg)
 
 "He can't even tell apart three sponges!" she exclaimed, and everyone at the table burst into laughter.
 

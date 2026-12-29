@@ -2,16 +2,9 @@
 slug: 2024-02-02_semaphore
 title: Semaphore：強化隱私的身分解決方案
 date: 2024-02-02
-image: cover_ticket-semaphore.png
 description: Semaphore 是一種透過密碼學當中的零知識證明（Zero Knowledge Proof, ZKP）而實作的身分驗證機制。傳統的數位身分驗證都會需要明確的輸入你的身分識別資訊，比如說登入 Google 帳號時要輸入帳號這樣的身分識別資訊，在 Semaphore 的使用情境下，只會需要驗證驗證資格，而不驗證使用者確切對應的數位身分。
 categories:
   - tech
-tags:
-  - semaphore
-  - privacy
-  - identity
-  - DID
-  - Decentralized Identifiers
 ---
 
 當去看演唱會的時候，只要出示演唱會紙本門票就可以進入會場了，偶爾實名制的場合會需要出示身分證，這樣透過紙本門票的方式，工作人員既可以驗證身分而你的足跡又不會被紀錄。
@@ -33,7 +26,7 @@ Semaphore 是一種透過密碼學當中的零知識證明（Zero Knowledge Proo
 ## 範例場景
 ### 紙本票券
 
-![ticket-paper.png](ticket-paper.png)
+![ticket-paper.png](./assets/ticket-paper.png)
 
 使用紙本票券的情況下，Alice 在售票網站購票之後取得紙本票券，在活動現場時出示票券給工作人員 Bob，Bob 此時會檢查這張票券是否正確，如果正確的話就讓 Alice 參加活動。
 
@@ -41,7 +34,7 @@ Semaphore 是一種透過密碼學當中的零知識證明（Zero Knowledge Proo
 
 ### 數位票券
 
-![ticket-digital.png](ticket-digital.png)
+![ticket-digital.png](./assets/ticket-digital.png)
 
 使用數位票券的狀況時，Alice 首先要用帳號登入票券平台並且購票。當購票成功後 Alice 會被加入觀眾名單，當到了活動會場的時候，則出示如 QR Code 的手機畫面入場，Bob 用 QR Code 驗證票券正確之後即讓 Alice 入場，並且系統標示 Alice 的這張票券已經入場。
 
@@ -51,7 +44,7 @@ Semaphore 是一種透過密碼學當中的零知識證明（Zero Knowledge Proo
 
 ### Semaphore 身分認證
 
-![cover_ticket-semaphore.png](cover_ticket-semaphore.png)
+![cover_ticket-semaphore.png](./assets/cover_ticket-semaphore.png)
 
 Semaphore 是一個開發套件來協助開發者製作一個**匿名卻可驗證**的登入機制。首先一樣的會先需要登入票券平台並且購票，但是這邊售票平台則是讓使用者註冊他的 Semaphore Identity，如果有輸入名字時，售票平台依然會知道使用者的名字與對應的 ID 編號，舉例來說 Alice 註冊之後，他的 ID 編號 `0x1234` 還是會對應到他的名字 Alice。
 
@@ -71,7 +64,7 @@ Semaphore 是一個開發套件來協助開發者製作一個**匿名卻可驗�
 
 另外一個更令人憂心的是網站入侵事件，當駭客入侵了網站，而使用者在那個網站有許多資料與足跡的時候，這些東西就會被當成詐騙或是下一次入侵的素材散佈在無遠弗屆的網際網路上面。舉例來說，我自己使用網際網路時已經算是比較小心謹慎的人，但是在 Google One 上面的暗網監控功能裡面還是可以看到我的資料大量的被洩漏，而這些大多都是網站被入侵後放到暗網上面販賣。
 
-![google-one-results.png](google-one-results.png)
+![google-one-results.png](./assets/google-one-results.png)
 
 而當使用 Semaphore 這樣技術的網站變多了之後，由於網站上面儲存的資料最小化，這樣一來連網站本身也無法識別使用者的數位足跡的狀況下，即使被盜取資料也沒有用處了。
 

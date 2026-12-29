@@ -2,16 +2,12 @@
 slug: 2023-08-28_taming-the-distraction-monster
 title: 幾則關於注意力的觀察
 date: 2023-08-28
-image: cover_observation.jpg
 description: 這些都關乎注意力。就是因為它的有限與珍貴，才引發了這麼多公司不擇手段與金錢設計了一個又一個佔據你注意力的平台。而意識到注意力的價值，才有機會慢慢的調整自己的步伐
 categories:
 - life
-tags:
-- distraction
-- focus
 ---
 
-![觀察力](./cover_observation.jpg)
+![觀察力](./assets/cover_observation.jpg)
 
 
 最近看到的一些影片跟自己調整做事方式巧妙的產生了一點關聯。

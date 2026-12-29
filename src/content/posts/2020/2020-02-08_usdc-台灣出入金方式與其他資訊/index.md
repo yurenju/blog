@@ -1,19 +1,12 @@
 ---
 title: "USDC 台灣出入金方式與其他資訊"
-author: "Yuren Ju"
+slug: 2020-02-08_usdc-台灣出入金方式與其他資訊
 date: 2020-02-08T05:35:23.020Z
-lastmod: 2023-06-06T13:43:00+08:00
 categories: [tech]
-
-description: ""
-
-subtitle: "最近這幾個月都一直有用穩定幣的需求，目前最常使用的是 USDC 跟 DAI。USDC 目前可以透過在台灣的銀行的美金帳戶進行 1:1 的轉換。為了使用 USDC 研究了在台灣的出入金方式，順便也把最近找到的 USDC 與 DAI 的兌幣管道分享一下。"
-
-images:
-  - "/posts/2020-02-08_usdc-台灣出入金方式與其他資訊/images/1.png"
+description: "最近這幾個月都一直有用穩定幣的需求，目前最常使用的是 USDC 跟 DAI。USDC 目前可以透過在台灣的銀行的美金帳戶進行 1:1 的轉換。為了使用 USDC 研究了在台灣的出入金方式，順便也把最近找到的 USDC 與 DAI 的兌幣管道分享一下。"
 ---
 
-![image](images/1.png)
+![image](./assets/1.png)
 
 最近這幾個月都一直有用穩定幣的需求，目前最常使用的是 USDC 跟 DAI。USDC 目前可以透過在台灣的銀行的美金帳戶進行 1:1 的轉換。為了使用 USDC 研究了在台灣的出入金方式，順便也把最近找到在 Circle USDC 官方網站上 USDC 與 DAI 的兌幣管道分享一下。
 

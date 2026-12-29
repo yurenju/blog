@@ -2,7 +2,7 @@
 title: 壁にマスキングテープで作った額縁
 ---
 
-![[frame.jpg]]
+![frame.jpg](./assets/frame.jpg)
 
 壁にマスキングテープで額縁を作ってから、もうしばらく経った。
 
@@ -26,4 +26,4 @@ title: 壁にマスキングテープで作った額縁
 
 これが『追憶の宮殿(瞬く大気)』という作品、芸術家・石神雄介によるものだ。
 
-![[painting.jpg]]
+![painting.jpg](./assets/painting.jpg)

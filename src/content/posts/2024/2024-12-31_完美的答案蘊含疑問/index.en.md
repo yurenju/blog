@@ -3,7 +3,7 @@ title: The Questions Within Perfect Answers—Between The Garden of Words and Pe
 ---
 
 
-![[Shinjuku Gyo-en.jpg]]
+![Shinjuku Gyo-en.jpg](./assets/Shinjuku%20Gyo-en.jpg)
 
 Today, while talking with Chialin, I realized why I'm drawn to Makoto Shinkai's work before *The Garden of Words*. Perhaps it's because during that period, he tried to express something delicate, something most people barely notice—like the subtle emotions we felt as children. At the time, we couldn't fully understand them, and even now as adults, when we occasionally recall those moments, we find ourselves still trapped in those childhood scenes.
 

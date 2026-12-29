@@ -2,7 +2,7 @@
 title: Loyalty Cards and the Sense of Belonging
 ---
 
-![[point-card-belonging.jpg]]
+![point-card-belonging.jpg](./assets/point-card-belonging.jpg)
 
 Unlike the blackout curtains in my bedroom back home, lately when I wake up, I see light streaming through the gap between the curtain and the window. In my drowsy state, it gently reminds me that I'm no longer home. But there's another side to this. It gives me a clearer sense of the day's framework, like the sound of temple sweeping every morning in *Perfect Days*.
 

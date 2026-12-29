@@ -16,7 +16,7 @@ First, let me introduce the **Mobile Natural Person Certificate**, which hasn't 
 
 When filing taxes in Taiwan, the most convenient method is to use online tax filing directly. One of the identity verification methods is the **Natural Person Certificate**. The Natural Person Certificate is a chip card with a private key stored in a secure chip. It can be used for signing and verification through a card reader, serving as a digital certificate for Taiwan residents.
 
-![Inserting the Natural Person Certificate Card](./moica.png)
+![Inserting the Natural Person Certificate Card](./assets/moica.png)
 
 Residents who don't yet have a card need to apply in person at a household registration office. After the office issues the physical card, this chip card can be used at other government agencies, such as for online tax filing services.
 
@@ -26,7 +26,7 @@ The **Mobile Natural Person Certificate** was developed to solve this inconvenie
 
 During verification, it is protected by biometric authentication such as fingerprint or face recognition. After unlocking, the private key in the secure hardware is used for signing and identity verification.
 
-![Binding and Verification of Mobile Natural Person Certificate](./twfido.png)
+![Binding and Verification of Mobile Natural Person Certificate](./assets/twfido.png)
 
 The Mobile Natural Person Certificate solves the inconvenience of the physical chip card, allowing identity verification as a Taiwan resident through a smartphone. If the goal is convenience, it indeed solves a major problem. Additionally, it uses biometric verification devices, requires no password memorization, and stores the private key in the phone's secure area, providing adequate security. Combined with fingerprint or facial recognition data that never leaves the phone, it's an overall well-rounded solution.
 
@@ -34,7 +34,7 @@ Of course, the Mobile Natural Person Certificate is still a centralized identity
 
 Before that, it should be explained that when a user uses the Mobile Natural Person Certificate at an organization to verify their Taiwan resident identity, the Ministry of the Interior's API will be used for the verification process.
 
-![Mobile Natural Person Certificate Relies on the Ministry of the Interior's API](./twfido-issues.png)
+![Mobile Natural Person Certificate Relies on the Ministry of the Interior's API](./assets/twfido-issues.png)
 
 ### Autonomy
 
@@ -68,13 +68,13 @@ As introduced in "[W3C DIDs: A Digital Identity Standard That Dismantles Power S
 
 After confirming through the Mobile Natural Person service that the holder is a Taiwan resident and owns that DID identifier, tw-did as the issuer can issue a VC format certificate to the user. When issuing, tw-did will use the issuer DID to sign the certificate and provide it to the holder for download and storage. The overall issuance flow is as follows:
 
-![Issuance Flow of Mobile Natural Person Certificate Integrated with W3C DIDs/VC](./twfido-w3c-dids-vc-issuance.png)
+![Issuance Flow of Mobile Natural Person Certificate Integrated with W3C DIDs/VC](./assets/twfido-w3c-dids-vc-issuance.png)
 
 Step 2 of the issuance flow still calls the Ministry of the Interior API and provides the user's national ID number, but this is the only API call that discloses the holder's identity. In the verification flow, which holder is performing verification is not disclosed.
 
 Assuming a bank now supports the W3C DIDs/VC standard verification flow, users can present this certificate to prove they are indeed Taiwan citizens. The flow diagram is as follows:
 
-![Verification Flow Combining Mobile Natural Person Certificate with W3C DIDs/VC](cover_twfido-w3c-dids-vc-verification.png)
+![Verification Flow Combining Mobile Natural Person Certificate with W3C DIDs/VC](./assets/cover_twfido-w3c-dids-vc-verification.png)
 
 When a verification organization like a bank requests a user to provide a specific VC format certificate, it will also issue a cryptographic challenge. When the user receives this request, they will use the private key corresponding to their DID to respond to the cryptographic challenge, and package the original VC certificate, challenge, and challenge response (i.e., signature) together into a **Verifiable Presentation** (VP) document to reply to the bank.
 
@@ -90,7 +90,7 @@ When the bank verifies the user's identity through a VP format certificate, the 
 
 Although the issuer can mark a certificate as revoked, even so, the issuer's signature on this certificate is still valid, because the signature result is **non-repudiable**. This means that even if the certificate is revoked, the verifier can still decide whether to accept this certificate in such a situation.
 
-![Various States of VC Are Verified Separately](./vc-autonomy.png)
+![Various States of VC Are Verified Separately](./assets/vc-autonomy.png)
 
 As shown in the above diagram, the various states of VC are verified separately. Verifying the expiration date does not affect verifying the issuer's signature, and revoking the certificate does not affect verifying the issuer's signature.
 
@@ -116,7 +116,7 @@ With Semaphore integration, there is no need to provide DID identification at al
 
 However, as mentioned in the previous article, Semaphore is a development kit, not a standard like W3C DIDs. Therefore, the work we carried out in the tw-did experimental project was to attempt to integrate Semaphore into the W3C DIDs/VC standard. A better approach would be to establish a new DID Method like `did:semaphore` and specify various interaction methods. However, considering time and implementation difficulty, we decided to first use `did:web` to wrap the semaphore verification method as an experimental evaluation solution.
 
-![Mobile Natural Person Certificate Integrated with Semaphore Framework](./twfido-semaphore-issuance.png)
+![Mobile Natural Person Certificate Integrated with Semaphore Framework](./assets/twfido-semaphore-issuance.png)
 
 In the Semaphore integration issuance flow, after the user confirms their Taiwan resident identity through the Mobile Natural Person Certificate service, the user will generate a Semaphore Identity on the client side. This identity consists of public and secret parts:
 
@@ -125,7 +125,7 @@ In the Semaphore integration issuance flow, after the user confirms their Taiwan
 
 The public commitment will be provided to tw-did, where it will be added to a Semaphore Group as proof of Taiwan resident qualification. The list of all commitments registered in tw-did can be obtained by anyone and is public data.
 
-![Semaphore Verification Flow](./twfido-semaphore-verification.png)
+![Semaphore Verification Flow](./assets/twfido-semaphore-verification.png)
 
 In the Semaphore verification process, a verifier like a bank will issue a cryptographic challenge, and only Semaphore Identities with Taiwan resident qualifications can generate the correct challenge response.
 
@@ -137,7 +137,7 @@ When the verifier **verifies**, they need two input parameters. The first is the
 
 We can compare the proof verification flow of general asymmetric cryptography with Semaphore zero-knowledge proof.
 
-![Comparison of Semaphore with Conventional Asymmetric Cryptography](./pkc-semaphore-comparison.png)
+![Comparison of Semaphore with Conventional Asymmetric Cryptography](./assets/pkc-semaphore-comparison.png)
 
 General asymmetric cryptography uses a private key to sign, and the verifier needs to obtain the corresponding public key for verification. Since the public key represents the DID key pair, DID identity information will still be exposed to some degree. In the Semaphore verification flow, there is no need to provide a specific commitment corresponding to a specific identity, but only a list of all qualified commitments. This way, verification can be performed without disclosing identity.
 

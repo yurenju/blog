@@ -1,6 +1,6 @@
 // src/lib/__tests__/locale-helpers.test.ts
 import { describe, it, expect } from 'vitest';
-import { inferLocaleFromFilename, computeAvailableLocales } from '../locale-helpers';
+import { inferLocaleFromFilename, computeAvailableLocales, resolvePostDate } from '../locale-helpers';
 import type { Locale } from '../i18n';
 
 describe('inferLocaleFromFilename', () => {
@@ -54,5 +54,23 @@ describe('computeAvailableLocales', () => {
     const map = computeAvailableLocales(rows);
     expect(map.get('2024::a')).toEqual(['zh']);
     expect(map.get('2024::b')).toEqual(['ja']);
+  });
+});
+
+describe('resolvePostDate', () => {
+  const own = new Date('2024-01-02T03:04:05Z');
+  const main = new Date('2023-07-06T10:00:00Z');
+
+  it('prefers the date in the file itself', () => {
+    expect(resolvePostDate(own, main, '2020-01-01_a')).toEqual(own);
+  });
+  it('inherits the date of the main file, whatever the directory is called', () => {
+    expect(resolvePostDate(undefined, main, '2023-7-06_a')).toEqual(main);
+  });
+  it('falls back to the directory prefix', () => {
+    expect(resolvePostDate(undefined, undefined, '2020-01-01_a')).toEqual(new Date('2020-01-01'));
+  });
+  it('returns null when nothing gives a date', () => {
+    expect(resolvePostDate(undefined, undefined, 'a')).toBeNull();
   });
 });

@@ -2,13 +2,12 @@
 slug: 2023-07-16_blog-migration-experience
 title: Blog 遷移經驗談：你也需要自架網誌平台嗎？
 date: 2023-07-16
-image: cover_hugo-sharing.jpg
 description: 你也想要從 Medium 離開，自行架設網誌嗎？這些平台就像是意見與想法的託管平台，當決定要離開之後，除了獲得更多權力外，同時也會失去很多功能，你準備好了嗎？
 categories:
 - tech
 ---
 
-![封面照片](./cover_hugo-sharing.jpg)
+![封面照片](./assets/cover_hugo-sharing.jpg)
 
 你也想要從 Medium 離開，自行架設網誌嗎？
 
@@ -18,7 +17,7 @@ Blogger, Medium 甚至 Facebook 可以說是一個**意見與想法的託管平�
 
 而提供豐富功能的背後，平台方希望的是更多人**消費自己的注意力**在他們的平台，並且透過注意力來產生收益，比如說 Facebook 靠廣告，而 Medium 則靠付費牆背後的文章。
 
-![託管 vs 自架](hosted-vs-self-host.png)
+![託管 vs 自架](./assets/hosted-vs-self-host.png)
 
 當決定要離開託管平台，到一個自己更能夠掌控的自行管理平台時，這些託管平台好處就再也享受不到了。在取得更多權力的同時，也會流失掉許多自己早就已經習慣到沒感覺的優良功能。
 
@@ -64,7 +63,7 @@ Blogger, Medium 甚至 Facebook 可以說是一個**意見與想法的託管平�
 
 最後當相關知識匯集到足夠發表成一篇文章後，我把這個知識片段與其他相關知識組合在一起，形成了一篇在讀者脈絡下專門給他們閱讀的文章。到這邊我會覺得這樣的一個知識片段已經在我腦袋已經足夠成熟了。
 
-![知識的熟成](knowledge-aging.png)
+![知識的熟成](./assets/knowledge-aging.png)
 
 而這樣的流程藉由這陣子更積極的撰寫筆記來理解各種知識，在我自己規劃的知識整理流程下，開始在筆記軟體 Obsidian 逐漸累積了許多各式各樣的筆記。在發表文章時，其實我會在 Obsidian 裡面先用 Markdown 寫好要發表的文章內容，再貼到 Medium 的發表文章介面。
 

@@ -2,16 +2,12 @@
 slug: 2023-09-27_thoughts-in-knowledge-night
 title: Knowledge Night 會後感想
 date: 2023-09-27
-image: cover_do-what-makes-your-soul-happy.jpg
 description: 這周一在 Knowledge Night 分享了自己目前記筆記的方式與理由，講題結束完跟大家的交流覺得有些有意思的地方，寫在這邊作為延伸思考的一部分。
 categories:
   - tech
-tags:
-  - note taking
-  - knowledge management
 ---
 
-![](./cover_do-what-makes-your-soul-happy.jpg)
+![](./assets/cover_do-what-makes-your-soul-happy.jpg)
 
 這周一在 Knowledge Night 分享了自己目前記筆記的方式與理由，講題結束完跟大家的交流覺得有些有意思的地方，寫在這邊作為延伸思考的一部分。
 

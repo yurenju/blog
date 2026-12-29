@@ -2,7 +2,7 @@
 title: The Ōkuchi-no-Magami of Mount Mitake
 ---
 
-![[metake-jinja-with-mountains.jpg]]
+![metake-jinja-with-mountains.jpg](./assets/metake-jinja-with-mountains.jpg)
 
 The innkeeper at Mount Mitake was a talkative woman who, during every meal, enthusiastically shared all sorts of things about the mountain—the exceptional quality of the water, how you could see Tokyo Bay and Kawasaki from the room, how adorable her Shiba Inu was, and so on.
 
@@ -14,11 +14,11 @@ Of course, I didn't see the meteor shower (laughs).
 
 The closest I got was when I was adjusting my tripod to photograph the crescent moon. Suddenly, out of the corner of my eye, I caught a bright streak cutting across the sky. Startled, I thought back on it but couldn't even be sure whether it was really a meteor. Every time I've had a chance to see shooting stars in my life, it's always been like this—just barely catching a glimpse. It seemed this time wasn't my lucky day either.
 
-![[nightsky.jpg]]
+![nightsky.jpg](./assets/nightsky.jpg)
 
 But I did have a sky full of stars. I moved the sofa next to the window and lay there gazing up at Orion until drowsiness crept in. I dozed off and woke several times before slowly crawling back to bed.
 
-![[ookami-by-akira-himekawa.jpg]]
+![ookami-by-akira-himekawa.jpg](./assets/ookami-by-akira-himekawa.jpg)
 
 The next morning at breakfast, the innkeeper brought out a framed picture—six wolves rendered in ink-wash style. She explained it in great detail in Japanese, and all I caught was the word "Nintendo" appearing in the conversation. As I listened to her explain to the guest in the next room, I looked it up.
 
@@ -28,11 +28,11 @@ Isn't that the Japanese title of Capcom's *Ōkami* game?[^1] Gradually, I picked
 
 That's why so many people bring their pet dogs (both are canines) to Mount Mitake to pray for their pets' health.
 
-![[paw.jpg]]
+![paw.jpg](./assets/paw.jpg)
 
 Later, I looked at several more wolf-related artworks in the inn. They really had the feel of *Ōkami*.
 
-![[ookami-3.jpg]]
+![ookami-3.jpg](./assets/ookami-3.jpg)
 
 These kinds of coincidences are truly fascinating.
 
